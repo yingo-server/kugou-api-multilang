@@ -1,0 +1,101 @@
+//! MD5 / SHA1 / AES-CBC（凭证会话）原语
+//!
+//! 对应 KuGouMusicApi/util/crypto.js 的 cryptoMd5 / cryptoSha1 /
+//! cryptoAesEncrypt / cryptoAesDecrypt。
+//! key 派生规则：key = md5(key_str).hex（32字符），iv = key 末 16 字符；
+//! AES-128-CBC + PKCS7，密文 hex。
+
+use md5::{Digest, Md5};
+
+pub fn md5_hex(data: &[u8]) -> String {
+    let mut h = Md5::default();
+    h.update(data);
+    let out = h.finalize();
+    out.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+/// 对象输入时先 JSON.stringify（与 JS cryptoMd5 行为一致）
+pub fn md5_value(data: &serde_json::Value) -> String {
+    let buf = if data.is_object() || data.is_array() {
+        serde_json::to_string(data).unwrap_or_default()
+    } else {
+        data.as_str().unwrap_or_default().as_bytes().to_vec()
+    };
+    md5_hex(&buf)
+}
+
+pub fn sha1_hex(data: &[u8]) -> String {
+    use sha1::Sha1;
+    let mut h = Sha1::default();
+    h.update(data);
+    let out = h.finalize();
+    out.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+/// 会话 AES 加密（登录凭证用）。
+/// 输入明文字节 + key 字符串：真实 key = md5(key_str).hex，iv = 真实 key 末 16 字符。
+/// 返回 hex 密文。
+pub fn aes_cbc_encrypt_hex(plaintext: &[u8], key_str: &str) -> String {
+    let real_key = md5_hex(key_str.as_bytes());
+    let iv = &real_key[16..];
+    let ct = aes_cbc(plaintext, real_key.as_bytes(), iv.as_bytes(), true);
+    ct.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+/// 会话 AES 解密（secu_params 用）。输入 hex 密文 + key 字符串。
+pub fn aes_cbc_decrypt_hex(hex_ct: &str, key_str: &str) -> Result<Vec<u8>, String> {
+    let ct = hex_decode(hex_ct).ok_or("invalid hex")?;
+    let real_key = md5_hex(key_str.as_bytes());
+    let iv = &real_key[16..];
+    aes_cbc(&ct, real_key.as_bytes(), iv.as_bytes(), false)
+}
+
+/// AES-128-CBC + PKCS7（encrypt=true 加密 / false 解密并去填充）
+fn aes_cbc(data: &[u8], key: &[u8], iv: &[u8], encrypt: bool) -> Result<Vec<u8>, String> {
+    use aes::cipher::block_padding::Pkcs7;
+    use aes::cipher::{BlockDecryptMut, BlockEncryptMut, KeyIvInit};
+    type Enc = cbc::Encryptor<aes::Aes128>;
+    type Dec = cbc::Decryptor<aes::Aes128>;
+    if encrypt {
+        Ok(Enc::new_from_slices(key, iv)
+            .map_err(|e| e.to_string())?
+            .encrypt_padded_vec_mut::<Pkcs7>(data))
+    } else {
+        Dec::new_from_slices(key, iv)
+            .map_err(|e| e.to_string())?
+            .decrypt_padded_vec_mut::<Pkcs7>(data)
+            .map_err(|e| e.to_string())
+    }
+}
+
+pub(crate) fn hex_decode(s: &str) -> Option<Vec<u8>> {
+    if s.len() % 2 != 0 {
+        return None;
+    }
+    (0..s.len())
+        .step_by(2)
+        .map(|i| u8::from_str_radix(&s[i..i + 2], 16).ok())
+        .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn md5_matches_oracle() {
+        assert_eq!(md5_hex("周杰伦".as_bytes()), "7a8941058aaf4df5147042ce104568da");
+    }
+
+    #[test]
+    fn aes_session_roundtrip() {
+        let plain = br#"{"mobile":"13800000000","code":"123456"}"#;
+        let ct = aes_cbc_encrypt_hex(plain, "abc123");
+        assert_eq!(
+            ct,
+            "9f12504f26fb76bf944092b797d2605e5d7c0b64281add20d62984cdc95964551de465cc89be5c8880a99623318116bb"
+        );
+        let pt = aes_cbc_decrypt_hex(&ct, "abc123").unwrap();
+        assert_eq!(String::from_utf8(pt).unwrap(), String::from_utf8_lossy(plain));
+    }
+}

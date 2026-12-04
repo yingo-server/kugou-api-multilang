@@ -1,0 +1,322 @@
+{
+  "0": {
+    "message": "失败",
+    "scenario": "按 `error` / `errcode` 细分（见下）"
+  },
+  "1": {
+    "message": "成功",
+    "scenario": "取 `url`（概念版为 `url` 数组）/`backupUrl`、`fileSize`、`extName`、`timeLength`、`hash_offset`、`bitRate`；概念版另有 `std_hash`、`std_hash_time`、`en_hash`、`en_extname`、`en_ekey`、`en_filesize`、`auth_through`"
+  },
+  "2": {
+    "message": "需要处理（need process / 概念版日志 `need charge`）",
+    "scenario": "置状态 11，读取 `fail_process`、`hash_offset`"
+  },
+  "3": {
+    "message": "禁止访问（forbidden）",
+    "scenario": "置状态 12"
+  },
+  "5": {
+    "message": "文件不存在",
+    "scenario": "两版一致"
+  },
+  "6": {
+    "message": "请求方法/参数错误",
+    "scenario": "两版一致"
+  },
+  "8": {
+    "message": "未返回 URL",
+    "scenario": "两版一致"
+  },
+  "9": {
+    "message": "其他失败",
+    "scenario": "两版一致"
+  },
+  "11": {
+    "message": "需要处理（need process）",
+    "scenario": "两版一致"
+  },
+  "12": {
+    "message": "禁止访问（forbidden）",
+    "scenario": "两版一致"
+  },
+  "13": {
+    "message": "未知错误",
+    "scenario": "两版一致"
+  },
+  "20": {
+    "message": "M4a 不存在",
+    "scenario": "两版一致"
+  },
+  "22": {
+    "message": "Bad key",
+    "scenario": "两版一致"
+  },
+  "23": {
+    "message": "key 查询/校验失败",
+    "scenario": "两版一致"
+  },
+  "25": {
+    "message": "服务崩溃（crash）",
+    "scenario": "两版一致"
+  },
+  "26": {
+    "message": "请求失败（failed）",
+    "scenario": "两版一致"
+  },
+  "27": {
+    "message": "异常行为（bad behavior）",
+    "scenario": "两版一致"
+  },
+  "28": {
+    "message": "其他/空服务错误",
+    "scenario": "两版一致"
+  },
+  "34": {
+    "message": "tracker 协议错误分支（官方未附文案）",
+    "scenario": "仅概念版"
+  },
+  "11100": {
+    "message": "（默认/空）",
+    "scenario": "未知上传错误"
+  },
+  "11101": {
+    "message": "`Empty type`",
+    "scenario": "上传类型为空"
+  },
+  "11102": {
+    "message": "`Bad md5`",
+    "scenario": "md5 校验失败"
+  },
+  "11103": {
+    "message": "`Type not found`",
+    "scenario": "类型不存在"
+  },
+  "11104": {
+    "message": "`Empty file`",
+    "scenario": "空文件"
+  },
+  "11105": {
+    "message": "`Bad fileName extensionName`",
+    "scenario": "文件名扩展名非法"
+  },
+  "11106": {
+    "message": "`Bad fileName`",
+    "scenario": "文件名非法"
+  },
+  "11107": {
+    "message": "`Too big`",
+    "scenario": "文件过大"
+  },
+  "11108": {
+    "message": "`Bad extensionName`",
+    "scenario": "扩展名非法"
+  },
+  "11109": {
+    "message": "`Bad width`",
+    "scenario": "图片宽度非法"
+  },
+  "11110": {
+    "message": "`Bad height`",
+    "scenario": "图片高度非法"
+  },
+  "11111": {
+    "message": "`Can not gen saveFolder`",
+    "scenario": "保存目录生成失败"
+  },
+  "11112": {
+    "message": "`Internal error`",
+    "scenario": "服务内部错误"
+  },
+  "20001": {
+    "message": "系统错误，请稍后重试",
+    "scenario": "通用"
+  },
+  "20002": {
+    "message": "由于系统升级，功能暂时无法使用，给您带来的不便，敬请谅解！",
+    "scenario": "通用"
+  },
+  "20006": {
+    "message": "接口验证失败，请检查",
+    "scenario": "登录/账号"
+  },
+  "20008": {
+    "message": "系统错误，请稍后重试",
+    "scenario": "登录/账号"
+  },
+  "20010": {
+    "message": "系统错误，请稍后重试（登录）；昵称字符超出范围（资料）",
+    "scenario": "登录/资料"
+  },
+  "20014": {
+    "message": "当前网络环境登录次数过多，请更换网络环境后重试",
+    "scenario": "登录"
+  },
+  "20015": {
+    "message": "验证码发送次数过多，请明天重试",
+    "scenario": "登录"
+  },
+  "20017": {
+    "message": "登录信息失效（与 20018 同类，触发 token 过期流程）",
+    "scenario": "通用"
+  },
+  "20018": {
+    "message": "登录信息失效，请重新登录（客户端收到后发 `login_token_err` 广播并登出）",
+    "scenario": "通用"
+  },
+  "20020": {
+    "message": "验证码失效",
+    "scenario": "登录/验证"
+  },
+  "20021": {
+    "message": "验证码错误",
+    "scenario": "登录/验证"
+  },
+  "20022": {
+    "message": "您输入的内容包含违规词汇，请检查",
+    "scenario": "注册/昵称"
+  },
+  "20028": {
+    "message": "需要人机验证",
+    "scenario": "两版一致"
+  },
+  "20030": {
+    "message": "播放次数限制",
+    "scenario": "仅正式版"
+  },
+  "30704": {
+    "message": "网络环境不佳，请稍后再试",
+    "scenario": "登录"
+  },
+  "30705": {
+    "message": "网络环境不佳，请稍后再试",
+    "scenario": "登录"
+  },
+  "30706": {
+    "message": "登录失败次数太多，请明天重试",
+    "scenario": "登录"
+  },
+  "30707": {
+    "message": "第三方账号服务接口问题",
+    "scenario": "第三方登录"
+  },
+  "30710": {
+    "message": "用户名已存在",
+    "scenario": "注册/资料"
+  },
+  "30712": {
+    "message": "手机号已注册",
+    "scenario": "注册"
+  },
+  "30715": {
+    "message": "当前网络环境注册次数过多，请更换网络环境后重试",
+    "scenario": "注册"
+  },
+  "30739": {
+    "message": "用户原绑定手机号不正确",
+    "scenario": "换绑手机"
+  },
+  "30740": {
+    "message": "非第一次设置酷狗密码",
+    "scenario": "设置密码"
+  },
+  "30742": {
+    "message": "（昵称校验提示，资源字符串，未含字面量）",
+    "scenario": "资料"
+  },
+  "30786": {
+    "message": "密码错误次数达到上限，请明天再试",
+    "scenario": "登录"
+  },
+  "30799": {
+    "message": "手机号当天操作次数达到上限，请明天再试",
+    "scenario": "短信/手机号"
+  },
+  "34102": {
+    "message": "当前版本过低，不支持此功能，请升级到最新版本",
+    "scenario": "通用"
+  },
+  "34105": {
+    "message": "账号已冻结",
+    "scenario": "登录"
+  },
+  "34123": {
+    "message": "注册流程触发安全验证（与 20028 并列判断）",
+    "scenario": "注册"
+  },
+  "34125": {
+    "message": "当天注册的手机号拒绝解绑",
+    "scenario": "解绑"
+  },
+  "34126": {
+    "message": "同一个手机一天只能注册一次",
+    "scenario": "注册"
+  },
+  "34139": {
+    "message": "触发安全验证（与 20028 同类判定 `needVerify`）",
+    "scenario": "全局风控"
+  },
+  "34351": {
+    "message": "账号异常提示弹窗（客户端专用弹窗，无固定文案）",
+    "scenario": "登录"
+  },
+  "34373": {
+    "message": "账号冷静期（Account Calm Period，客户端弹窗）",
+    "scenario": "登录"
+  },
+  "39901": {
+    "message": "error_code=39901 终态提升（见 §2 概念版特有）",
+    "scenario": "仅概念版"
+  },
+  "82001": {
+    "message": "`RequestMethodError`",
+    "scenario": "请求方法错误"
+  },
+  "82002": {
+    "message": "`HttpHEADError`",
+    "scenario": "HTTP 头错误"
+  },
+  "82003": {
+    "message": "`UrlParamsError`",
+    "scenario": "URL 参数错误"
+  },
+  "82004": {
+    "message": "`TrackerKeyQueryGSFail`",
+    "scenario": "Tracker key 查询失败"
+  },
+  "82005": {
+    "message": "`CDNKeyQueryGSFail`",
+    "scenario": "CDN key 查询失败"
+  },
+  "82006": {
+    "message": "`SignCalcError`",
+    "scenario": "签名计算错误"
+  },
+  "82007": {
+    "message": "`FileNotExist`",
+    "scenario": "文件不存在"
+  },
+  "82008": {
+    "message": "`TokenCheckInterfaceFail`",
+    "scenario": "token 校验接口失败"
+  },
+  "82009": {
+    "message": "`TokenCheckFail`",
+    "scenario": "token 校验失败"
+  },
+  "82010": {
+    "message": "`CheckFileExistInUserFail`",
+    "scenario": "用户文件存在性检查失败"
+  },
+  "82011": {
+    "message": "`FileNotExistInUser`",
+    "scenario": "用户文件不存在"
+  },
+  "101401": {
+    "message": "无资源访问权限",
+    "scenario": "弹授权流程（读 `resourceTips`）"
+  },
+  "101405": {
+    "message": "accessToken 无效",
+    "scenario": "重新获取 token 并重试（最多 3 次）"
+  }
+}

@@ -1,0 +1,145 @@
+//! 六种签名算法 — 对应 KuGouMusicApi/util/helper.js
+//!
+//! 盐值与拼接顺序逐字对照源码；验收以 vectors/golden.json 为准。
+
+use crate::aes::md5_hex;
+use serde_json::Value;
+
+pub const SALT_WEB: &str = "NVPh5oo715z5DIWAeQlhMDsWXXQV4hwt";
+pub const SALT_ANDROID: &str = "OIlwieks28dk2k092lksi2UIkp";
+pub const SALT_ANDROID_LITE: &str = "LnT6xpN3khm36zse0QzvmgTZ3waWdRSA";
+pub const SALT_REGISTER: &str = "1014";
+pub const SALT_SIGN_KEY: &str = "57ae12eb6890223e355ccfcb74edf70d";
+pub const SALT_SIGN_KEY_LITE: &str = "185672dd44712f60bb1736df5a377e82";
+
+pub const APPID: u32 = 1001;
+pub const LITE_APPID: u32 = 3116;
+pub const CLIENTVER: u32 = 11430;
+pub const LITE_CLIENTVER: u32 = 11621;
+
+/// Web 签名：md5(salt + sort("k=v")串 + body + salt)
+pub fn signature_web_params(params: &Value, data: Option<&str>) -> String {
+    let s = concat_sorted_pairs(params, false);
+    md5_hex(format!("{SALT_WEB}{s}{}{SALT_WEB}", data.unwrap_or("")).as_bytes())
+}
+
+/// Android 签名（标准版或概念版）：md5(salt + sort("k=v")串 + body + salt)，
+/// 值为对象时 JSON.stringify。
+pub fn signature_android_params(params: &Value, data: Option<&str>, lite: bool) -> String {
+    let salt = if lite { SALT_ANDROID_LITE } else { SALT_ANDROID };
+    let s = concat_sorted_pairs(params, true);
+    md5_hex(format!("{salt}{s}{}{salt}", data.unwrap_or("")).as_bytes())
+}
+
+/// 设备注册签名：值排序拼接，md5("1014" + values + "1014")
+pub fn signature_register_params(params: &Value) -> String {
+    let mut vals: Vec<String> = params
+        .as_object()
+        .map(|o| {
+            o.values()
+                .map(json_scalar_to_string)
+                .collect::<Vec<_>>()
+        })
+        .unwrap_or_default();
+    vals.sort();
+    md5_hex(format!("{SALT_REGISTER}{}{SALT_REGISTER}", vals.join("")).as_bytes())
+}
+
+/// signKey：md5(hash + salt + appid + mid + userid)
+pub fn sign_key(hash: &str, mid: &str, userid: &str, appid: u32, lite: bool) -> String {
+    let salt = if lite { SALT_SIGN_KEY_LITE } else { SALT_SIGN_KEY };
+    let appid = if lite && appid == APPID { LITE_APPID } else { appid };
+    md5_hex(format!("{hash}{salt}{appid}{mid}{userid}").as_bytes())
+}
+
+/// signParamsKey：md5(appid + 盐 + clientver + clienttime_ms)
+pub fn sign_params_key(clienttime_ms: u64, lite: bool) -> String {
+    let salt = if lite { SALT_ANDROID_LITE } else { SALT_ANDROID };
+    let (appid, ver) = if lite {
+        (LITE_APPID, LITE_CLIENTVER)
+    } else {
+        (APPID, CLIENTVER)
+    };
+    md5_hex(format!("{appid}{salt}{ver}{clienttime_ms}").as_bytes())
+}
+
+/// 按 key 字母序拼 "k=v" 连续串；stringify=true 时对象值 JSON 化
+fn concat_sorted_pairs(params: &Value, stringify: bool) -> String {
+    let mut pairs: Vec<(String, String)> = params
+        .as_object()
+        .map(|o| {
+            o.iter()
+                .map(|(k, v)| {
+                    let val = if stringify && (v.is_object() || v.is_array()) {
+                        serde_json::to_string(v).unwrap_or_default()
+                    } else {
+                        json_scalar_to_string(v)
+                    };
+                    (k.clone(), val)
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    pairs.sort();
+    pairs.into_iter().map(|(k, v)| format!("{k}={v}")).collect()
+}
+
+fn json_scalar_to_string(v: &Value) -> String {
+    match v {
+        Value::String(s) => s.clone(),
+        Value::Object(_) | Value::Array(_) => serde_json::to_string(v).unwrap_or_default(),
+        other => other.to_string(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn web_signature_matches_oracle() {
+        let p = json!({"appid":1001,"clientver":11430,"mid":"x","dfid":"-","uuid":"-","clienttime":1700000000});
+        assert_eq!(signature_web_params(&p, None), "49fe867a331ad724d93122546d1c00ae");
+    }
+
+    #[test]
+    fn web_signature_with_body_matches_oracle() {
+        let p = json!({"a":1,"b":"hello","c":"中文"});
+        assert_eq!(
+            signature_web_params(&p, Some(r#"{"body":true}"#)),
+            "ee29b2b74baedcd5f8f072a03083e56b"
+        );
+    }
+
+    #[test]
+    fn android_signature_matches_oracle() {
+        let p = json!({"appid":1001,"clientver":11430,"mid":"abc","dfid":"-","clienttime":1700000000,"hash":"2B9F770516C05517A2EDD07AE0E39743"});
+        assert_eq!(signature_android_params(&p, None, false), "052a67e1a16f703a4eff97570472cc80");
+    }
+
+    #[test]
+    fn android_nested_matches_oracle() {
+        let p = json!({"x":1,"y":{"k":"v"},"z":2});
+        assert_eq!(signature_android_params(&p, Some("POSTBODY"), false), "195a5210eaa137badaa3eae6bb89aa69");
+    }
+
+    #[test]
+    fn register_signature_matches_oracle() {
+        let p = json!({"b":"2","a":"1","c":"3"});
+        assert_eq!(signature_register_params(&p), "a7836eb68ad8a7b16376d2f1b49bee53");
+    }
+
+    #[test]
+    fn sign_key_matches_oracle() {
+        assert_eq!(
+            sign_key("2B9F770516C05517A2EDD07AE0E39743", "mid_value", "12345", 1001, false),
+            "011451f5caf195699c3e07aef7f8d5b8"
+        );
+    }
+
+    #[test]
+    fn sign_params_key_matches_oracle() {
+        assert_eq!(sign_params_key(1700000000, false), "a1f65b6a8fe7e191521406ce8661ae02");
+    }
+}

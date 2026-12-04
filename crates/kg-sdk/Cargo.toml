@@ -1,0 +1,12 @@
+[package]
+name = "kg-sdk"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+kg-core = { path = "../kg-core" }
+serde.workspace = true
+serde_json.workspace = true
+
+[lib]

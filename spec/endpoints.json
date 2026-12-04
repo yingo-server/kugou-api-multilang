@@ -1,0 +1,6085 @@
+{
+  "summary": {
+    "total": 246,
+    "static": 219,
+    "complex": 27,
+    "credential_flows": 6,
+    "by_domain": {
+      "ai": 2,
+      "album": 5,
+      "artist": 10,
+      "audio": 5,
+      "blacklist": 2,
+      "brush": 1,
+      "captcha": 1,
+      "comment": 12,
+      "discovery": 6,
+      "effects": 6,
+      "everyday": 4,
+      "favorite": 1,
+      "fm": 4,
+      "get": 3,
+      "home": 1,
+      "images": 2,
+      "import": 1,
+      "ip": 5,
+      "kmr": 1,
+      "krm": 1,
+      "lastest": 1,
+      "listen": 5,
+      "login": 15,
+      "longaudio": 9,
+      "lyric": 1,
+      "mv": 2,
+      "pc": 1,
+      "personal": 1,
+      "playhistory": 1,
+      "playlist": 16,
+      "privilege": 1,
+      "rank": 5,
+      "recommend": 1,
+      "register": 1,
+      "scene": 8,
+      "search": 7,
+      "server": 1,
+      "sheet": 6,
+      "sidedt": 1,
+      "singer": 1,
+      "song": 10,
+      "team": 6,
+      "theme": 4,
+      "top": 6,
+      "user": 32,
+      "verify": 1,
+      "video": 5,
+      "youth": 22,
+      "yueku": 3
+    }
+  },
+  "endpoints": [
+    {
+      "name": "ai_recommend",
+      "route": "/ai/recommend",
+      "domains": "ai",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_audio_id",
+        "cookie",
+        "userid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "ai_recommend_song",
+      "route": "/ai/recommend/song",
+      "domains": "ai",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "page",
+        "pagesize",
+        "source"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "album",
+      "route": "/album",
+      "domains": "album",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_id",
+        "cookie",
+        "dfid",
+        "fields",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "album_detail",
+      "route": "/album/detail",
+      "domains": "album",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id",
+        "is_buy"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "album_dycover",
+      "route": "/album/dycover",
+      "domains": "album",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_audio_id",
+        "album_id",
+        "cookie",
+        "query"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "album_shop",
+      "route": "/album/shop",
+      "domains": "album",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "album_songs",
+      "route": "/album/songs",
+      "domains": "album",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id",
+        "is_buy",
+        "page",
+        "pagesize"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "artist_albums",
+      "route": "/artist/albums",
+      "domains": "artist",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id",
+        "page",
+        "pagesize",
+        "sort"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "artist_audios",
+      "route": "/artist/audios",
+      "domains": "artist",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id",
+        "page",
+        "pagesize",
+        "sort"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "artist_audios_new",
+      "route": "/artist/audios/new",
+      "domains": "artist",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id",
+        "page",
+        "pagesize",
+        "sort"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "artist_detail",
+      "route": "/artist/detail",
+      "domains": "artist",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "artist_follow",
+      "route": "/artist/follow",
+      "domains": "artist",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "artist_follow_newsongs",
+      "route": "/artist/follow/newsongs",
+      "domains": "artist",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "last_album_id",
+        "opt_sort",
+        "pagesize"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "artist_honour",
+      "route": "/artist/honour",
+      "domains": "artist",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id",
+        "page",
+        "pagesize"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "artist_lists",
+      "route": "/artist/lists",
+      "domains": "artist",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "hotsize",
+        "musician",
+        "sextypes",
+        "type"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "artist_unfollow",
+      "route": "/artist/unfollow",
+      "domains": "artist",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "artist_videos",
+      "route": "/artist/videos",
+      "domains": "artist",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id",
+        "page",
+        "pagesize",
+        "tag"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "audio",
+      "route": "/audio",
+      "domains": "audio",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "dfid",
+        "hash",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "audio_accompany_matching",
+      "route": "/audio/accompany/matching",
+      "domains": "audio",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "fileName",
+        "hash",
+        "mixId"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "audio_ktv_total",
+      "route": "/audio/ktv/total",
+      "domains": "audio",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "singerName",
+        "songHash",
+        "songId"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "audio_match",
+      "route": "/audio/match",
+      "domains": "audio",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "data",
+        "userid"
+      ],
+      "cookie_fields": [
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "audio_related",
+      "route": "/audio/related",
+      "domains": "audio",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_audio_id",
+        "cookie",
+        "page",
+        "pagesize",
+        "show_detail",
+        "show_type",
+        "sort",
+        "type"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "blacklist",
+      "route": "/blacklist",
+      "domains": "blacklist",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "hash",
+        "isDelete",
+        "items",
+        "label",
+        "mixsongid",
+        "moduleId",
+        "name",
+        "singerid",
+        "source",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "blacklist_list",
+      "route": "/blacklist/list",
+      "domains": "blacklist",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "label",
+        "moduleId",
+        "page",
+        "pagesize",
+        "source",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "brush",
+      "route": "/brush",
+      "domains": "brush",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "mode",
+        "song_pool_id",
+        "userid",
+        "vipType"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "userid",
+        "vip_type"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "captcha_sent",
+      "route": "/captcha/sent",
+      "domains": "captcha",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "mobile"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "comment_album",
+      "route": "/comment/album",
+      "domains": "comment",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id",
+        "page",
+        "pagesize",
+        "show_classify",
+        "show_hotword_list"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "comment_album_send",
+      "route": "/comment/album/send",
+      "domains": "comment",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_id",
+        "album_name",
+        "childrenid",
+        "childrenname",
+        "content",
+        "id",
+        "name",
+        "special_id"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "comment_count",
+      "route": "/comment/count",
+      "domains": "comment",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "hash",
+        "special_id"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "comment_floor",
+      "route": "/comment/floor",
+      "domains": "comment",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "code",
+        "cookie",
+        "mixsongid",
+        "page",
+        "pagesize",
+        "resourceType",
+        "resource_type",
+        "show_classify",
+        "show_hotword_list",
+        "special_id",
+        "tid"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "comment_floor_send",
+      "route": "/comment/floor/send",
+      "domains": "comment",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_name",
+        "childrenid",
+        "childrenname",
+        "code",
+        "content",
+        "id",
+        "name",
+        "playlist_name",
+        "resourceType",
+        "resource_type",
+        "song_name",
+        "special_id",
+        "tid"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "comment_music",
+      "route": "/comment/music",
+      "domains": "comment",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "mixsongid",
+        "page",
+        "pagesize",
+        "show_classify",
+        "show_hotword_list"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "comment_music_classify",
+      "route": "/comment/music/classify",
+      "domains": "comment",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "mixsongid",
+        "page",
+        "pagesize",
+        "sort",
+        "type_id"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "comment_music_del",
+      "route": "/comment/music/del",
+      "domains": "comment",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_audio_id",
+        "childrenid",
+        "cid",
+        "comment_id",
+        "mixsongid",
+        "special_id"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "comment_music_hotword",
+      "route": "/comment/music/hotword",
+      "domains": "comment",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "hot_word",
+        "mixsongid",
+        "page",
+        "pagesize"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "comment_music_send",
+      "route": "/comment/music/send",
+      "domains": "comment",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_audio_id",
+        "childrenid",
+        "childrenname",
+        "content",
+        "id",
+        "mixsongid",
+        "name",
+        "song_name",
+        "special_id"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "comment_playlist",
+      "route": "/comment/playlist",
+      "domains": "comment",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id",
+        "page",
+        "pagesize",
+        "show_classify",
+        "show_hotword_list"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "comment_playlist_send",
+      "route": "/comment/playlist/send",
+      "domains": "comment",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "childrenid",
+        "childrenname",
+        "content",
+        "id",
+        "name",
+        "playlist_id",
+        "playlist_name",
+        "special_id"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "discovery_card_channel",
+      "route": "/discovery/card/channel",
+      "domains": "discovery",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "bi_index",
+        "cookie",
+        "label",
+        "u_info"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "mid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "discovery_card_lab",
+      "route": "/discovery/card/lab",
+      "domains": "discovery",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "mid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "discovery_card_longaudio",
+      "route": "/discovery/card/longaudio",
+      "domains": "discovery",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_playlist",
+        "cookie"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "mid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "discovery_card_recommend",
+      "route": "/discovery/card/recommend",
+      "domains": "discovery",
+      "complexity": "complex",
+      "calls": [
+        {
+          "index": 0,
+          "url": "/card/v1/pxy/${batchEndpoint}",
+          "method": "POST",
+          "encrypt": "android",
+          "x_router": null,
+          "base_url": null,
+          "is_get": false,
+          "has_data": false,
+          "has_response_type_arraybuffer": false
+        }
+      ],
+      "params": [
+        "album_playlist",
+        "bi_index",
+        "card_size",
+        "cards",
+        "cookie",
+        "endpoint",
+        "full",
+        "label",
+        "page",
+        "parse",
+        "source_mixsong",
+        "tagid",
+        "u_info",
+        "ufeature"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "mid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "discovery_card_single",
+      "route": "/discovery/card/single",
+      "domains": "discovery",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_playlist",
+        "bi_index",
+        "card_id",
+        "cookie",
+        "label",
+        "page",
+        "pagesize",
+        "source_mixsong",
+        "tagid",
+        "u_info"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "mid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "discovery_card_tag",
+      "route": "/discovery/card/tag",
+      "domains": "discovery",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "source_mixsong",
+        "tagid",
+        "u_info"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "mid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "effects_artist",
+      "route": "/effects/artist",
+      "domains": "effects",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "page",
+        "pagesize"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "effects_brand",
+      "route": "/effects/brand",
+      "domains": "effects",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "page",
+        "pagesize"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "effects_brand_detail",
+      "route": "/effects/brand/detail",
+      "domains": "effects",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "brand_id",
+        "cookie",
+        "page",
+        "pagesize"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "effects_car_brand",
+      "route": "/effects/car/brand",
+      "domains": "effects",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "effects_car_brand_lists",
+      "route": "/effects/car/brand/lists",
+      "domains": "effects",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "page",
+        "pagesize",
+        "rel_id"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "effects_match",
+      "route": "/effects/match",
+      "domains": "effects",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "everyday_friend",
+      "route": "/everyday/friend",
+      "domains": "everyday",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "everyday_history",
+      "route": "/everyday/history",
+      "domains": "everyday",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "date",
+        "history_name",
+        "mode",
+        "platform"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "everyday_recommend",
+      "route": "/everyday/recommend",
+      "domains": "everyday",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "platform"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "everyday_style_recommend",
+      "route": "/everyday/style/recommend",
+      "domains": "everyday",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "platform",
+        "tagids"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "favorite_count",
+      "route": "/favorite/count",
+      "domains": "favorite",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "mixsongids"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "fm_class",
+      "route": "/fm/class",
+      "domains": "fm",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "userid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "fm_image",
+      "route": "/fm/image",
+      "domains": "fm",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "dfid",
+        "fmid",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "fm_recommend",
+      "route": "/fm/recommend",
+      "domains": "fm",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "dfid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "fm_songs",
+      "route": "/fm/songs",
+      "domains": "fm",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "fmid",
+        "fmoffset",
+        "fmsize",
+        "fmtype",
+        "offset",
+        "size",
+        "type",
+        "userid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "get_mode_info",
+      "route": "/get/mode/info",
+      "domains": "get",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "model_id",
+        "page",
+        "pagesize"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "get_model",
+      "route": "/get/model",
+      "domains": "get",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "page",
+        "pagesize",
+        "sort"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "get_verify_info",
+      "route": "/get/verify/info",
+      "domains": "get",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "eventid",
+        "platid",
+        "userid"
+      ],
+      "cookie_fields": [
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "home_discover",
+      "route": "/home/discover",
+      "domains": "home",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "go_ky_extra",
+        "pagesize",
+        "recall_type",
+        "support",
+        "today_play_num",
+        "userid"
+      ],
+      "cookie_fields": [
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "images",
+      "route": "/images",
+      "domains": "images",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_audio_id",
+        "album_id",
+        "cookie",
+        "count",
+        "hash"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "images_audio",
+      "route": "/images/audio",
+      "domains": "images",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_audio_id",
+        "audio_id",
+        "cookie",
+        "count",
+        "filename",
+        "hash"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "import_playlist",
+      "route": "/import/playlist",
+      "domains": "import",
+      "complexity": "complex",
+      "calls": [
+        {
+          "index": 0,
+          "url": "'/assetservice/import/v1/add_task'",
+          "method": "GET",
+          "encrypt": "android",
+          "x_router": null,
+          "base_url": null,
+          "is_get": false,
+          "has_data": true,
+          "has_response_type_arraybuffer": false
+        },
+        {
+          "index": 1,
+          "url": "'/assetservice/import/v1/task_count'",
+          "method": "GET",
+          "encrypt": "android",
+          "x_router": null,
+          "base_url": null,
+          "is_get": false,
+          "has_data": true,
+          "has_response_type_arraybuffer": false
+        },
+        {
+          "index": 2,
+          "url": "'/assetservice/import/v1/query_task_status'",
+          "method": "GET",
+          "encrypt": "android",
+          "x_router": null,
+          "base_url": null,
+          "is_get": false,
+          "has_data": true,
+          "has_response_type_arraybuffer": false
+        },
+        {
+          "index": 3,
+          "url": "'/pubsongs/v1/query_task'",
+          "method": "GET",
+          "encrypt": "android",
+          "x_router": null,
+          "base_url": null,
+          "is_get": false,
+          "has_data": true,
+          "has_response_type_arraybuffer": false
+        }
+      ],
+      "params": [
+        "body",
+        "cookie"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "token",
+        "userid",
+        "uuid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "ip",
+      "route": "/ip",
+      "domains": "ip",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id",
+        "page",
+        "pagesize",
+        "type"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "ip_dateil",
+      "route": "/ip/dateil",
+      "domains": "ip",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "ip_playlist",
+      "route": "/ip/playlist",
+      "domains": "ip",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id",
+        "page",
+        "pagesize"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "ip_zone",
+      "route": "/ip/zone",
+      "domains": "ip",
+      "complexity": "static",
+      "calls": [
+        {
+          "index": 0,
+          "url": "/v1/zone/index",
+          "method": "GET",
+          "encrypt": "android",
+          "x_router": "yuekucategory.kugou.com",
+          "base_url": null,
+          "is_get": true,
+          "has_data": false,
+          "has_response_type_arraybuffer": false
+        }
+      ],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "ip_zone_home",
+      "route": "/ip/zone/home",
+      "domains": "ip",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "kmr_audio_mv",
+      "route": "/kmr/audio/mv",
+      "domains": "kmr",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_audio_id",
+        "cookie",
+        "fields"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "krm_audio",
+      "route": "/krm/audio",
+      "domains": "krm",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_audio_id",
+        "cookie",
+        "fields"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "lastest_songs_listen",
+      "route": "/lastest/songs/listen",
+      "domains": "lastest",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "pagesize",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "listen_together_chat",
+      "route": "/listen/together/chat",
+      "domains": "listen",
+      "complexity": "static",
+      "calls": [],
+      "params": [],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "listen_together_discovery",
+      "route": "/listen/together/discovery",
+      "domains": "listen",
+      "complexity": "static",
+      "calls": [],
+      "params": [],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "listen_together_music",
+      "route": "/listen/together/music",
+      "domains": "listen",
+      "complexity": "static",
+      "calls": [],
+      "params": [],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "listen_together_room",
+      "route": "/listen/together/room",
+      "domains": "listen",
+      "complexity": "static",
+      "calls": [],
+      "params": [],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "listen_together_study",
+      "route": "/listen/together/study",
+      "domains": "listen",
+      "complexity": "static",
+      "calls": [],
+      "params": [],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "login",
+      "route": "/login",
+      "domains": "login",
+      "complexity": "complex",
+      "calls": [
+        {
+          "index": 0,
+          "url": "'/v9/login_by_pwd'",
+          "method": "POST",
+          "encrypt": "android",
+          "x_router": "login.user.kugou.com",
+          "base_url": null,
+          "is_get": false,
+          "has_data": true,
+          "has_response_type_arraybuffer": false
+        }
+      ],
+      "params": [
+        "code",
+        "cookie",
+        "password",
+        "username"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_DEV",
+        "push"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": [
+        "credential_aes_session"
+      ],
+      "credential_flow": true
+    },
+    {
+      "name": "login_cellphone",
+      "route": "/login/cellphone",
+      "domains": "login",
+      "complexity": "complex",
+      "calls": [
+        {
+          "index": 0,
+          "url": "/v7/login_by_verifycode",
+          "method": "POST",
+          "encrypt": "android",
+          "x_router": null,
+          "base_url": "https://loginserviceretry.kugou.com",
+          "is_get": false,
+          "has_data": true,
+          "has_response_type_arraybuffer": false
+        }
+      ],
+      "params": [
+        "code",
+        "cookie",
+        "mobile",
+        "userid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_DEV",
+        "KUGOU_API_GUID",
+        "KUGOU_API_MAC",
+        "dfid",
+        "push"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": [
+        "credential_aes_session"
+      ],
+      "credential_flow": true
+    },
+    {
+      "name": "login_device",
+      "route": "/login/device",
+      "domains": "login",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "login_device_kick",
+      "route": "/login/device/kick",
+      "domains": "login",
+      "complexity": "static",
+      "calls": [
+        {
+          "index": 0,
+          "url": "'/loginservice/v1/dev_logout'",
+          "method": "GET",
+          "encrypt": "android",
+          "x_router": null,
+          "base_url": null,
+          "is_get": true,
+          "has_data": false,
+          "has_response_type_arraybuffer": false
+        }
+      ],
+      "params": [
+        "cookie",
+        "dfid",
+        "mid",
+        "t",
+        "t_appid",
+        "t_clientver",
+        "t_mid",
+        "token",
+        "userid",
+        "uuid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "token",
+        "userid",
+        "uuid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "login_openplat",
+      "route": "/login/openplat",
+      "domains": "login",
+      "complexity": "complex",
+      "calls": [],
+      "params": [
+        "code",
+        "cookie"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_DEV",
+        "KUGOU_API_GUID",
+        "KUGOU_API_MAC",
+        "push"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": true,
+      "uses_weixin": true,
+      "uses_qq_ptlogin": false,
+      "notes": [
+        "credential_aes_session",
+        "openplat"
+      ],
+      "credential_flow": true
+    },
+    {
+      "name": "login_qq",
+      "route": "/login/qq",
+      "domains": "login",
+      "complexity": "complex",
+      "calls": [
+        {
+          "index": 0,
+          "url": "/v6/login_by_openplat",
+          "method": "POST",
+          "encrypt": "android",
+          "x_router": "login.user.kugou.com",
+          "base_url": null,
+          "is_get": false,
+          "has_data": true,
+          "has_response_type_arraybuffer": false
+        }
+      ],
+      "params": [
+        "access_token",
+        "cookie",
+        "openid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_DEV",
+        "KUGOU_API_GUID",
+        "KUGOU_API_MAC",
+        "push"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": [
+        "credential_aes_session",
+        "openplat"
+      ],
+      "credential_flow": true
+    },
+    {
+      "name": "login_qq_qr_check",
+      "route": "/login/qq/qr/check",
+      "domains": "login",
+      "complexity": "complex",
+      "calls": [],
+      "params": [
+        "cookie",
+        "pt_login_sig",
+        "pt_openlogin_data",
+        "ptqrtoken",
+        "qrsig",
+        "xlogin_url"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_DEV",
+        "KUGOU_API_GUID",
+        "KUGOU_API_MAC",
+        "includes",
+        "push"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": true,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": true,
+      "notes": [
+        "credential_aes_session",
+        "openplat"
+      ],
+      "credential_flow": true
+    },
+    {
+      "name": "login_qq_qr_create",
+      "route": "/login/qq/qr/create",
+      "domains": "login",
+      "complexity": "complex",
+      "calls": [],
+      "params": [],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": true,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": true,
+      "notes": []
+    },
+    {
+      "name": "login_qr_authorize",
+      "route": "/login/qr/authorize",
+      "domains": "login",
+      "complexity": "static",
+      "calls": [
+        {
+          "index": 0,
+          "url": "'/v2/scan'",
+          "method": "GET",
+          "encrypt": "android",
+          "x_router": null,
+          "base_url": null,
+          "is_get": false,
+          "has_data": true,
+          "has_response_type_arraybuffer": false
+        }
+      ],
+      "params": [
+        "appid",
+        "cookie",
+        "plat",
+        "qrcode"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": [
+        "qr_poll"
+      ]
+    },
+    {
+      "name": "login_qr_check",
+      "route": "/login/qr/check",
+      "domains": "login",
+      "complexity": "static",
+      "calls": [
+        {
+          "index": 0,
+          "url": "'/v2/get_userinfo_qrcode'",
+          "method": "GET",
+          "encrypt": "web",
+          "x_router": null,
+          "base_url": "https://login-user.kugou.com",
+          "is_get": true,
+          "has_data": false,
+          "has_response_type_arraybuffer": false
+        }
+      ],
+      "params": [
+        "cookie",
+        "key"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_DEV",
+        "push"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": [
+        "qr_poll"
+      ]
+    },
+    {
+      "name": "login_qr_create",
+      "route": "/login/qr/create",
+      "domains": "login",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "key",
+        "qrimg"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": true,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": [
+        "qr_poll"
+      ]
+    },
+    {
+      "name": "login_qr_key",
+      "route": "/login/qr/key",
+      "domains": "login",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "type"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": [
+        "qr_poll"
+      ]
+    },
+    {
+      "name": "login_token",
+      "route": "/login/token",
+      "domains": "login",
+      "complexity": "complex",
+      "calls": [
+        {
+          "index": 0,
+          "url": "/v5/login_by_token",
+          "method": "POST",
+          "encrypt": "android",
+          "x_router": null,
+          "base_url": "http://login.user.kugou.com",
+          "is_get": false,
+          "has_data": true,
+          "has_response_type_arraybuffer": false
+        }
+      ],
+      "params": [
+        "cookie",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_DEV",
+        "KUGOU_API_GUID",
+        "KUGOU_API_MAC",
+        "dfid",
+        "push",
+        "t1",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": [
+        "credential_aes_session"
+      ],
+      "credential_flow": true
+    },
+    {
+      "name": "login_wx_check",
+      "route": "/login/wx/check",
+      "domains": "login",
+      "complexity": "complex",
+      "calls": [],
+      "params": [
+        "uuid"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": true,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "login_wx_create",
+      "route": "/login/wx/create",
+      "domains": "login",
+      "complexity": "complex",
+      "calls": [],
+      "params": [],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": true,
+      "uses_weixin": true,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "longaudio_album_audios",
+      "route": "/longaudio/album/audios",
+      "domains": "longaudio",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_id",
+        "cookie",
+        "page",
+        "pagesize"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "longaudio_album_detail",
+      "route": "/longaudio/album/detail",
+      "domains": "longaudio",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_id",
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "longaudio_album_list",
+      "route": "/longaudio/album/list",
+      "domains": "longaudio",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "gender",
+        "page",
+        "page_size",
+        "sort",
+        "status",
+        "tag_id"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "longaudio_daily_recommend",
+      "route": "/longaudio/daily/recommend",
+      "domains": "longaudio",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "page",
+        "pagesize"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "longaudio_rank_recommend",
+      "route": "/longaudio/rank/recommend",
+      "domains": "longaudio",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "longaudio_search",
+      "route": "/longaudio/search",
+      "domains": "longaudio",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "keyword",
+        "keywords",
+        "page",
+        "pagesize",
+        "userid"
+      ],
+      "cookie_fields": [
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "longaudio_tag_list",
+      "route": "/longaudio/tag/list",
+      "domains": "longaudio",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "longaudio_vip_recommend",
+      "route": "/longaudio/vip/recommend",
+      "domains": "longaudio",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "longaudio_week_recommend",
+      "route": "/longaudio/week/recommend",
+      "domains": "longaudio",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "lyric",
+      "route": "/lyric",
+      "domains": "lyric",
+      "complexity": "static",
+      "calls": [
+        {
+          "index": 0,
+          "url": "'/download'",
+          "method": "GET",
+          "encrypt": "android",
+          "x_router": null,
+          "base_url": "https://lyrics.kugou.com",
+          "is_get": true,
+          "has_data": false,
+          "has_response_type_arraybuffer": false
+        }
+      ],
+      "params": [
+        "accesskey",
+        "client",
+        "cookie",
+        "decode",
+        "fmt",
+        "id"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "mv_collect",
+      "route": "/mv/collect",
+      "domains": "mv",
+      "complexity": "static",
+      "calls": [
+        {
+          "index": 0,
+          "url": "'/v1/collect'",
+          "method": "POST",
+          "encrypt": "android",
+          "x_router": null,
+          "base_url": "https://collectservice.kugou.com",
+          "is_get": false,
+          "has_data": true,
+          "has_response_type_arraybuffer": true
+        }
+      ],
+      "params": [
+        "cookie",
+        "dfid",
+        "id",
+        "mid",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "dfid",
+        "mid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "mv_collect_del",
+      "route": "/mv/collect/del",
+      "domains": "mv",
+      "complexity": "static",
+      "calls": [
+        {
+          "index": 0,
+          "url": "'/v1/cancel_collect'",
+          "method": "POST",
+          "encrypt": "android",
+          "x_router": null,
+          "base_url": "https://collectservice.kugou.com",
+          "is_get": false,
+          "has_data": true,
+          "has_response_type_arraybuffer": true
+        }
+      ],
+      "params": [
+        "cookie",
+        "dfid",
+        "id",
+        "mid",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "dfid",
+        "mid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "pc_diantai",
+      "route": "/pc/diantai",
+      "domains": "pc",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "userid"
+      ],
+      "cookie_fields": [
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "personal_fm",
+      "route": "/personal/fm",
+      "domains": "personal",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "action",
+        "cookie",
+        "cur_mark",
+        "hash",
+        "is_overplay",
+        "mode",
+        "platform",
+        "playtime",
+        "remain_songcnt",
+        "song_pool_id",
+        "songid",
+        "token",
+        "userid",
+        "vipType"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "token",
+        "userid",
+        "vip_type"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "playhistory_upload",
+      "route": "/playhistory/upload",
+      "domains": "playhistory",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "mxid",
+        "pc",
+        "time",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "playlist_add",
+      "route": "/playlist/add",
+      "domains": "playlist",
+      "complexity": "complex",
+      "calls": [],
+      "params": [
+        "cookie",
+        "is_pri",
+        "list_create_gid",
+        "list_create_listid",
+        "list_create_userid",
+        "name",
+        "source",
+        "token",
+        "type",
+        "userid"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": true,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "playlist_del",
+      "route": "/playlist/del",
+      "domains": "playlist",
+      "complexity": "complex",
+      "calls": [
+        {
+          "index": 0,
+          "url": "'/v2/delete_list'",
+          "method": "POST",
+          "encrypt": "android",
+          "x_router": "cloudlist.service.kugou.com",
+          "base_url": null,
+          "is_get": false,
+          "has_data": true,
+          "has_response_type_arraybuffer": true
+        }
+      ],
+      "params": [
+        "cookie",
+        "listid",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": true,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "playlist_detail",
+      "route": "/playlist/detail",
+      "domains": "playlist",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "ids",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "playlist_effect",
+      "route": "/playlist/effect",
+      "domains": "playlist",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "page",
+        "pagesize"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "playlist_pic",
+      "route": "/playlist/pic",
+      "domains": "playlist",
+      "complexity": "complex",
+      "calls": [],
+      "params": [
+        "cookie",
+        "data",
+        "total_ver"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": true,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "playlist_pic_upload",
+      "route": "/playlist/pic/upload",
+      "domains": "playlist",
+      "complexity": "complex",
+      "calls": [],
+      "params": [
+        "data",
+        "extendName",
+        "file",
+        "md5",
+        "type"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": true,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "playlist_share_official",
+      "route": "/playlist/share/official",
+      "domains": "playlist",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id",
+        "type",
+        "userid"
+      ],
+      "cookie_fields": [
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "playlist_similar",
+      "route": "/playlist/similar",
+      "domains": "playlist",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "ids",
+        "userid"
+      ],
+      "cookie_fields": [
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "playlist_sort",
+      "route": "/playlist/sort",
+      "domains": "playlist",
+      "complexity": "complex",
+      "calls": [],
+      "params": [
+        "cookie",
+        "data",
+        "total_ver"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": true,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "playlist_tags",
+      "route": "/playlist/tags",
+      "domains": "playlist",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "playlist_track_all",
+      "route": "/playlist/track/all",
+      "domains": "playlist",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id",
+        "page",
+        "pagesize"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "playlist_track_all_new",
+      "route": "/playlist/track/all/new",
+      "domains": "playlist",
+      "complexity": "complex",
+      "calls": [],
+      "params": [
+        "cookie",
+        "listid",
+        "page",
+        "pagesize",
+        "token",
+        "type",
+        "userid"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": true,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "playlist_tracks_add",
+      "route": "/playlist/tracks/add",
+      "domains": "playlist",
+      "complexity": "complex",
+      "calls": [],
+      "params": [
+        "cookie",
+        "data",
+        "listid",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": true,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "playlist_tracks_del",
+      "route": "/playlist/tracks/del",
+      "domains": "playlist",
+      "complexity": "complex",
+      "calls": [],
+      "params": [
+        "cookie",
+        "fileids",
+        "listid",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": true,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "playlist_tracks_sort",
+      "route": "/playlist/tracks/sort",
+      "domains": "playlist",
+      "complexity": "complex",
+      "calls": [],
+      "params": [
+        "cookie",
+        "data",
+        "list_ver",
+        "listid",
+        "type"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": true,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "playlist_update",
+      "route": "/playlist/update",
+      "domains": "playlist",
+      "complexity": "complex",
+      "calls": [],
+      "params": [
+        "cookie",
+        "intro",
+        "listid",
+        "name",
+        "pic",
+        "sort",
+        "tags",
+        "total_ver",
+        "type"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": true,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "privilege_lite",
+      "route": "/privilege/lite",
+      "domains": "privilege",
+      "complexity": "static",
+      "calls": [
+        {
+          "index": 0,
+          "url": "'/v2/get_res_privilege/lite'",
+          "method": "POST",
+          "encrypt": "android",
+          "x_router": "media.store.kugou.com",
+          "base_url": null,
+          "is_get": false,
+          "has_data": true,
+          "has_response_type_arraybuffer": false
+        }
+      ],
+      "params": [
+        "album_audio_id",
+        "album_id",
+        "cookie",
+        "hash",
+        "qualities"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "rank_audio",
+      "route": "/rank/audio",
+      "domains": "rank",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "page",
+        "pagesize",
+        "rank_cid",
+        "rankid"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "rank_info",
+      "route": "/rank/info",
+      "domains": "rank",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_img",
+        "cookie",
+        "rank_cid",
+        "rankid",
+        "zone"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "rank_list",
+      "route": "/rank/list",
+      "domains": "rank",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "withsong"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "rank_top",
+      "route": "/rank/top",
+      "domains": "rank",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "rank_vol",
+      "route": "/rank/vol",
+      "domains": "rank",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "rank_cid",
+        "rankid"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "recommend_songs",
+      "route": "/recommend/songs",
+      "domains": "recommend",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "platform",
+        "userid"
+      ],
+      "cookie_fields": [
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "register_dev",
+      "route": "/register/dev",
+      "domains": "register",
+      "complexity": "static",
+      "calls": [
+        {
+          "index": 0,
+          "url": "'/risk/v3/r_register_dev'",
+          "method": "POST",
+          "encrypt": "android",
+          "x_router": null,
+          "base_url": "https://userservice.kugou.com",
+          "is_get": false,
+          "has_data": true,
+          "has_response_type_arraybuffer": true
+        }
+      ],
+      "params": [
+        "accelerometer",
+        "accelerometerValue",
+        "availableRamSize",
+        "availableRomSize",
+        "availableSDSize",
+        "basebandVer",
+        "batteryLevel",
+        "batteryStatus",
+        "brand",
+        "buildSerial",
+        "cookie",
+        "device",
+        "gravity",
+        "gravityValue",
+        "gyroscope",
+        "gyroscopeValue",
+        "imei",
+        "imsi",
+        "light",
+        "lightValue",
+        "magnetic",
+        "magneticValue",
+        "manufacturer",
+        "orientation",
+        "orientationValue",
+        "pressure",
+        "pressureValue",
+        "step_counter",
+        "step_counterValue",
+        "temperature",
+        "temperatureValue",
+        "token",
+        "userid",
+        "uuid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_GUID",
+        "push",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "scene_audio_list",
+      "route": "/scene/audio/list",
+      "domains": "scene",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id",
+        "module_id",
+        "page",
+        "pagesize",
+        "tag",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "scene_collection_list",
+      "route": "/scene/collection/list",
+      "domains": "scene",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "page",
+        "pagesize",
+        "tag_id",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "scene_lists",
+      "route": "/scene/lists",
+      "domains": "scene",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "scene_lists_v2",
+      "route": "/scene/lists/v2",
+      "domains": "scene",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id",
+        "page",
+        "pagesize",
+        "sort",
+        "userid"
+      ],
+      "cookie_fields": [
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "scene_module",
+      "route": "/scene/module",
+      "domains": "scene",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "scene_module_info",
+      "route": "/scene/module/info",
+      "domains": "scene",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id",
+        "module_id"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "scene_music",
+      "route": "/scene/music",
+      "domains": "scene",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id",
+        "page",
+        "pagesize"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "scene_video_list",
+      "route": "/scene/video/list",
+      "domains": "scene",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "page",
+        "pagesize",
+        "tag_id",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "search",
+      "route": "/search",
+      "domains": "search",
+      "complexity": "static",
+      "calls": [
+        {
+          "index": 0,
+          "url": "'/v2/search/song'",
+          "method": "GET",
+          "encrypt": "android",
+          "x_router": "complexsearch.kugou.com",
+          "base_url": null,
+          "is_get": true,
+          "has_data": false,
+          "has_response_type_arraybuffer": false
+        },
+        {
+          "index": 1,
+          "url": "'/v1/search/album'",
+          "method": "GET",
+          "encrypt": "android",
+          "x_router": "complexsearch.kugou.com",
+          "base_url": null,
+          "is_get": true,
+          "has_data": false,
+          "has_response_type_arraybuffer": false
+        }
+      ],
+      "params": [
+        "area_code",
+        "category",
+        "cookie",
+        "iscorrection",
+        "keyword",
+        "keywords",
+        "page",
+        "pagesize",
+        "privilegefilter",
+        "searchsong",
+        "sorttype",
+        "tag",
+        "type"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "search_complex",
+      "route": "/search/complex",
+      "domains": "search",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "keywords",
+        "page",
+        "pagesize"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "search_default",
+      "route": "/search/default",
+      "domains": "search",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "userid",
+        "vip_type"
+      ],
+      "cookie_fields": [
+        "userid",
+        "vip_type"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "search_hot",
+      "route": "/search/hot",
+      "domains": "search",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "search_lyric",
+      "route": "/search/lyric",
+      "domains": "search",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_audio_id",
+        "cookie",
+        "duration",
+        "hash",
+        "keywords",
+        "man"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "search_mixed",
+      "route": "/search/mixed",
+      "domains": "search",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "area_code",
+        "clientver",
+        "cookie",
+        "cursor",
+        "iscorrection",
+        "keyword",
+        "vip_status"
+      ],
+      "cookie_fields": [
+        "vip_type"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "search_suggest",
+      "route": "/search/suggest",
+      "domains": "search",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "albumTipCount",
+        "cookie",
+        "correctTipCount",
+        "keywords",
+        "musicTipCount",
+        "mvTipCount"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "server_now",
+      "route": "/server/now",
+      "domains": "server",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "sheet_collection",
+      "route": "/sheet/collection",
+      "domains": "sheet",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "position"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "sheet_detail",
+      "route": "/sheet/detail",
+      "domains": "sheet",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "sheet_explore",
+      "route": "/sheet/explore",
+      "domains": "sheet",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "instruments",
+        "level",
+        "page",
+        "pagesize",
+        "tagid"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "sheet_rank",
+      "route": "/sheet/rank",
+      "domains": "sheet",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "instruments",
+        "level",
+        "page",
+        "pagesize",
+        "tagid"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "sheet_song",
+      "route": "/sheet/song",
+      "domains": "sheet",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_audio_id",
+        "cookie",
+        "instruments",
+        "level"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "sheet_tags",
+      "route": "/sheet/tags",
+      "domains": "sheet",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "sidedt",
+      "route": "/sidedt",
+      "domains": "sidedt",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "dfid",
+        "mid",
+        "userid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "KUGOU_API_WEBGL",
+        "dfid",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "singer_list",
+      "route": "/singer/list",
+      "domains": "singer",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "hotsize",
+        "sextype",
+        "type"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "song_auth",
+      "route": "/song/auth",
+      "domains": "song",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_audio_id",
+        "auth",
+        "cookie",
+        "hash"
+      ],
+      "cookie_fields": [
+        "auth"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "song_barrage",
+      "route": "/song/barrage",
+      "domains": "song",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "childrenid",
+        "extdata",
+        "hash",
+        "id",
+        "schash",
+        "special_id"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "song_barrage_send",
+      "route": "/song/barrage/send",
+      "domains": "song",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "childrenid",
+        "childrenname",
+        "content",
+        "extdata",
+        "hash",
+        "id",
+        "name",
+        "schash",
+        "song_name",
+        "special_id"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "song_climax",
+      "route": "/song/climax",
+      "domains": "song",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "hash"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "song_ranking",
+      "route": "/song/ranking",
+      "domains": "song",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_audio_id",
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "song_ranking_filter",
+      "route": "/song/ranking/filter",
+      "domains": "song",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_audio_id",
+        "cookie",
+        "page",
+        "pagesize"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "song_url",
+      "route": "/song/url",
+      "domains": "song",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_audio_id",
+        "album_id",
+        "cookie",
+        "free_part",
+        "hash",
+        "ppage_id",
+        "quality"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "song_url_auth",
+      "route": "/song/url/auth",
+      "domains": "song",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_audio_id",
+        "album_id",
+        "auth",
+        "cookie",
+        "hash",
+        "open_time",
+        "ppage_id",
+        "quality"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "song_url_auth_merge",
+      "route": "/song/url/auth/merge",
+      "domains": "song",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_audio_id",
+        "auth",
+        "cookie",
+        "hash"
+      ],
+      "cookie_fields": [
+        "auth"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "song_url_new",
+      "route": "/song/url/new",
+      "domains": "song",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_audio_id",
+        "cookie",
+        "dfid",
+        "free_part",
+        "hash",
+        "quality",
+        "token",
+        "userid",
+        "vipType",
+        "vip_token"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "token",
+        "userid",
+        "vip_token",
+        "vip_type"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "team_history",
+      "route": "/team/history",
+      "domains": "team",
+      "complexity": "static",
+      "calls": [
+        {
+          "index": 0,
+          "url": "'/youth/v1/ut/get_team_record'",
+          "method": "GET",
+          "encrypt": "android",
+          "x_router": null,
+          "base_url": null,
+          "is_get": true,
+          "has_data": false,
+          "has_response_type_arraybuffer": false
+        }
+      ],
+      "params": [
+        "cookie",
+        "dfid",
+        "mid",
+        "page",
+        "page_size",
+        "token",
+        "userid",
+        "uuid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "token",
+        "userid",
+        "uuid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "team_join",
+      "route": "/team/join",
+      "domains": "team",
+      "complexity": "static",
+      "calls": [
+        {
+          "index": 0,
+          "url": "'/youth/v1/ut/join_team'",
+          "method": "POST",
+          "encrypt": "android",
+          "x_router": null,
+          "base_url": null,
+          "is_get": false,
+          "has_data": true,
+          "has_response_type_arraybuffer": false
+        }
+      ],
+      "params": [
+        "cookie",
+        "dfid",
+        "mid",
+        "team_code",
+        "token",
+        "userid",
+        "uuid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "token",
+        "userid",
+        "uuid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "team_my",
+      "route": "/team/my",
+      "domains": "team",
+      "complexity": "static",
+      "calls": [
+        {
+          "index": 0,
+          "url": "'/youth/v1/ut/create_team'",
+          "method": "POST",
+          "encrypt": "android",
+          "x_router": null,
+          "base_url": null,
+          "is_get": false,
+          "has_data": true,
+          "has_response_type_arraybuffer": false
+        }
+      ],
+      "params": [
+        "cookie",
+        "dfid",
+        "mid",
+        "period_id",
+        "token",
+        "userid",
+        "uuid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "token",
+        "userid",
+        "uuid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "team_my_info",
+      "route": "/team/my/info",
+      "domains": "team",
+      "complexity": "static",
+      "calls": [
+        {
+          "index": 0,
+          "url": "'/youth/v1/ut/get_my_team_info'",
+          "method": "GET",
+          "encrypt": "android",
+          "x_router": null,
+          "base_url": null,
+          "is_get": true,
+          "has_data": false,
+          "has_response_type_arraybuffer": false
+        }
+      ],
+      "params": [
+        "cookie",
+        "dfid",
+        "mid",
+        "period_id",
+        "token",
+        "userid",
+        "uuid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "token",
+        "userid",
+        "uuid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "team_my_status",
+      "route": "/team/my/status",
+      "domains": "team",
+      "complexity": "static",
+      "calls": [
+        {
+          "index": 0,
+          "url": "'/youth/v1/ut/get_user_status'",
+          "method": "GET",
+          "encrypt": "android",
+          "x_router": null,
+          "base_url": null,
+          "is_get": true,
+          "has_data": false,
+          "has_response_type_arraybuffer": false
+        }
+      ],
+      "params": [
+        "cookie",
+        "dfid",
+        "mid",
+        "period_id",
+        "token",
+        "userid",
+        "uuid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "token",
+        "userid",
+        "uuid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "team_period_info",
+      "route": "/team/period/info",
+      "domains": "team",
+      "complexity": "static",
+      "calls": [
+        {
+          "index": 0,
+          "url": "'/youth/v1/ut/get_period_info'",
+          "method": "GET",
+          "encrypt": "android",
+          "x_router": null,
+          "base_url": null,
+          "is_get": true,
+          "has_data": false,
+          "has_response_type_arraybuffer": false
+        }
+      ],
+      "params": [
+        "cookie",
+        "dfid",
+        "mid",
+        "token",
+        "userid",
+        "uuid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "token",
+        "userid",
+        "uuid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "theme_music",
+      "route": "/theme/music",
+      "domains": "theme",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "ids",
+        "userid"
+      ],
+      "cookie_fields": [
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "theme_music_detail",
+      "route": "/theme/music/detail",
+      "domains": "theme",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id",
+        "userid"
+      ],
+      "cookie_fields": [
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "theme_playlist",
+      "route": "/theme/playlist",
+      "domains": "theme",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "userid"
+      ],
+      "cookie_fields": [
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "theme_playlist_track",
+      "route": "/theme/playlist/track",
+      "domains": "theme",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "theme_id",
+        "userid"
+      ],
+      "cookie_fields": [
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "top_album",
+      "route": "/top/album",
+      "domains": "top",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "page",
+        "pagesize",
+        "token"
+      ],
+      "cookie_fields": [
+        "token"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "top_card",
+      "route": "/top/card",
+      "domains": "top",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "card_id",
+        "cookie",
+        "dfid",
+        "userid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "top_card_youth",
+      "route": "/top/card/youth",
+      "domains": "top",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "card_id",
+        "cookie",
+        "pagesize",
+        "tagid"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "top_ip",
+      "route": "/top/ip",
+      "domains": "top",
+      "complexity": "static",
+      "calls": [
+        {
+          "index": 0,
+          "url": "'/v1/daily_recommend'",
+          "method": "POST",
+          "encrypt": "android",
+          "x_router": null,
+          "base_url": "http://musicadservice.kugou.com",
+          "is_get": false,
+          "has_data": true,
+          "has_response_type_arraybuffer": false
+        }
+      ],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "top_playlist",
+      "route": "/top/playlist",
+      "domains": "top",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "category_id",
+        "cookie",
+        "module_id",
+        "page",
+        "pagesize",
+        "sort",
+        "userid",
+        "withsong",
+        "withtag"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "top_song",
+      "route": "/top/song",
+      "domains": "top",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "page",
+        "pagesize",
+        "type",
+        "userid"
+      ],
+      "cookie_fields": [
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_batch_union_vipinfo",
+      "route": "/user/batch/union/vipinfo",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "busi_type",
+        "clientappid",
+        "clienttoken",
+        "cookie",
+        "get_type",
+        "kugouid",
+        "token",
+        "userid",
+        "userid_list",
+        "useridlist",
+        "userids"
+      ],
+      "cookie_fields": [
+        "appid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_batch_union_vipinfo_v1",
+      "route": "/user/batch/union/vipinfo/v1",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "busi_type",
+        "clienttoken",
+        "cookie",
+        "dfid",
+        "get_type",
+        "kugouid",
+        "mid",
+        "product_type",
+        "token",
+        "userid",
+        "useridlist"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "mid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_cloud",
+      "route": "/user/cloud",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [
+        {
+          "index": 0,
+          "url": "'/v1/get_list'",
+          "method": "POST",
+          "encrypt": "android",
+          "x_router": null,
+          "base_url": "https://mcloudservice.kugou.com",
+          "is_get": false,
+          "has_data": true,
+          "has_response_type_arraybuffer": true
+        }
+      ],
+      "params": [
+        "cookie",
+        "page",
+        "pagesize",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_cloud_del",
+      "route": "/user/cloud/del",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [
+        {
+          "index": 0,
+          "url": "'/v1/del_files'",
+          "method": "POST",
+          "encrypt": "android",
+          "x_router": null,
+          "base_url": "https://mcloudservice.kugou.com",
+          "is_get": false,
+          "has_data": true,
+          "has_response_type_arraybuffer": true
+        }
+      ],
+      "params": [
+        "album_audio_id",
+        "album_audio_ids",
+        "appid",
+        "clientver",
+        "cookie",
+        "fileid",
+        "fileids",
+        "kv_id",
+        "kv_ids",
+        "mix_id",
+        "mixid",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_cloud_match",
+      "route": "/user/cloud/match",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [
+        {
+          "index": 0,
+          "url": "'/v2/album_audio/audio'",
+          "method": "POST",
+          "encrypt": "android",
+          "x_router": "kmr.service.kugou.com",
+          "base_url": "http://kmr.service.kugou.com",
+          "is_get": false,
+          "has_data": true,
+          "has_response_type_arraybuffer": false
+        }
+      ],
+      "params": [
+        "album_audio_id",
+        "album_audio_ids",
+        "appid",
+        "clientver",
+        "cookie",
+        "data",
+        "dfid",
+        "filename",
+        "hash",
+        "mid",
+        "mix_id",
+        "mixid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_cloud_upload",
+      "route": "/user/cloud/upload",
+      "domains": "user",
+      "complexity": "complex",
+      "calls": [
+        {
+          "index": 0,
+          "url": "'/v1/add_files'",
+          "method": "POST",
+          "encrypt": "android",
+          "x_router": null,
+          "base_url": "https://mcloudservice.kugou.com",
+          "is_get": false,
+          "has_data": true,
+          "has_response_type_arraybuffer": true
+        }
+      ],
+      "params": [
+        "album_audio_id",
+        "appid",
+        "audio_id",
+        "author_name",
+        "auto_match",
+        "bitrate",
+        "clientver",
+        "cookie",
+        "data",
+        "dfid",
+        "extendname",
+        "filename",
+        "hash_std",
+        "list_ver",
+        "mid",
+        "mix_id",
+        "mixid",
+        "name",
+        "songname",
+        "timelen",
+        "token",
+        "track_name",
+        "userid",
+        "uuid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_GUID",
+        "KUGOU_API_MID",
+        "dfid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": true,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_cloud_url",
+      "route": "/user/cloud/url",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "album_audio_id",
+        "audio_id",
+        "cookie",
+        "hash",
+        "name"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_detail",
+      "route": "/user/detail",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_fans",
+      "route": "/user/fans",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "dfid",
+        "mid",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_follow",
+      "route": "/user/follow",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_follow_add",
+      "route": "/user/follow/add",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "dfid",
+        "mid",
+        "source",
+        "t_userid",
+        "token",
+        "tuid",
+        "userid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_follow_chat",
+      "route": "/user/follow/chat",
+      "domains": "user",
+      "complexity": "complex",
+      "calls": [],
+      "params": [
+        "alert",
+        "bssAuthUrl",
+        "bss_auth_url",
+        "cookie",
+        "data",
+        "dfid",
+        "extendname",
+        "fakeid",
+        "follow_source",
+        "groupid",
+        "height",
+        "imgFile",
+        "ingress",
+        "isOriginal",
+        "is_original",
+        "location",
+        "mid",
+        "msgtype",
+        "nickname",
+        "nt",
+        "originalSize",
+        "original_size",
+        "retry",
+        "source",
+        "source_path",
+        "tag",
+        "thumbUrl",
+        "timelen",
+        "token",
+        "tuid",
+        "url",
+        "userid",
+        "uuid",
+        "width"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": true,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_follow_del",
+      "route": "/user/follow/del",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "dfid",
+        "mid",
+        "source",
+        "t_userid",
+        "token",
+        "tuid",
+        "userid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_follow_message",
+      "route": "/user/follow/message",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id",
+        "maxid",
+        "pagesize",
+        "tag",
+        "userid"
+      ],
+      "cookie_fields": [
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_friends",
+      "route": "/user/friends",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "dfid",
+        "mid",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_grade_info",
+      "route": "/user/grade/info",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "d_sec",
+        "dfid",
+        "diff_sec",
+        "m_type",
+        "mid",
+        "token",
+        "type",
+        "userid",
+        "uuid",
+        "y_type"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_GUID",
+        "KUGOU_API_MID",
+        "dfid",
+        "mid",
+        "token",
+        "userid",
+        "uuid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_history",
+      "route": "/user/history",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "bp",
+        "cookie",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_info",
+      "route": "/user/info",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "mid",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "mid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_listen",
+      "route": "/user/listen",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "token",
+        "type",
+        "userid"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_listen_report",
+      "route": "/user/listen/report",
+      "domains": "user",
+      "complexity": "complex",
+      "calls": [
+        {
+          "index": 0,
+          "url": null,
+          "method": "GET",
+          "encrypt": "android",
+          "x_router": null,
+          "base_url": "http://d.kugou.com",
+          "is_get": false,
+          "has_data": false,
+          "has_response_type_arraybuffer": false
+        }
+      ],
+      "params": [
+        "cookie",
+        "d_sec",
+        "dev",
+        "device_model",
+        "diff_sec",
+        "duration",
+        "event",
+        "local_ip",
+        "mid",
+        "mixsongid",
+        "screen_height",
+        "screen_width",
+        "state",
+        "system_version",
+        "token",
+        "userid",
+        "uuid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_DEV",
+        "KUGOU_API_GUID",
+        "KUGOU_API_MID",
+        "mid",
+        "token",
+        "userid",
+        "uuid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_playlist",
+      "route": "/user/playlist",
+      "domains": "user",
+      "complexity": "complex",
+      "calls": [],
+      "params": [
+        "cookie",
+        "page",
+        "pagesize",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": true,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_preference",
+      "route": "/user/preference",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "dfid",
+        "mid",
+        "token",
+        "userid",
+        "uuid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_GUID",
+        "KUGOU_API_MID",
+        "dfid",
+        "mid",
+        "token",
+        "userid",
+        "uuid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_preference_update",
+      "route": "/user/preference/update",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "dfid",
+        "mid",
+        "token",
+        "userid",
+        "uuid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_GUID",
+        "KUGOU_API_MID",
+        "dfid",
+        "mid",
+        "token",
+        "userid",
+        "uuid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_purchased_albums",
+      "route": "/user/purchased/albums",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "page",
+        "pagesize"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_purchased_songs",
+      "route": "/user/purchased/songs",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "page",
+        "pagesize"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_update",
+      "route": "/user/update",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "mid",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_update_avatar",
+      "route": "/user/update/avatar",
+      "domains": "user",
+      "complexity": "complex",
+      "calls": [],
+      "params": [
+        "file",
+        "filename",
+        "img",
+        "imgFile"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": true,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_verify",
+      "route": "/user/verify",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [
+        {
+          "index": 0,
+          "url": "'/v1/user_verify'",
+          "method": "GET",
+          "encrypt": "android",
+          "x_router": "trackercdngz.kugou.com",
+          "base_url": "http://gateway.kugou.com",
+          "is_get": true,
+          "has_data": false,
+          "has_response_type_arraybuffer": false
+        }
+      ],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [
+        "push"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_video_collect",
+      "route": "/user/video/collect",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "page",
+        "pagesize",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_video_love",
+      "route": "/user/video/love",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "pagesize",
+        "userid"
+      ],
+      "cookie_fields": [
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_vip_detail",
+      "route": "/user/vip/detail",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "user_visitors",
+      "route": "/user/visitors",
+      "domains": "user",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "appid",
+        "busi_type",
+        "clientver",
+        "cookie",
+        "dfid",
+        "kg_clienttimems",
+        "kg_devid",
+        "mid",
+        "page",
+        "rsaPublicKey",
+        "t_userid",
+        "token",
+        "userid",
+        "uuid",
+        "visit_userid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "verify_user_info",
+      "route": "/verify/user/info",
+      "domains": "verify",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "edt",
+        "eventid",
+        "platid",
+        "sid",
+        "userid",
+        "v_type",
+        "verifycode"
+      ],
+      "cookie_fields": [
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "video_barrage",
+      "route": "/video/barrage",
+      "domains": "video",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "childrenid",
+        "extdata",
+        "hash",
+        "id",
+        "mvhash",
+        "video_id"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "video_barrage_send",
+      "route": "/video/barrage/send",
+      "domains": "video",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "childrenid",
+        "childrenname",
+        "content",
+        "extdata",
+        "hash",
+        "id",
+        "mvhash",
+        "name",
+        "video_id",
+        "video_name"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "video_detail",
+      "route": "/video/detail",
+      "domains": "video",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "id",
+        "token"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "token"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "video_privilege",
+      "route": "/video/privilege",
+      "domains": "video",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "hash"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "token",
+        "userid",
+        "vip_type"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "video_url",
+      "route": "/video/url",
+      "domains": "video",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "hash"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "youth_channel_all",
+      "route": "/youth/channel/all",
+      "domains": "youth",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "page",
+        "pagesize"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "youth_channel_amway",
+      "route": "/youth/channel/amway",
+      "domains": "youth",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "global_collection_id"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "youth_channel_detail",
+      "route": "/youth/channel/detail",
+      "domains": "youth",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "global_collection_id"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "youth_channel_similar",
+      "route": "/youth/channel/similar",
+      "domains": "youth",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "channel_id",
+        "cookie",
+        "vip_type"
+      ],
+      "cookie_fields": [
+        "vip_type"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "youth_channel_song",
+      "route": "/youth/channel/song",
+      "domains": "youth",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "global_collection_id",
+        "page",
+        "pagesize"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "youth_channel_song_detail",
+      "route": "/youth/channel/song/detail",
+      "domains": "youth",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "fileid",
+        "global_collection_id"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "youth_channel_song_list",
+      "route": "/youth/channel/song/list",
+      "domains": "youth",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "global_collection_id",
+        "page",
+        "pagesize"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "youth_channel_sub",
+      "route": "/youth/channel/sub",
+      "domains": "youth",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "global_collection_id",
+        "t"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "youth_day_vip",
+      "route": "/youth/day/vip",
+      "domains": "youth",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "receive_day"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "youth_day_vip_upgrade",
+      "route": "/youth/day/vip/upgrade",
+      "domains": "youth",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "userid"
+      ],
+      "cookie_fields": [
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "youth_dynamic",
+      "route": "/youth/dynamic",
+      "domains": "youth",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "youth_dynamic_recent",
+      "route": "/youth/dynamic/recent",
+      "domains": "youth",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "youth_listen_level_rank",
+      "route": "/youth/listen/level/rank",
+      "domains": "youth",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "dfid",
+        "kg_devid",
+        "mid",
+        "p",
+        "page",
+        "page_size",
+        "params",
+        "rank_type",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "mid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "youth_listen_rank",
+      "route": "/youth/listen/rank",
+      "domains": "youth",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "dfid",
+        "mid",
+        "token",
+        "type",
+        "userid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "mid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "youth_listen_rank_total",
+      "route": "/youth/listen/rank/total",
+      "domains": "youth",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "dfid",
+        "mid",
+        "token",
+        "userid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "mid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "youth_listen_song",
+      "route": "/youth/listen/song",
+      "domains": "youth",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "mixsongid"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "youth_month_vip_record",
+      "route": "/youth/month/vip/record",
+      "domains": "youth",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "youth_playhistory_get",
+      "route": "/youth/playhistory/get",
+      "domains": "youth",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "bp",
+        "cookie",
+        "dfid",
+        "mid",
+        "token",
+        "type",
+        "userid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "mid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "youth_playhistory_upload",
+      "route": "/youth/playhistory/upload",
+      "domains": "youth",
+      "complexity": "complex",
+      "calls": [],
+      "params": [
+        "cookie",
+        "dfid",
+        "mid",
+        "mxid",
+        "op",
+        "ot",
+        "pc",
+        "songs",
+        "token",
+        "type",
+        "userid"
+      ],
+      "cookie_fields": [
+        "KUGOU_API_MID",
+        "dfid",
+        "mid",
+        "token",
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "youth_union_vip",
+      "route": "/youth/union/vip",
+      "domains": "youth",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "youth_user_song",
+      "route": "/youth/user/song",
+      "domains": "youth",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "page",
+        "pagesize",
+        "type",
+        "userid"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "youth_vip",
+      "route": "/youth/vip",
+      "domains": "youth",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "yueku",
+      "route": "/yueku",
+      "domains": "yueku",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "yueku_banner",
+      "route": "/yueku/banner",
+      "domains": "yueku",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie",
+        "userid"
+      ],
+      "cookie_fields": [
+        "userid"
+      ],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    },
+    {
+      "name": "yueku_fm",
+      "route": "/yueku/fm",
+      "domains": "yueku",
+      "complexity": "static",
+      "calls": [],
+      "params": [
+        "cookie"
+      ],
+      "cookie_fields": [],
+      "uses_cloud_request": false,
+      "uses_qrcode": false,
+      "uses_axios_direct": false,
+      "uses_weixin": false,
+      "uses_qq_ptlogin": false,
+      "notes": []
+    }
+  ]
+}
