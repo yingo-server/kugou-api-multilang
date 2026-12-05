@@ -41,10 +41,15 @@ jobs:
           restore-keys: cargo-deps-${{ runner.os }}-
 
       - name: Test
-        run: cargo test -p kg-core -p kg-sdk
+        run: cargo test -p kg-core -p kg-sdk -p kg-ffi
 
       - name: Build linux x86_64 full
-        run: cargo build --release -p kg-core -p kg-sdk -p kg-transport --all-features
+        run: cargo build --release -p kg-core -p kg-sdk -p kg-transport -p kg-ffi --all-features
+
+      - name: Build FFI artifacts
+        run: |
+          cargo build --release -p kg-ffi
+          ls -la target/release/libkg_ffi.*
 
       - name: Build linux aarch64
         run: |
@@ -66,8 +71,11 @@ jobs:
       - name: Build wasm32
         run: cargo build --release -p kg-wasm --target wasm32-unknown-unknown
 
+      - name: Build wasm32 FFI
+        run: cargo build --release -p kg-ffi --target wasm32-unknown-unknown
+
       - name: Format check
         run: cargo fmt --all -- --check
 
       - name: Clippy
-        run: cargo clippy -p kg-core -p kg-sdk --all-targets -- -D warnings
+        run: cargo clippy -p kg-core -p kg-sdk -p kg-ffi --all-targets -- -D warnings

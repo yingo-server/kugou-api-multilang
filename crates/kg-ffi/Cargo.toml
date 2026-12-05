@@ -1,0 +1,14 @@
+[package]
+name = "kg-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Stable C ABI for kg-core (FFI bridge for Go/Python/Swift/Kotlin/Node)"
+
+[lib]
+name = "kg_ffi"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+kg-core = { path = "../kg-core" }
+serde_json.workspace = true

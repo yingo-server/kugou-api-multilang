@@ -525,6 +525,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "kg-ffi"
+version = "0.1.0"
+dependencies = [
+ "kg-core",
+ "serde_json",
+]
+
+[[package]]
 name = "kg-sdk"
 version = "0.1.0"
 dependencies = [
