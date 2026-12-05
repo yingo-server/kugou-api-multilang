@@ -48,7 +48,7 @@ pub fn calculate_mid(md5_hex: &str) -> String {
 /// AES 会话加密（登录）。返回 hex 密文
 #[wasm_bindgen]
 pub fn aes_session_encrypt(plaintext_json: &str, key: &str) -> String {
-    kg_core::aes::aes_cbc_encrypt_hex(plaintext_json.as_bytes(), key)
+    kg_core::aes::aes_cbc_encrypt_hex(plaintext_json.as_bytes(), key).unwrap_or_default()
 }
 
 #[wasm_bindgen]

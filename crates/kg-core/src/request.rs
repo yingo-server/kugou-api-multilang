@@ -255,7 +255,7 @@ impl<'a> Client<'a> {
         let key_str = md5_hex(temp_key.as_bytes())[..16].to_string(); // cryptoAesEncrypt 无 opt 时 key=md5(rand)[:32]... 
         // 原实现：tempKey=random16 → key=md5(tempKey).hex(32) → iv=key 后16；key 参数对外暴露 tempKey
         let plain = serde_json::to_string(payload).map_err(|e| KgError::crypto(e.to_string()))?;
-        let params_hex = crate::aes::aes_cbc_encrypt_hex(plain.as_bytes(), &temp_key);
+        let params_hex = crate::aes::aes_cbc_encrypt_hex(plain.as_bytes(), &temp_key).map_err(KgError::crypto)?;
         let pk_payload = json!({"clienttime_ms": std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0), "key": temp_key});
         let pk_hex = rsa_raw_encrypt_hex(
             serde_json::to_string(&pk_payload).map_err(|e| KgError::crypto(e.to_string()))?.as_bytes(),

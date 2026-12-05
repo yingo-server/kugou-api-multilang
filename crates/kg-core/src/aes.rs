@@ -35,11 +35,12 @@ pub fn sha1_hex(data: &[u8]) -> String {
 /// 会话 AES 加密（登录凭证用）。
 /// 输入明文字节 + key 字符串：真实 key = md5(key_str).hex，iv = 真实 key 末 16 字符。
 /// 返回 hex 密文。
-pub fn aes_cbc_encrypt_hex(plaintext: &[u8], key_str: &str) -> String {
+pub fn aes_cbc_encrypt_hex(plaintext: &[u8], key_str: &str) -> Result<String, String> {
     let real_key = md5_hex(key_str.as_bytes());
     let iv = &real_key[16..];
-    let ct = aes_cbc(plaintext, real_key.as_bytes(), iv.as_bytes(), true);
-    hex_encode(&ct)
+    let ct = aes_cbc(plaintext, real_key.as_bytes(), iv.as_bytes(), true)
+        .map_err(|e| format!("aes encrypt: {e}"))?;
+    Ok(hex_encode(&ct))
 }
 
 /// 会话 AES 解密（secu_params 用）。输入 hex 密文 + key 字符串。
@@ -94,7 +95,7 @@ mod tests {
     #[test]
     fn aes_session_roundtrip() {
         let plain = br#"{"mobile":"13800000000","code":"123456"}"#;
-        let ct = aes_cbc_encrypt_hex(plain, "abc123");
+        let ct = aes_cbc_encrypt_hex(plain, "abc123").unwrap();
         assert_eq!(
             ct,
             "9f12504f26fb76bf944092b797d2605e5d7c0b64281add20d62984cdc95964551de465cc89be5c8880a99623318116bb"
