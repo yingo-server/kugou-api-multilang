@@ -7,13 +7,12 @@
 use kg_core::models::{Album, Credential, Lyric, PlayUrl, QrState, Song};
 use kg_core::request::{Client, CookieJar, RequestConfig};
 use kg_core::KgResponse;
-use serde_json::{json, Value};
+use serde_json::{json, Map, Value};
 use std::collections::BTreeMap;
 
 pub mod audio;
 
 pub const ENDPOINTS_JSON: &str = include_str!("../../../spec/endpoints.json");
-pub const ERRORS_JSON: &str = include_str!("../../../spec/errors.json");
 
 pub use kg_core::KgError;
 
@@ -27,6 +26,32 @@ pub fn endpoints() -> &'static Value {
 /// 高层客户端：注入 Transport，暴露统一字段 API
 pub struct KgClient<'a> {
     inner: Client<'a>,
+}
+
+/// 网关 wire 配置：真实上行路径 + x-router + kg-tid（对照 module/*.js，勿改）
+/// P0-1 修复：对外路由名 ≠ 上行 wire path
+#[allow(clippy::too_many_arguments)]
+fn wire_cfg(
+    url: &str,
+    x_router: Option<&str>,
+    kg_tid: Option<&str>,
+    method: &str,
+    params: Map<String, Value>,
+    encrypt_key: bool,
+) -> RequestConfig {
+    let mut extra = BTreeMap::new();
+    if let Some(tid) = kg_tid {
+        extra.insert("kg-tid".into(), tid.into());
+    }
+    RequestConfig {
+        url: url.into(),
+        x_router: x_router.map(String::from),
+        method: method.into(),
+        params,
+        encrypt_key,
+        extra_headers: extra,
+        ..Default::default()
+    }
 }
 
 impl<'a> KgClient<'a> {
@@ -68,12 +93,22 @@ impl<'a> KgClient<'a> {
         params.insert("keywords".into(), json!(keywords));
         params.insert("page".into(), json!(page));
         params.insert("pagesize".into(), json!(pagesize));
-        let cfg = RequestConfig {
-            url: "/search".into(),
-            x_router: Some("complexsearch.kugou.com".into()),
+        // P1-1: 上游参数名是 keyword（非 keywords），且必须带默认过滤参数（module/search.js）
+        let kw = params.remove("keywords").unwrap_or_default();
+        params.insert("keyword".into(), kw);
+        params.insert("platform".into(), json!("AndroidFilter"));
+        params.insert("iscorrection".into(), json!(1));
+        params.insert("privilegefilter".into(), json!(0));
+        params.insert("area_code".into(), json!(1));
+        params.insert("dopicfull".into(), json!(1));
+        let cfg = wire_cfg(
+            "/v2/search/song",
+            Some("complexsearch.kugou.com"),
+            None,
+            "GET",
             params,
-            ..Default::default()
-        };
+            false,
+        );
         let raw = self.call_raw(cfg)?;
         let songs = raw
             .data
@@ -529,11 +564,14 @@ impl<'a> KgClient<'a> {
         params.insert("album_audio_id".into(), json!(album_audio_id));
         params.insert("hash".into(), json!(hash));
         params.insert("quality".into(), json!(qualities));
-        let cfg = RequestConfig {
-            url: "/song/url/new".into(),
+        let cfg = wire_cfg(
+            "/v6/priv_url",
+            Some("tracker.kugou.com"),
+            None,
+            "POST",
             params,
-            ..Default::default()
-        };
+            false,
+        );
         let raw = self.call_raw(cfg)?;
         let d = raw.data.as_ref();
         let url = d

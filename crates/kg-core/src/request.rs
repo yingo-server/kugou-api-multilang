@@ -41,7 +41,7 @@ pub struct CookieJar {
 }
 
 impl CookieJar {
-    /// 设备指纹：guid 随机 → md5 → mid（BigInt 十进制），与 server.js 一致
+    /// 设备指纹：guid 随机（8 段×4 hex，对齐 util.js getGuid）→ md5 → mid（BigInt 十进制）
     pub fn new_device() -> Self {
         let guid = random_guid();
         Self::from_guid(&guid)
@@ -97,8 +97,12 @@ pub struct RequestConfig {
     pub x_router: Option<String>,
     /// web 签名（默认 android）
     pub web_sign: bool,
-    /// 跳过签名
+    /// 跳过签名（对应上游 options.notSignature）
     pub not_signature: bool,
+    /// 清空默认参数注入（对应上游 clearDefaultParams：直连类接口只发业务参数）
+    pub clear_default_params: bool,
+    /// 生成 key 参数（对应上游 encryptKey: signKey(hash,mid,userid,appid)）
+    pub encrypt_key: bool,
     /// 追加头
     pub extra_headers: BTreeMap<String, String>,
 }
@@ -167,27 +171,53 @@ impl<'a> Client<'a> {
             .map(|d| d.as_secs())
             .unwrap_or(0);
 
-        // 默认参数注入
+        // 默认参数注入（clear_default_params=true 时只发业务参数，对齐上游 clearDefaultParams）
         let mut params = Map::new();
-        params.insert("dfid".into(), json!(dfid));
-        params.insert("mid".into(), json!(mid));
-        params.insert("uuid".into(), json!("-"));
-        let (appid, clientver) = if self.lite {
-            (crate::sign::LITE_APPID, crate::sign::LITE_CLIENTVER)
-        } else {
-            (APPID, CLIENTVER)
-        };
-        params.insert("appid".into(), json!(appid));
-        params.insert("clientver".into(), json!(clientver));
-        params.insert("clienttime".into(), json!(clienttime));
-        if !jar.credential.token.is_empty() {
-            params.insert("token".into(), json!(jar.credential.token));
-        }
-        if !jar.credential.userid.is_empty() && jar.credential.userid != "0" {
-            params.insert("userid".into(), json!(jar.credential.userid));
+        if !cfg.clear_default_params {
+            params.insert("dfid".into(), json!(dfid));
+            params.insert("mid".into(), json!(mid));
+            params.insert("uuid".into(), json!("-"));
+            let (appid, clientver) = if self.lite {
+                (crate::sign::LITE_APPID, crate::sign::LITE_CLIENTVER)
+            } else {
+                (APPID, CLIENTVER)
+            };
+            params.insert("appid".into(), json!(appid));
+            params.insert("clientver".into(), json!(clientver));
+            params.insert("clienttime".into(), json!(clienttime));
+            if !jar.credential.token.is_empty() {
+                params.insert("token".into(), json!(jar.credential.token));
+            }
+            if !jar.credential.userid.is_empty() && jar.credential.userid != "0" {
+                params.insert("userid".into(), json!(jar.credential.userid));
+            }
         }
         for (k, v) in &cfg.params {
             params.insert(k.clone(), v.clone());
+        }
+
+        // encryptKey 机制（对齐上游 options.encryptKey → params.key = signKey(hash,mid,userid,appid)）
+        if cfg.encrypt_key {
+            let appid = if self.lite {
+                crate::sign::LITE_APPID
+            } else {
+                APPID
+            };
+            let hash = params
+                .get("hash")
+                .and_then(|v| v.as_str())
+                .unwrap_or("")
+                .to_string();
+            params.insert(
+                "key".into(),
+                json!(crate::sign::sign_key(
+                    &hash,
+                    &mid,
+                    &jar.credential.userid,
+                    appid,
+                    self.lite
+                )),
+            );
         }
 
         // 签名
@@ -275,16 +305,8 @@ impl<'a> Client<'a> {
             }
         })?;
 
-        let mut out = KgResponse::ok(parsed.clone()).with_raw(parsed);
-        // QR 状态 4 = 授权成功，token 在 data 中（明文形态）
-        if let Some(d) = out.data.as_mut().and_then(|d| d.get_mut("data")) {
-            if let Some(token) = d.get("token").and_then(|v| v.as_str()) {
-                if ssa_code.is_none() {
-                    let _ = token; // 调用方通过 models::Credential::merge_from_decrypted 收敛
-                }
-            }
-        }
-        Ok(out)
+        // QR 授权收敛由调用方通过 models::Credential::merge_from_decrypted 处理
+        Ok(KgResponse::ok(parsed.clone()).with_raw(parsed))
     }
 
     /// 登录会话加密三件套（对齐 login_*.js）：

@@ -8,6 +8,12 @@
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+/// JSON 数值兼容读取：数字或字符串数字（酷狗响应两种形态并存）
+fn num_i64(x: &Value) -> Option<i64> {
+    x.as_i64()
+        .or_else(|| x.as_str().and_then(|s| s.parse::<i64>().ok()))
+}
+
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Quality {
     pub tier: QualityTier,
@@ -79,7 +85,7 @@ impl Song {
     /// 从 search 响应的单条（PascalCase）转换
     pub fn from_search_item(v: &Value) -> Song {
         let s = |k: &str| v.get(k).and_then(|x| x.as_str()).map(|x| x.to_string());
-        let i = |k: &str| v.get(k).and_then(|x| x.as_i64()).unwrap_or(0);
+        let i = |k: &str| v.get(k).and_then(num_i64).unwrap_or(0);
         let singers = match v.get("Singers") {
             Some(Value::Array(arr)) => arr
                 .iter()
@@ -98,10 +104,20 @@ impl Song {
                         .to_string(),
                 })
                 .collect(),
-            _ => vec![Singer {
-                id: i("SingerId").to_string(),
-                name: s("SingerName").unwrap_or_default(),
-            }],
+            _ => {
+                // oracle 实测：search 响应无 Singers 数组，SingerId 是数组（如 [3520]）
+                let sid = v
+                    .get("SingerId")
+                    .and_then(|x| x.as_array())
+                    .and_then(|a| a.first())
+                    .and_then(|x| x.as_i64())
+                    .or_else(|| v.get("SingerId").and_then(num_i64))
+                    .unwrap_or(0);
+                vec![Singer {
+                    id: sid.to_string(),
+                    name: s("SingerName").unwrap_or_default(),
+                }]
+            }
         };
         let mut qualities = Vec::new();
         for (tier, prefix) in [
@@ -177,7 +193,14 @@ impl Song {
     /// 从 audio/detail 响应的单条（snake_case）转换
     pub fn from_audio_detail(v: &Value) -> Song {
         let s = |k: &str| v.get(k).and_then(|x| x.as_str()).map(|x| x.to_string());
-        let i = |k: &str| v.get(k).and_then(|x| x.as_i64()).unwrap_or(0);
+        let i = |k: &str| {
+            v.get(k)
+                .and_then(|x| {
+                    x.as_i64()
+                        .or_else(|| x.as_str().and_then(|s| s.parse::<i64>().ok()))
+                })
+                .unwrap_or(0)
+        };
         let mut qualities = Vec::new();
         for (tier, tag) in [
             (QualityTier::Standard, "128"),

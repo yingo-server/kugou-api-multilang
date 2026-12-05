@@ -92,8 +92,11 @@ fn concat_sorted_pairs(params: &Value, stringify: bool) -> String {
                 .collect()
         })
         .unwrap_or_default();
-    pairs.sort();
-    pairs.into_iter().map(|(k, v)| format!("{k}={v}")).collect()
+    // 对齐 helper.js：JS 是对 "k=v" 完整串排序（Object.keys(...).map(...).sort()），
+    // 不是对 key 排序——key 前缀场景下结果不同
+    let mut kv: Vec<String> = pairs.into_iter().map(|(k, v)| format!("{k}={v}")).collect();
+    kv.sort();
+    kv.join("")
 }
 
 fn json_scalar_to_string(v: &Value) -> String {

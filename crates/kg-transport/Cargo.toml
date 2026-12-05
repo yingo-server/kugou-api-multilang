@@ -6,7 +6,6 @@ license.workspace = true
 
 [dependencies]
 kg-core = { path = "../kg-core" }
-serde_json.workspace = true
 reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls", "json"], optional = true }
 
 [features]
