@@ -22,7 +22,11 @@ pub fn sha1_hex(input: &str) -> String {
 #[wasm_bindgen]
 pub fn signature_web(params_json: &str, body_json: &str) -> String {
     let p: Value = serde_json::from_str(params_json).unwrap_or(Value::Null);
-    let body = if body_json.is_empty() { None } else { Some(body_json) };
+    let body = if body_json.is_empty() {
+        None
+    } else {
+        Some(body_json)
+    };
     signature_web_params(&p, body)
 }
 
@@ -30,7 +34,11 @@ pub fn signature_web(params_json: &str, body_json: &str) -> String {
 #[wasm_bindgen]
 pub fn signature_android(params_json: &str, body_json: &str, lite: bool) -> String {
     let p: Value = serde_json::from_str(params_json).unwrap_or(Value::Null);
-    let body = if body_json.is_empty() { None } else { Some(body_json) };
+    let body = if body_json.is_empty() {
+        None
+    } else {
+        Some(body_json)
+    };
     signature_android_params(&p, body, lite)
 }
 
@@ -67,12 +75,13 @@ pub fn rsa_encrypt(plaintext_json: &str, lite: bool) -> String {
 /// 返回 { url, query: {...}, headers: {...} }
 #[wasm_bindgen]
 pub fn build_request(cfg_json: &str, cookie_json: &str, lite: bool) -> Result<JsValue, JsValue> {
-    let cfg: RequestConfig = serde_json::from_str(cfg_json)
-        .map_err(|e| JsValue::from_str(&e.to_string()))?;
+    let cfg: RequestConfig =
+        serde_json::from_str(cfg_json).map_err(|e| JsValue::from_str(&e.to_string()))?;
     let cookie: Value = serde_json::from_str(cookie_json).unwrap_or(json!({}));
     let _ = &cfg;
     let _ = &cookie;
     let _ = lite;
     // 完整管线构建在 JS 侧组合签名函数完成；此处保留扩展点
-    serde_wasm_bindgen::to_value(&json!({ "ok": true })).map_err(|e| JsValue::from_str(&e.to_string()))
+    serde_wasm_bindgen::to_value(&json!({ "ok": true }))
+        .map_err(|e| JsValue::from_str(&e.to_string()))
 }

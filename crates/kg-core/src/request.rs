@@ -66,10 +66,21 @@ fn random_guid() -> String {
     // 对齐 util.js getGuid：8-4-4-4-12 hex 段
     use rand::Rng;
     let mut r = rand::thread_rng();
-    let mut seg = |n: usize| (0..n).map(|_| format!("{:x}", r.gen_range(0u8..16))).collect::<String>();
+    let mut seg = |n: usize| {
+        (0..n)
+            .map(|_| format!("{:x}", r.gen_range(0u8..16)))
+            .collect::<String>()
+    };
     format!(
         "{}{}-{}-{}-{}-{}{}{}",
-        seg(4), seg(4), seg(4), seg(4), seg(4), seg(4), seg(4), seg(4)
+        seg(4),
+        seg(4),
+        seg(4),
+        seg(4),
+        seg(4),
+        seg(4),
+        seg(4),
+        seg(4)
     )
 }
 
@@ -105,14 +116,23 @@ pub struct Client<'a> {
 
 impl<'a> Client<'a> {
     pub fn new(jar: CookieJar, transport: &'a dyn Transport) -> Self {
-        Client { jar, transport, base_url: DEFAULT_BASE_URL.into(), lite: false }
+        Client {
+            jar,
+            transport,
+            base_url: DEFAULT_BASE_URL.into(),
+            lite: false,
+        }
     }
 
     /// 发起请求并产出统一信封。错误语义对齐 useAxios：
     /// 网络/解析失败 → KgError；业务失败（status==0 / error_code!=0）→ 官方码；
     /// ssa-code 响应头 → 附带风控挑战。
     pub fn call(&self, cfg: RequestConfig) -> Result<KgResponse<Value>, KgError> {
-        let method = if cfg.method.is_empty() { "GET".to_string() } else { cfg.method.to_uppercase() };
+        let method = if cfg.method.is_empty() {
+            "GET".to_string()
+        } else {
+            cfg.method.to_uppercase()
+        };
         let (url, headers, query, body) = self.build(cfg)?;
         let resp = self
             .transport
@@ -124,10 +144,20 @@ impl<'a> Client<'a> {
     pub fn build(
         &self,
         cfg: RequestConfig,
-    ) -> Result<(String, BTreeMap<String, String>, BTreeMap<String, String>, Option<Vec<u8>>), KgError> {
+    ) -> Result<
+        (
+            String,
+            BTreeMap<String, String>,
+            BTreeMap<String, String>,
+            Option<Vec<u8>>,
+        ),
+        KgError,
+    > {
         let jar = &self.jar;
         let dfid = jar
-            .extra.get("dfid").cloned()
+            .extra
+            .get("dfid")
+            .cloned()
             .or_else(|| jar.extra.get("KUGOU_API_GUID").cloned())
             .unwrap_or_else(|| "-".into());
         let mid = jar.credential.mid.clone();
@@ -141,7 +171,11 @@ impl<'a> Client<'a> {
         params.insert("dfid".into(), json!(dfid));
         params.insert("mid".into(), json!(mid));
         params.insert("uuid".into(), json!("-"));
-        let (appid, clientver) = if self.lite { (crate::sign::LITE_APPID, crate::sign::LITE_CLIENTVER) } else { (APPID, CLIENTVER) };
+        let (appid, clientver) = if self.lite {
+            (crate::sign::LITE_APPID, crate::sign::LITE_CLIENTVER)
+        } else {
+            (APPID, CLIENTVER)
+        };
         params.insert("appid".into(), json!(appid));
         params.insert("clientver".into(), json!(clientver));
         params.insert("clienttime".into(), json!(clienttime));
@@ -161,7 +195,11 @@ impl<'a> Client<'a> {
             let sig = if cfg.web_sign {
                 signature_web_params(&Value::Object(params.clone()), body_str.as_deref())
             } else {
-                signature_android_params(&Value::Object(params.clone()), body_str.as_deref(), self.lite)
+                signature_android_params(
+                    &Value::Object(params.clone()),
+                    body_str.as_deref(),
+                    self.lite,
+                )
             };
             params.insert("signature".into(), json!(sig));
         }
@@ -185,8 +223,13 @@ impl<'a> Client<'a> {
 
         // 登录态凭证 cookie（token/userid 由服务端透传场景）
         if !jar.credential.token.is_empty() {
-            let cookie = format!("token={};userid={};vip_type={};vip_token={}",
-                jar.credential.token, jar.credential.userid, jar.credential.vip_type, jar.credential.vip_token);
+            let cookie = format!(
+                "token={};userid={};vip_type={};vip_token={}",
+                jar.credential.token,
+                jar.credential.userid,
+                jar.credential.vip_type,
+                jar.credential.vip_token
+            );
             headers.insert("Cookie".into(), cookie);
         }
 
@@ -196,7 +239,11 @@ impl<'a> Client<'a> {
             query.insert(k.clone(), value_to_query_string(v));
         }
 
-        let base = if cfg.base_url.is_empty() { self.base_url.clone() } else { cfg.base_url.clone() };
+        let base = if cfg.base_url.is_empty() {
+            self.base_url.clone()
+        } else {
+            cfg.base_url.clone()
+        };
         let url = format!("{}{}", base, cfg.url);
 
         let body = cfg.data.as_ref().map(|d| d.to_string().into_bytes());
@@ -241,7 +288,10 @@ impl<'a> Client<'a> {
 
     /// 登录会话加密三件套（对齐 login_*.js）：
     /// 返回 (params_hex, 临时key, pk_hex)
-    pub fn login_session_encrypt(&self, payload: &Value) -> Result<(String, String, String), KgError> {
+    pub fn login_session_encrypt(
+        &self,
+        payload: &Value,
+    ) -> Result<(String, String, String), KgError> {
         use rand::Rng;
         let mut r = rand::thread_rng();
         // 对齐 util.js randomString（小写字母数字）
@@ -253,10 +303,13 @@ impl<'a> Client<'a> {
             .collect();
         // 原实现：tempKey=random16 → key=md5(tempKey).hex(32) → iv=key 后16；key 参数对外暴露 tempKey
         let plain = serde_json::to_string(payload).map_err(|e| KgError::crypto(e.to_string()))?;
-        let params_hex = crate::aes::aes_cbc_encrypt_hex(plain.as_bytes(), &temp_key).map_err(KgError::crypto)?;
+        let params_hex = crate::aes::aes_cbc_encrypt_hex(plain.as_bytes(), &temp_key)
+            .map_err(KgError::crypto)?;
         let pk_payload = json!({"clienttime_ms": std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0), "key": temp_key});
         let pk_hex = rsa_raw_encrypt_hex(
-            serde_json::to_string(&pk_payload).map_err(|e| KgError::crypto(e.to_string()))?.as_bytes(),
+            serde_json::to_string(&pk_payload)
+                .map_err(|e| KgError::crypto(e.to_string()))?
+                .as_bytes(),
             self.lite,
         )
         .map_err(KgError::crypto)?;
@@ -264,7 +317,11 @@ impl<'a> Client<'a> {
     }
 
     /// secu_params 解密（对齐 login 模块：AES(key=md5(session_key).hex) 解密）
-    pub fn decrypt_secu_params(&self, secu_params_hex: &str, session_key: &str) -> Result<Value, KgError> {
+    pub fn decrypt_secu_params(
+        &self,
+        secu_params_hex: &str,
+        session_key: &str,
+    ) -> Result<Value, KgError> {
         let plain = crate::aes::aes_cbc_decrypt_hex(secu_params_hex, session_key)
             .map_err(KgError::crypto)?;
         let s = String::from_utf8(plain).map_err(|_| KgError::crypto("utf8"))?;
@@ -284,10 +341,17 @@ fn value_to_query_string(v: &Value) -> String {
 mod tests {
     use super::*;
     use crate::models::Credential;
-    
+
     struct FakeTransport;
     impl Transport for FakeTransport {
-        fn send(&self, _m: &str, _u: &str, _h: &BTreeMap<String, String>, _q: &BTreeMap<String, String>, _b: Option<&[u8]>) -> Result<HttpResponse, KgError> {
+        fn send(
+            &self,
+            _m: &str,
+            _u: &str,
+            _h: &BTreeMap<String, String>,
+            _q: &BTreeMap<String, String>,
+            _b: Option<&[u8]>,
+        ) -> Result<HttpResponse, KgError> {
             Ok(HttpResponse {
                 status: 200,
                 headers: BTreeMap::new(),
@@ -312,7 +376,8 @@ mod tests {
 
     #[test]
     fn judgement_business_error() {
-        let v: Value = serde_json::from_str(r#"{"status":0,"error_code":20018,"errmsg":"x"}"#).unwrap();
+        let v: Value =
+            serde_json::from_str(r#"{"status":0,"error_code":20018,"errmsg":"x"}"#).unwrap();
         let e = judge_upstream(&v).unwrap_err();
         assert_eq!(e.code, 20018);
         assert_eq!(e.message, "登录信息失效，请重新登录");
@@ -321,7 +386,9 @@ mod tests {
     #[test]
     fn credential_merge_dual_form() {
         let mut c = Credential::default();
-        c.merge_from_decrypted(&json!({"token":"T","userid":123,"vip_type":2,"vip_token":"VT","t1":"X"}));
+        c.merge_from_decrypted(
+            &json!({"token":"T","userid":123,"vip_type":2,"vip_token":"VT","t1":"X"}),
+        );
         assert_eq!(c.token, "T");
         assert_eq!(c.userid, "123");
         assert_eq!(c.vip_type, 2);

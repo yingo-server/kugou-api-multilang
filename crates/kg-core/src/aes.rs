@@ -89,7 +89,10 @@ mod tests {
 
     #[test]
     fn md5_matches_oracle() {
-        assert_eq!(md5_hex("周杰伦".as_bytes()), "7a8941058aaf4df5147042ce104568da");
+        assert_eq!(
+            md5_hex("周杰伦".as_bytes()),
+            "7a8941058aaf4df5147042ce104568da"
+        );
     }
 
     #[test]
@@ -101,6 +104,9 @@ mod tests {
             "9f12504f26fb76bf944092b797d2605e5d7c0b64281add20d62984cdc95964551de465cc89be5c8880a99623318116bb"
         );
         let pt = aes_cbc_decrypt_hex(&ct, "abc123").unwrap();
-        assert_eq!(String::from_utf8(pt).unwrap(), String::from_utf8_lossy(plain));
+        assert_eq!(
+            String::from_utf8(pt).unwrap(),
+            String::from_utf8_lossy(plain)
+        );
     }
 }

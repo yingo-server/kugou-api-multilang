@@ -29,7 +29,9 @@ pub struct KgClient<'a> {
 
 impl<'a> KgClient<'a> {
     pub fn new(jar: CookieJar, transport: &'a dyn kg_core::request::Transport) -> Self {
-        Self { inner: Client::new(jar, transport) }
+        Self {
+            inner: Client::new(jar, transport),
+        }
     }
 
     pub fn cookie_jar(&self) -> &CookieJar {
@@ -50,7 +52,12 @@ impl<'a> KgClient<'a> {
     // ---------- 搜索 ----------
 
     /// 搜歌（统一 Song 字段）
-    pub fn search_songs(&self, keywords: &str, page: i64, pagesize: i64) -> Result<KgResponse<Vec<Song>>, KgError> {
+    pub fn search_songs(
+        &self,
+        keywords: &str,
+        page: i64,
+        pagesize: i64,
+    ) -> Result<KgResponse<Vec<Song>>, KgError> {
         if keywords.is_empty() {
             return Err(KgError::missing_param("keywords"));
         }
@@ -102,7 +109,12 @@ impl<'a> KgClient<'a> {
             .and_then(|d| d.pointer("/data/0"))
             .map(Song::from_audio_detail)
             .unwrap_or_default();
-        Ok(KgResponse { code: raw.code, message: raw.message, data: Some(song), raw: raw.raw })
+        Ok(KgResponse {
+            code: raw.code,
+            message: raw.message,
+            data: Some(song),
+            raw: raw.raw,
+        })
     }
 
     // ---------- 专辑 ----------
@@ -113,7 +125,11 @@ impl<'a> KgClient<'a> {
         }
         let mut params = serde_json::Map::new();
         params.insert("id".into(), json!(id));
-        let cfg = RequestConfig { url: "/album/detail".into(), params, ..Default::default() };
+        let cfg = RequestConfig {
+            url: "/album/detail".into(),
+            params,
+            ..Default::default()
+        };
         let raw = self.call_raw(cfg)?;
         let album = raw
             .data
@@ -121,13 +137,23 @@ impl<'a> KgClient<'a> {
             .and_then(|d| d.pointer("/data/0"))
             .map(Album::from_album_detail)
             .unwrap_or_default();
-        Ok(KgResponse { code: raw.code, message: raw.message, data: Some(album), raw: raw.raw })
+        Ok(KgResponse {
+            code: raw.code,
+            message: raw.message,
+            data: Some(album),
+            raw: raw.raw,
+        })
     }
 
     // ---------- 播放链接 ----------
 
     /// 播放链接（需登录态；风控触发时错误带 SsaChallenge）
-    pub fn song_url(&self, hash: &str, quality: Option<&str>, album_audio_id: Option<&str>) -> Result<KgResponse<PlayUrl>, KgError> {
+    pub fn song_url(
+        &self,
+        hash: &str,
+        quality: Option<&str>,
+        album_audio_id: Option<&str>,
+    ) -> Result<KgResponse<PlayUrl>, KgError> {
         if hash.is_empty() {
             return Err(KgError::missing_param("hash"));
         }
@@ -137,11 +163,18 @@ impl<'a> KgClient<'a> {
         if let Some(a) = album_audio_id {
             params.insert("album_audio_id".into(), json!(a));
         }
-        let cfg = RequestConfig { url: "/song/url".into(), params, ..Default::default() };
+        let cfg = RequestConfig {
+            url: "/song/url".into(),
+            params,
+            ..Default::default()
+        };
         let raw = self.call_raw(cfg)?;
         let d = raw.data.as_ref();
         let url = d
-            .and_then(|d| d.pointer("/data/url").or_else(|| d.pointer("/data").and_then(|x| x.get("url"))))
+            .and_then(|d| {
+                d.pointer("/data/url")
+                    .or_else(|| d.pointer("/data").and_then(|x| x.get("url")))
+            })
             .and_then(|v| v.as_str())
             .unwrap_or_default()
             .to_string();
@@ -150,12 +183,32 @@ impl<'a> KgClient<'a> {
             message: raw.message,
             data: Some(PlayUrl {
                 url,
-                fallback_url: d.and_then(|d| d.pointer("/data/fallback_url")).and_then(|v| v.as_str()).map(String::from),
-                duration_ms: d.and_then(|d| d.pointer("/data/timelength")).and_then(|v| v.as_i64()).unwrap_or(0),
-                bitrate_kbps: d.and_then(|d| d.pointer("/data/bitrate")).and_then(|v| v.as_i64()).unwrap_or(0),
-                size_bytes: d.and_then(|d| d.pointer("/data/filesize")).and_then(|v| v.as_i64()).unwrap_or(0),
-                ext: d.and_then(|d| d.pointer("/data/ext_name")).and_then(|v| v.as_str()).unwrap_or("mp3").to_string(),
-                is_free_part: d.and_then(|d| d.pointer("/data/is_free_part")).and_then(|v| v.as_i64()).map(|x| x == 1).unwrap_or(false),
+                fallback_url: d
+                    .and_then(|d| d.pointer("/data/fallback_url"))
+                    .and_then(|v| v.as_str())
+                    .map(String::from),
+                duration_ms: d
+                    .and_then(|d| d.pointer("/data/timelength"))
+                    .and_then(|v| v.as_i64())
+                    .unwrap_or(0),
+                bitrate_kbps: d
+                    .and_then(|d| d.pointer("/data/bitrate"))
+                    .and_then(|v| v.as_i64())
+                    .unwrap_or(0),
+                size_bytes: d
+                    .and_then(|d| d.pointer("/data/filesize"))
+                    .and_then(|v| v.as_i64())
+                    .unwrap_or(0),
+                ext: d
+                    .and_then(|d| d.pointer("/data/ext_name"))
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("mp3")
+                    .to_string(),
+                is_free_part: d
+                    .and_then(|d| d.pointer("/data/is_free_part"))
+                    .and_then(|v| v.as_i64())
+                    .map(|x| x == 1)
+                    .unwrap_or(false),
             }),
             raw: raw.raw,
         })
@@ -164,7 +217,10 @@ impl<'a> KgClient<'a> {
     // ---------- 排行榜 ----------
 
     pub fn rank_list(&self) -> Result<KgResponse<Value>, KgError> {
-        self.call_raw(RequestConfig { url: "/rank/list".into(), ..Default::default() })
+        self.call_raw(RequestConfig {
+            url: "/rank/list".into(),
+            ..Default::default()
+        })
     }
 
     // ---------- 登录 ----------
@@ -200,7 +256,10 @@ impl<'a> KgClient<'a> {
         };
         let raw = self.call_raw(cfg)?;
         let d = raw.data.as_ref().and_then(|d| d.pointer("/data"));
-        let status = d.and_then(|d| d.get("status")).and_then(|v| v.as_i64()).unwrap_or(-1);
+        let status = d
+            .and_then(|d| d.get("status"))
+            .and_then(|v| v.as_i64())
+            .unwrap_or(-1);
         match status {
             0 => Ok((QrState::Expired, None)),
             1 => Ok((QrState::Waiting, None)),
@@ -215,8 +274,14 @@ impl<'a> KgClient<'a> {
     }
 
     /// secu_params 解密 → Credential（登录模块通用收敛）
-    pub fn finalize_credential(&self, secu_params_hex: &str, session_key: &str) -> Result<Credential, KgError> {
-        let decrypted = self.inner.decrypt_secu_params(secu_params_hex, session_key)?;
+    pub fn finalize_credential(
+        &self,
+        secu_params_hex: &str,
+        session_key: &str,
+    ) -> Result<Credential, KgError> {
+        let decrypted = self
+            .inner
+            .decrypt_secu_params(secu_params_hex, session_key)?;
         let mut cred = Credential::default();
         cred.merge_from_decrypted(&decrypted);
         Ok(cred)
@@ -228,7 +293,10 @@ pub fn endpoint_meta(name: &str) -> Option<&'static Value> {
     endpoints()
         .get("endpoints")
         .and_then(|e| e.as_array())
-        .and_then(|arr| arr.iter().find(|e| e.get("name").and_then(|n| n.as_str()) == Some(name)))
+        .and_then(|arr| {
+            arr.iter()
+                .find(|e| e.get("name").and_then(|n| n.as_str()) == Some(name))
+        })
 }
 
 pub fn error_message(code: i64) -> Option<&'static str> {

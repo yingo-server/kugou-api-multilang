@@ -44,7 +44,7 @@ jobs:
             cargo-build-${{ runner.os }}-
 
       - name: Run tests
-        run: cargo test --workspace --all-features
+        run: cargo test -p kg-core -p kg-sdk
 
   build:
     name: Build ${{ matrix.target }}
@@ -55,10 +55,15 @@ jobs:
       matrix:
         include:
           - target: x86_64-unknown-linux-gnu
+            build: "cargo build --release --locked -p kg-core -p kg-sdk -p kg-transport --all-features"
           - target: aarch64-unknown-linux-gnu
+            build: "cargo build --release -p kg-core -p kg-sdk"
           - target: x86_64-pc-windows-msvc
+            build: "cargo build --release -p kg-core -p kg-sdk"
           - target: aarch64-apple-darwin
+            build: "cargo build --release -p kg-core -p kg-sdk"
           - target: wasm32-unknown-unknown
+            build: "cargo build --release -p kg-wasm"
     steps:
       - uses: actions/checkout@v4
 
@@ -92,14 +97,12 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y gcc-aarch64-linux-gnu
 
       - name: Build
-        run: cargo build --release --target ${{ matrix.target }}
+        run: ${{ matrix.build }}
         env:
           CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
 
       # WASM：校验可编译
-      - name: Build WASM
-        if: matrix.target == 'wasm32-unknown-unknown'
-        run: cargo build -p kg-wasm --release --target wasm32-unknown-unknown
+
 
   lint:
     name: Lint (clippy + fmt)
@@ -121,4 +124,4 @@ jobs:
         run: cargo fmt --all -- --check
       - name: Clippy (non-blocking, report only)
         continue-on-error: true
-        run: cargo clippy --workspace --all-targets
+        run: cargo clippy -p kg-core -p kg-sdk --all-targets

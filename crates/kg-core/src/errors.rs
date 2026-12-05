@@ -69,19 +69,39 @@ pub fn official_message(code: i64) -> Option<&'static str> {
 
 impl KgError {
     pub fn network(detail: impl Into<String>) -> Self {
-        Self { code: internal::NETWORK, message: format!("网络错误: {}", detail.into()), ssa: None }
+        Self {
+            code: internal::NETWORK,
+            message: format!("网络错误: {}", detail.into()),
+            ssa: None,
+        }
     }
     pub fn transport(detail: impl Into<String>) -> Self {
-        Self { code: internal::TRANSPORT, message: format!("传输层错误: {}", detail.into()), ssa: None }
+        Self {
+            code: internal::TRANSPORT,
+            message: format!("传输层错误: {}", detail.into()),
+            ssa: None,
+        }
     }
     pub fn bad_response(detail: impl Into<String>) -> Self {
-        Self { code: internal::BAD_RESPONSE, message: format!("响应解析失败: {}", detail.into()), ssa: None }
+        Self {
+            code: internal::BAD_RESPONSE,
+            message: format!("响应解析失败: {}", detail.into()),
+            ssa: None,
+        }
     }
     pub fn missing_param(name: &str) -> Self {
-        Self { code: internal::MISSING_PARAM, message: format!("缺少必填参数: {name}"), ssa: None }
+        Self {
+            code: internal::MISSING_PARAM,
+            message: format!("缺少必填参数: {name}"),
+            ssa: None,
+        }
     }
     pub fn crypto(detail: impl Into<String>) -> Self {
-        Self { code: internal::CRYPTO, message: format!("加解密错误: {}", detail.into()), ssa: None }
+        Self {
+            code: internal::CRYPTO,
+            message: format!("加解密错误: {}", detail.into()),
+            ssa: None,
+        }
     }
     /// 官方业务错误码（status==0 / error_code!=0 时）
     pub fn official(code: i64, fallback: &str) -> Self {
@@ -112,7 +132,7 @@ impl std::error::Error for KgError {}
 /// 统一成功信封
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct KgResponse<T> {
-    pub code: i64,   // 0 = 成功
+    pub code: i64, // 0 = 成功
     pub message: String,
     pub data: Option<T>,
     /// 原始响应透传（字段统一层的兜底）
@@ -121,14 +141,24 @@ pub struct KgResponse<T> {
 
 impl<T> KgResponse<T> {
     pub fn ok(data: T) -> Self {
-        Self { code: 0, message: "ok".into(), data: Some(data), raw: None }
+        Self {
+            code: 0,
+            message: "ok".into(),
+            data: Some(data),
+            raw: None,
+        }
     }
     pub fn with_raw(mut self, raw: serde_json::Value) -> Self {
         self.raw = Some(raw);
         self
     }
     pub fn err(e: KgError) -> Self {
-        Self { code: e.code, message: e.message, data: None, raw: None }
+        Self {
+            code: e.code,
+            message: e.message,
+            data: None,
+            raw: None,
+        }
     }
 }
 

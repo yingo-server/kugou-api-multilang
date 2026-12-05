@@ -84,11 +84,24 @@ impl Song {
             Some(Value::Array(arr)) => arr
                 .iter()
                 .map(|s| Singer {
-                    id: s.get("SingerId").and_then(|x| x.as_i64()).map(|x| x.to_string()).or_else(|| s.get("id").and_then(|x| x.as_str()).map(String::from)).unwrap_or_default(),
-                    name: s.get("SingerName").and_then(|x| x.as_str()).or_else(|| s.get("name").and_then(|x| x.as_str())).unwrap_or_default().to_string(),
+                    id: s
+                        .get("SingerId")
+                        .and_then(|x| x.as_i64())
+                        .map(|x| x.to_string())
+                        .or_else(|| s.get("id").and_then(|x| x.as_str()).map(String::from))
+                        .unwrap_or_default(),
+                    name: s
+                        .get("SingerName")
+                        .and_then(|x| x.as_str())
+                        .or_else(|| s.get("name").and_then(|x| x.as_str()))
+                        .unwrap_or_default()
+                        .to_string(),
                 })
                 .collect(),
-            _ => vec![Singer { id: i("SingerId").to_string(), name: s("SingerName").unwrap_or_default() }],
+            _ => vec![Singer {
+                id: i("SingerId").to_string(),
+                name: s("SingerName").unwrap_or_default(),
+            }],
         };
         let mut qualities = Vec::new();
         for (tier, prefix) in [
@@ -102,15 +115,45 @@ impl Song {
                 qualities.push(Quality {
                     tier,
                     hash: Some(h),
-                    size_bytes: v.get(&format!("{prefix}FileSize")).and_then(|x| x.as_i64()).or(if prefix.is_empty() { v.get("FileSize").and_then(|x| x.as_i64()) } else { None }),
-                    bitrate_kbps: v.get(&format!("{prefix}Bitrate")).and_then(|x| x.as_i64()).or(if prefix.is_empty() { v.get("Bitrate").and_then(|x| x.as_i64()) } else { None }),
-                    need_vip: v.get(&format!("{prefix}PayType")).and_then(|x| x.as_i64()).map(|p| p != 0).unwrap_or(false),
-                    ext: v.get(&format!("{prefix}ExtName")).and_then(|x| x.as_str()).map(String::from).or(if prefix.is_empty() { v.get("ExtName").and_then(|x| x.as_str()).map(String::from) } else { None }),
+                    size_bytes: v
+                        .get(&format!("{prefix}FileSize"))
+                        .and_then(|x| x.as_i64())
+                        .or(if prefix.is_empty() {
+                            v.get("FileSize").and_then(|x| x.as_i64())
+                        } else {
+                            None
+                        }),
+                    bitrate_kbps: v
+                        .get(&format!("{prefix}Bitrate"))
+                        .and_then(|x| x.as_i64())
+                        .or(if prefix.is_empty() {
+                            v.get("Bitrate").and_then(|x| x.as_i64())
+                        } else {
+                            None
+                        }),
+                    need_vip: v
+                        .get(&format!("{prefix}PayType"))
+                        .and_then(|x| x.as_i64())
+                        .map(|p| p != 0)
+                        .unwrap_or(false),
+                    ext: v
+                        .get(&format!("{prefix}ExtName"))
+                        .and_then(|x| x.as_str())
+                        .map(String::from)
+                        .or(if prefix.is_empty() {
+                            v.get("ExtName").and_then(|x| x.as_str()).map(String::from)
+                        } else {
+                            None
+                        }),
                 });
             }
         }
         Song {
-            id: s("MixSongID").or_else(|| s("SongID")).or_else(|| s("Audioid")).or_else(|| i("ID").to_string().into()).unwrap_or_default(),
+            id: s("MixSongID")
+                .or_else(|| s("SongID"))
+                .or_else(|| s("Audioid"))
+                .or_else(|| i("ID").to_string().into())
+                .unwrap_or_default(),
             hash: s("FileHash").unwrap_or_default(),
             name: s("SongName").or_else(|| s("FileName")).unwrap_or_default(),
             singers,
@@ -123,7 +166,11 @@ impl Song {
             publish_date: s("PublishDate").or_else(|| s("PublishTime")),
             qualities,
             has_mv: !s("MvHash").unwrap_or_default().is_empty(),
-            is_vip: v.get("PayType").and_then(|x| x.as_i64()).map(|p| p != 0).unwrap_or(false),
+            is_vip: v
+                .get("PayType")
+                .and_then(|x| x.as_i64())
+                .map(|p| p != 0)
+                .unwrap_or(false),
         }
     }
 
@@ -152,7 +199,9 @@ impl Song {
             }
         }
         Song {
-            id: s("audio_id").or_else(|| i("audio_group_id").to_string().into()).unwrap_or_default(),
+            id: s("audio_id")
+                .or_else(|| i("audio_group_id").to_string().into())
+                .unwrap_or_default(),
             hash: s("hash").unwrap_or_default(),
             name: s("audio_name").unwrap_or_default(),
             singers: vec![],
@@ -246,13 +295,32 @@ impl Credential {
     /// secu_params 解密结果（对象或纯字符串双形态）→ Credential 增量更新
     pub fn merge_from_decrypted(&mut self, decrypted: &serde_json::Value) {
         if let Some(obj) = decrypted.as_object() {
-            self.token = obj.get("token").and_then(|v| v.as_str()).unwrap_or(&self.token).to_string();
-            if let Some(u) = obj.get("userid").and_then(|v| v.as_i64().map(|x| x.to_string()).or_else(|| v.as_str().map(String::from))) {
+            self.token = obj
+                .get("token")
+                .and_then(|v| v.as_str())
+                .unwrap_or(&self.token)
+                .to_string();
+            if let Some(u) = obj.get("userid").and_then(|v| {
+                v.as_i64()
+                    .map(|x| x.to_string())
+                    .or_else(|| v.as_str().map(String::from))
+            }) {
                 self.userid = u;
             }
-            self.vip_type = obj.get("vip_type").and_then(|v| v.as_i64()).unwrap_or(self.vip_type);
-            self.vip_token = obj.get("vip_token").and_then(|v| v.as_str()).unwrap_or(&self.vip_token).to_string();
-            self.t1 = obj.get("t1").and_then(|v| v.as_str()).unwrap_or(&self.t1).to_string();
+            self.vip_type = obj
+                .get("vip_type")
+                .and_then(|v| v.as_i64())
+                .unwrap_or(self.vip_type);
+            self.vip_token = obj
+                .get("vip_token")
+                .and_then(|v| v.as_str())
+                .unwrap_or(&self.vip_token)
+                .to_string();
+            self.t1 = obj
+                .get("t1")
+                .and_then(|v| v.as_str())
+                .unwrap_or(&self.t1)
+                .to_string();
         } else if let Some(tok) = decrypted.as_str() {
             self.token = tok.to_string();
         }

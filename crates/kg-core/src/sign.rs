@@ -26,7 +26,11 @@ pub fn signature_web_params(params: &Value, data: Option<&str>) -> String {
 /// Android 签名（标准版或概念版）：md5(salt + sort("k=v")串 + body + salt)，
 /// 值为对象时 JSON.stringify。
 pub fn signature_android_params(params: &Value, data: Option<&str>, lite: bool) -> String {
-    let salt = if lite { SALT_ANDROID_LITE } else { SALT_ANDROID };
+    let salt = if lite {
+        SALT_ANDROID_LITE
+    } else {
+        SALT_ANDROID
+    };
     let s = concat_sorted_pairs(params, true);
     md5_hex(format!("{salt}{s}{}{salt}", data.unwrap_or("")).as_bytes())
 }
@@ -35,11 +39,7 @@ pub fn signature_android_params(params: &Value, data: Option<&str>, lite: bool) 
 pub fn signature_register_params(params: &Value) -> String {
     let mut vals: Vec<String> = params
         .as_object()
-        .map(|o| {
-            o.values()
-                .map(json_scalar_to_string)
-                .collect::<Vec<_>>()
-        })
+        .map(|o| o.values().map(json_scalar_to_string).collect::<Vec<_>>())
         .unwrap_or_default();
     vals.sort();
     md5_hex(format!("{SALT_REGISTER}{}{SALT_REGISTER}", vals.join("")).as_bytes())
@@ -47,14 +47,26 @@ pub fn signature_register_params(params: &Value) -> String {
 
 /// signKey：md5(hash + salt + appid + mid + userid)
 pub fn sign_key(hash: &str, mid: &str, userid: &str, appid: u32, lite: bool) -> String {
-    let salt = if lite { SALT_SIGN_KEY_LITE } else { SALT_SIGN_KEY };
-    let appid = if lite && appid == APPID { LITE_APPID } else { appid };
+    let salt = if lite {
+        SALT_SIGN_KEY_LITE
+    } else {
+        SALT_SIGN_KEY
+    };
+    let appid = if lite && appid == APPID {
+        LITE_APPID
+    } else {
+        appid
+    };
     md5_hex(format!("{hash}{salt}{appid}{mid}{userid}").as_bytes())
 }
 
 /// signParamsKey：md5(appid + 盐 + clientver + clienttime_ms)
 pub fn sign_params_key(clienttime_ms: u64, lite: bool) -> String {
-    let salt = if lite { SALT_ANDROID_LITE } else { SALT_ANDROID };
+    let salt = if lite {
+        SALT_ANDROID_LITE
+    } else {
+        SALT_ANDROID
+    };
     let (appid, ver) = if lite {
         (LITE_APPID, LITE_CLIENTVER)
     } else {
@@ -100,7 +112,10 @@ mod tests {
     #[test]
     fn web_signature_matches_oracle() {
         let p = json!({"appid":1001,"clientver":11430,"mid":"x","dfid":"-","uuid":"-","clienttime":1700000000});
-        assert_eq!(signature_web_params(&p, None), "49fe867a331ad724d93122546d1c00ae");
+        assert_eq!(
+            signature_web_params(&p, None),
+            "49fe867a331ad724d93122546d1c00ae"
+        );
     }
 
     #[test]
@@ -115,31 +130,49 @@ mod tests {
     #[test]
     fn android_signature_matches_oracle() {
         let p = json!({"appid":1001,"clientver":11430,"mid":"abc","dfid":"-","clienttime":1700000000,"hash":"2B9F770516C05517A2EDD07AE0E39743"});
-        assert_eq!(signature_android_params(&p, None, false), "052a67e1a16f703a4eff97570472cc80");
+        assert_eq!(
+            signature_android_params(&p, None, false),
+            "052a67e1a16f703a4eff97570472cc80"
+        );
     }
 
     #[test]
     fn android_nested_matches_oracle() {
         let p = json!({"x":1,"y":{"k":"v"},"z":2});
-        assert_eq!(signature_android_params(&p, Some("POSTBODY"), false), "195a5210eaa137badaa3eae6bb89aa69");
+        assert_eq!(
+            signature_android_params(&p, Some("POSTBODY"), false),
+            "195a5210eaa137badaa3eae6bb89aa69"
+        );
     }
 
     #[test]
     fn register_signature_matches_oracle() {
         let p = json!({"b":"2","a":"1","c":"3"});
-        assert_eq!(signature_register_params(&p), "a7836eb68ad8a7b16376d2f1b49bee53");
+        assert_eq!(
+            signature_register_params(&p),
+            "a7836eb68ad8a7b16376d2f1b49bee53"
+        );
     }
 
     #[test]
     fn sign_key_matches_oracle() {
         assert_eq!(
-            sign_key("2B9F770516C05517A2EDD07AE0E39743", "mid_value", "12345", 1001, false),
+            sign_key(
+                "2B9F770516C05517A2EDD07AE0E39743",
+                "mid_value",
+                "12345",
+                1001,
+                false
+            ),
             "011451f5caf195699c3e07aef7f8d5b8"
         );
     }
 
     #[test]
     fn sign_params_key_matches_oracle() {
-        assert_eq!(sign_params_key(1700000000, false), "a1f65b6a8fe7e191521406ce8661ae02");
+        assert_eq!(
+            sign_params_key(1700000000, false),
+            "a1f65b6a8fe7e191521406ce8661ae02"
+        );
     }
 }

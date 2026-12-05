@@ -12,8 +12,12 @@ pub const RSA_E: u64 = 65537;
 /// 原语义：m^e mod n，结果左零填充至模数字节长度，输出小写 hex。
 pub fn rsa_raw_encrypt_hex(message: &[u8], lite: bool) -> Result<String, String> {
     let modulus = BigUint::from_bytes_be(
-        &crate::aes::hex_decode(if lite { RSA_MODULUS_LITE_HEX } else { RSA_MODULUS_STD_HEX })
-            .ok_or("bad modulus")?,
+        &crate::aes::hex_decode(if lite {
+            RSA_MODULUS_LITE_HEX
+        } else {
+            RSA_MODULUS_STD_HEX
+        })
+        .ok_or("bad modulus")?,
     );
     let key_len = (modulus.bits() + 7) / 8;
     if message.len() > key_len as usize {
@@ -36,7 +40,8 @@ mod tests {
     /// 与 node-forge 输出对齐的黄金向量（离线由原项目生成）
     #[test]
     fn rsa_output_length_and_prefix() {
-        let out = rsa_raw_encrypt_hex(br#"{"clienttime_ms":1700000000,"key":"abc"}"#, false).unwrap();
+        let out =
+            rsa_raw_encrypt_hex(br#"{"clienttime_ms":1700000000,"key":"abc"}"#, false).unwrap();
         assert_eq!(out.len(), 256); // 1024-bit modulus → 128 字节 → 256 hex
     }
 }
