@@ -21,12 +21,12 @@ pub fn rsa_raw_encrypt_hex(message: &[u8], lite: bool) -> Result<String, String>
     }
     let m = BigUint::from_bytes_be(message);
     let c = m.modpow(&BigUint::from(RSA_E), &modulus);
-    let mut bytes = c.to_bytes_be();
+    let bytes = c.to_bytes_be();
     // 左零填充
     let mut out = vec![0u8; key_len as usize];
     let start = key_len as usize - bytes.len();
-    out[start..].append(&mut bytes);
-    Ok(out.iter().map(|b| format!("{b:02x}")).collect())
+    out[start..].copy_from_slice(&bytes);
+    Ok(crate::aes::hex_encode(&out))
 }
 
 #[cfg(test)]

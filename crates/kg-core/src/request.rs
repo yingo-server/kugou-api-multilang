@@ -66,7 +66,7 @@ fn random_guid() -> String {
     // 对齐 util.js getGuid：8-4-4-4-12 hex 段
     use rand::Rng;
     let mut r = rand::thread_rng();
-    let seg = |n: usize| (0..n).map(|_| format!("{:x}", r.gen_range(0u8..16))).collect::<String>();
+    let mut seg = |n: usize| (0..n).map(|_| format!("{:x}", r.gen_range(0u8..16))).collect::<String>();
     format!(
         "{}{}-{}-{}-{}-{}{}{}",
         seg(4), seg(4), seg(4), seg(4), seg(4), seg(4), seg(4), seg(4)
@@ -112,16 +112,12 @@ impl<'a> Client<'a> {
     /// 网络/解析失败 → KgError；业务失败（status==0 / error_code!=0）→ 官方码；
     /// ssa-code 响应头 → 附带风控挑战。
     pub fn call(&self, cfg: RequestConfig) -> Result<KgResponse<Value>, KgError> {
+        let method = if cfg.method.is_empty() { "GET".to_string() } else { cfg.method.to_uppercase() };
         let (url, headers, query, body) = self.build(cfg)?;
         let resp = self
             .transport
-            .send(&self.method_of(&cfg), &url, &headers, &query, body.as_deref())
-            .map_err(|e| e)?;
+            .send(&method, &url, &headers, &query, body.as_deref())?;
         self.handle(resp)
-    }
-
-    fn method_of(&self, cfg: &RequestConfig) -> String {
-        if cfg.method.is_empty() { "GET".into() } else { cfg.method.to_uppercase() }
     }
 
     /// 构造签名参数与请求（对齐 createRequest）

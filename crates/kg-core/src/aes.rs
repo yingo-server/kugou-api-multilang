@@ -16,8 +16,8 @@ pub fn md5_hex(data: &[u8]) -> String {
 
 /// 对象输入时先 JSON.stringify（与 JS cryptoMd5 行为一致）
 pub fn md5_value(data: &serde_json::Value) -> String {
-    let buf = if data.is_object() || data.is_array() {
-        serde_json::to_string(data).unwrap_or_default()
+    let buf: Vec<u8> = if data.is_object() || data.is_array() {
+        serde_json::to_string(data).unwrap_or_default().into_bytes()
     } else {
         data.as_str().unwrap_or_default().as_bytes().to_vec()
     };
@@ -39,7 +39,7 @@ pub fn aes_cbc_encrypt_hex(plaintext: &[u8], key_str: &str) -> String {
     let real_key = md5_hex(key_str.as_bytes());
     let iv = &real_key[16..];
     let ct = aes_cbc(plaintext, real_key.as_bytes(), iv.as_bytes(), true);
-    ct.iter().map(|b| format!("{b:02x}")).collect()
+    hex_encode(&ct)
 }
 
 /// 会话 AES 解密（secu_params 用）。输入 hex 密文 + key 字符串。
@@ -76,6 +76,10 @@ pub(crate) fn hex_decode(s: &str) -> Option<Vec<u8>> {
         .step_by(2)
         .map(|i| u8::from_str_radix(&s[i..i + 2], 16).ok())
         .collect()
+}
+
+pub(crate) fn hex_encode(bytes: &[u8]) -> String {
+    bytes.iter().map(|b| format!("{b:02x}")).collect()
 }
 
 #[cfg(test)]

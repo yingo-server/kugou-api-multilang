@@ -17,7 +17,7 @@ pub struct Quality {
     pub size_bytes: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub bitrate_kbps: Option<i64>,
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(default)]
     pub need_vip: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ext: Option<String>,
