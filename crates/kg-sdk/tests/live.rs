@@ -104,7 +104,7 @@ fn live_lyric_two_step() {
     let client = KgClient::new(jar, &transport);
 
     let cands = client
-        .lyric_search("晴天", 250000, "2B9F770516C05517A2EDD07AE0E39743", 0)
+        .lyric_search("2B9F770516C05517A2EDD07AE0E39743", "晴天", 250000, 0)
         .expect("lyric_search");
     let first = cands
         .data
