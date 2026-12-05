@@ -16,7 +16,7 @@ pub mod sign;
 pub use errors::{KgError, KgResponse, SsaChallenge};
 pub use family::{registry, resolve, EndpointSpec, Family};
 pub use mid::calculate_mid;
-pub use models::{Album, Credential, PlayUrl, QrState, Quality, QualityTier, Singer, Song};
+pub use models::{Album, Credential, Lyric, PlayUrl, QrState, Quality, QualityTier, Singer, Song};
 pub use request::{Client, CookieJar, RequestConfig};
 pub use rsa::rsa_raw_encrypt_hex;
 pub use sign::{

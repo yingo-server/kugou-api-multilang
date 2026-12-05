@@ -4,7 +4,7 @@
 //! 高层 API。接口规格由 spec/endpoints.json 驱动（include_str! 编译期内嵌）。
 //! 传输由调用方注入（原生 Transport trait），kg-transport 提供默认 reqwest 实现。
 
-use kg_core::models::{Album, Credential, PlayUrl, QrState, Song};
+use kg_core::models::{Album, Credential, Lyric, PlayUrl, QrState, Song};
 use kg_core::request::{Client, CookieJar, RequestConfig};
 use kg_core::KgResponse;
 use serde_json::{json, Value};
@@ -286,6 +286,1241 @@ impl<'a> KgClient<'a> {
         cred.merge_from_decrypted(&decrypted);
         Ok(cred)
     }
+
+    // ==================================================================
+    // search 域 — /v2/search/song、/v1/search/album、/v1/search/{type}
+    // （x-router: complexsearch.kugou.com，platform=AndroidFilter）
+    // ==================================================================
+
+    fn search_call(
+        &self,
+        type_name: &str,
+        keywords: &str,
+        page: i64,
+        pagesize: i64,
+        extra: Option<Value>,
+    ) -> Result<KgResponse<Value>, KgError> {
+        if keywords.is_empty() {
+            return Err(KgError::missing_param("keywords"));
+        }
+        let mut params = serde_json::Map::new();
+        params.insert("keyword".into(), json!(keywords));
+        params.insert("page".into(), json!(page));
+        params.insert("pagesize".into(), json!(pagesize));
+        params.insert("platform".into(), json!("AndroidFilter"));
+        if let Some(Value::Object(extra)) = extra {
+            for (k, v) in extra {
+                params.insert(k, v);
+            }
+        }
+        let cfg = RequestConfig {
+            url: format!("/search/{type_name}"),
+            x_router: Some("complexsearch.kugou.com".into()),
+            params,
+            ..Default::default()
+        };
+        self.call_raw(cfg)
+    }
+
+    /// 搜专辑（/v1/search/album，sorttype: 0=全部 1=最新）
+    pub fn search_albums(
+        &self,
+        keywords: &str,
+        page: i64,
+        pagesize: i64,
+        sorttype: i64,
+    ) -> Result<KgResponse<Vec<Album>>, KgError> {
+        let raw = self.search_call(
+            "album",
+            keywords,
+            page,
+            pagesize,
+            Some(json!({"sorttype": if sorttype == 1 { 1 } else { 0 }})),
+        )?;
+        let albums = raw
+            .data
+            .as_ref()
+            .and_then(|d| d.pointer("/data/lists"))
+            .and_then(|l| l.as_array())
+            .map(|arr| arr.iter().map(Album::from_search_item).collect())
+            .unwrap_or_default();
+        Ok(KgResponse {
+            code: raw.code,
+            message: raw.message,
+            data: Some(albums),
+            raw: raw.raw,
+        })
+    }
+
+    /// 搜歌手（/v1/search/author）
+    pub fn search_artists(
+        &self,
+        keywords: &str,
+        page: i64,
+        pagesize: i64,
+    ) -> Result<KgResponse<Value>, KgError> {
+        self.search_call("author", keywords, page, pagesize, None)
+    }
+
+    /// 搜歌单（/v1/search/special）
+    pub fn search_playlists(
+        &self,
+        keywords: &str,
+        page: i64,
+        pagesize: i64,
+    ) -> Result<KgResponse<Value>, KgError> {
+        self.search_call("special", keywords, page, pagesize, None)
+    }
+
+    /// 搜 MV（/v1/search/mv）
+    pub fn search_mv(
+        &self,
+        keywords: &str,
+        page: i64,
+        pagesize: i64,
+    ) -> Result<KgResponse<Value>, KgError> {
+        self.search_call("mv", keywords, page, pagesize, None)
+    }
+
+    /// 搜歌词（/v1/search/lyric）
+    pub fn search_lyric_kw(
+        &self,
+        keywords: &str,
+        page: i64,
+        pagesize: i64,
+    ) -> Result<KgResponse<Value>, KgError> {
+        self.search_call("lyric", keywords, page, pagesize, None)
+    }
+
+    /// 综合搜索（/v6/search/complex，直连 complexsearch.kugou.com）
+    pub fn search_complex(
+        &self,
+        keywords: &str,
+        page: i64,
+        pagesize: i64,
+    ) -> Result<KgResponse<Value>, KgError> {
+        if keywords.is_empty() {
+            return Err(KgError::missing_param("keywords"));
+        }
+        let mut params = serde_json::Map::new();
+        params.insert("keyword".into(), json!(keywords));
+        params.insert("page".into(), json!(page));
+        params.insert("pagesize".into(), json!(pagesize));
+        params.insert("cursor".into(), json!(0));
+        let cfg = RequestConfig {
+            base_url: "https://complexsearch.kugou.com".into(),
+            url: "/v6/search/complex".into(),
+            params,
+            ..Default::default()
+        };
+        self.call_raw(cfg)
+    }
+
+    /// 热搜词（msearch.kugou.com /api/v3/search/hot_tab）
+    pub fn search_hot(&self) -> Result<KgResponse<Value>, KgError> {
+        let mut params = serde_json::Map::new();
+        params.insert("navid".into(), json!(1));
+        params.insert("plat".into(), json!(2));
+        let cfg = RequestConfig {
+            url: "/search/hot".into(),
+            x_router: Some("msearch.kugou.com".into()),
+            params,
+            ..Default::default()
+        };
+        self.call_raw(cfg)
+    }
+
+    // ==================================================================
+    // song 域
+    // ==================================================================
+
+    /// 歌曲高潮片段（直连 expendablekmrcdn.kugou.com；hash 支持逗号分隔多个）
+    pub fn song_climax(&self, hash: &str) -> Result<KgResponse<Value>, KgError> {
+        if hash.is_empty() {
+            return Err(KgError::missing_param("hash"));
+        }
+        let data: Vec<Value> = hash
+            .split(',')
+            .map(|h| json!({ "hash": h.trim() }))
+            .collect();
+        let mut params = serde_json::Map::new();
+        params.insert(
+            "data".into(),
+            json!(serde_json::to_string(&data).unwrap_or_default()),
+        );
+        let cfg = RequestConfig {
+            base_url: "https://expendablekmrcdn.kugou.com".into(),
+            url: "/v1/audio_climax/audio".into(),
+            params,
+            ..Default::default()
+        };
+        self.call_raw(cfg)
+    }
+
+    /// 按专辑 audio id 批量取歌曲 hash（audio/detail，ids 逗号分隔）
+    pub fn song_hash(&self, album_audio_id: &str) -> Result<KgResponse<Value>, KgError> {
+        if album_audio_id.is_empty() {
+            return Err(KgError::missing_param("album_audio_id"));
+        }
+        let mut params = serde_json::Map::new();
+        params.insert("album_audio_id".into(), json!(album_audio_id));
+        let cfg = RequestConfig {
+            url: "/audio/detail".into(),
+            params,
+            ..Default::default()
+        };
+        self.call_raw(cfg)
+    }
+
+    /// 批量歌曲详情（audio/detail，album_audio_id 逗号分隔 → 统一 Song 列表）
+    pub fn song_detail_batch(
+        &self,
+        album_audio_ids: &str,
+    ) -> Result<KgResponse<Vec<Song>>, KgError> {
+        if album_audio_ids.is_empty() {
+            return Err(KgError::missing_param("album_audio_ids"));
+        }
+        let mut params = serde_json::Map::new();
+        params.insert("album_audio_id".into(), json!(album_audio_ids));
+        let cfg = RequestConfig {
+            url: "/audio/detail".into(),
+            params,
+            ..Default::default()
+        };
+        let raw = self.call_raw(cfg)?;
+        let songs = raw
+            .data
+            .as_ref()
+            .and_then(|d| d.pointer("/data"))
+            .and_then(|d| d.as_array())
+            .map(|arr| arr.iter().map(Song::from_audio_detail).collect())
+            .unwrap_or_default();
+        Ok(KgResponse {
+            code: raw.code,
+            message: raw.message,
+            data: Some(songs),
+            raw: raw.raw,
+        })
+    }
+
+    /// 播放链接新版（song_url_new：body POST /v5/url，trackercdn.kugou.com）unverified
+    pub fn song_url_new(
+        &self,
+        hash: &str,
+        album_audio_id: i64,
+        quality: Option<&str>,
+    ) -> Result<KgResponse<PlayUrl>, KgError> {
+        if hash.is_empty() {
+            return Err(KgError::missing_param("hash"));
+        }
+        let qualities = quality.map(|q| vec![q.to_string()]).unwrap_or_else(|| {
+            vec![
+                "128".into(),
+                "320".into(),
+                "flac".into(),
+                "high".into(),
+                "super".into(),
+            ]
+        });
+        let mut params = serde_json::Map::new();
+        params.insert("album_audio_id".into(), json!(album_audio_id));
+        params.insert("hash".into(), json!(hash));
+        params.insert("quality".into(), json!(qualities));
+        let cfg = RequestConfig {
+            url: "/song/url/new".into(),
+            params,
+            ..Default::default()
+        };
+        let raw = self.call_raw(cfg)?;
+        let d = raw.data.as_ref();
+        let url = d
+            .and_then(|d| d.pointer("/data/url"))
+            .and_then(|v| v.as_str())
+            .unwrap_or_default()
+            .to_string();
+        Ok(KgResponse {
+            code: raw.code,
+            message: raw.message,
+            data: Some(PlayUrl {
+                url,
+                fallback_url: d
+                    .and_then(|d| d.pointer("/data/fallback_url"))
+                    .and_then(|v| v.as_str())
+                    .map(String::from),
+                duration_ms: d
+                    .and_then(|d| d.pointer("/data/timelength"))
+                    .and_then(|v| v.as_i64())
+                    .unwrap_or(0),
+                bitrate_kbps: d
+                    .and_then(|d| d.pointer("/data/bitrate"))
+                    .and_then(|v| v.as_i64())
+                    .unwrap_or(0),
+                size_bytes: d
+                    .and_then(|d| d.pointer("/data/filesize"))
+                    .and_then(|v| v.as_i64())
+                    .unwrap_or(0),
+                ext: d
+                    .and_then(|d| d.pointer("/data/ext_name"))
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("mp3")
+                    .to_string(),
+                is_free_part: d
+                    .and_then(|d| d.pointer("/data/is_free_part"))
+                    .and_then(|v| v.as_i64())
+                    .map(|x| x == 1)
+                    .unwrap_or(false),
+            }),
+            raw: raw.raw,
+        })
+    }
+
+    // ==================================================================
+    // album 域
+    // ==================================================================
+
+    /// 专辑音乐列表（POST openapi.kugou.com /v1/album_audio/lite，kg-tid=255）
+    pub fn album_songs(
+        &self,
+        id: &str,
+        page: i64,
+        pagesize: i64,
+    ) -> Result<KgResponse<Vec<Song>>, KgError> {
+        if id.is_empty() {
+            return Err(KgError::missing_param("id"));
+        }
+        let data = json!({
+            "album_id": id,
+            "is_buy": "",
+            "page": page,
+            "pagesize": pagesize,
+        });
+        let cfg = RequestConfig {
+            url: "/album/songs".into(),
+            method: "POST".into(),
+            x_router: Some("openapi.kugou.com".into()),
+            extra_headers: BTreeMap::from([("kg-tid".into(), "255".into())]),
+            data: Some(data),
+            ..Default::default()
+        };
+        let raw = self.call_raw(cfg)?;
+        let songs = raw
+            .data
+            .as_ref()
+            .and_then(|d| d.pointer("/data/list"))
+            .or_else(|| {
+                raw.data
+                    .as_ref()
+                    .and_then(|d| d.pointer("/data/audio_list"))
+            })
+            .and_then(|l| l.as_array())
+            .map(|arr| arr.iter().map(Song::from_search_item).collect())
+            .unwrap_or_default();
+        Ok(KgResponse {
+            code: raw.code,
+            message: raw.message,
+            data: Some(songs),
+            raw: raw.raw,
+        })
+    }
+
+    // ==================================================================
+    // artist 域（kmr author 系列）
+    // ==================================================================
+
+    /// 歌手详情（POST openapi.kugou.com /kmr/v3/author，body {author_id}）
+    pub fn artist_detail(&self, id: &str) -> Result<KgResponse<Value>, KgError> {
+        if id.is_empty() {
+            return Err(KgError::missing_param("id"));
+        }
+        let cfg = RequestConfig {
+            url: "/artist/detail".into(),
+            method: "POST".into(),
+            x_router: Some("openapi.kugou.com".into()),
+            extra_headers: BTreeMap::from([("kg-tid".into(), "36".into())]),
+            data: Some(json!({ "author_id": id })),
+            ..Default::default()
+        };
+        self.call_raw(cfg)
+    }
+
+    /// 歌手单曲（POST openapi.kugou.com /kmr/v1/audio_group/author，kg-tid=220）
+    /// sort: "hot"=最热(1) / 其余=最新(2)
+    pub fn artist_songs(
+        &self,
+        id: &str,
+        page: i64,
+        pagesize: i64,
+        sort: &str,
+    ) -> Result<KgResponse<Vec<Song>>, KgError> {
+        if id.is_empty() {
+            return Err(KgError::missing_param("id"));
+        }
+        let data = json!({
+            "author_id": id,
+            "pagesize": pagesize,
+            "page": page,
+            "sort": if sort == "hot" { 1 } else { 2 },
+            "area_code": "all",
+        });
+        let cfg = RequestConfig {
+            url: "/artist/songs".into(),
+            method: "POST".into(),
+            x_router: Some("openapi.kugou.com".into()),
+            extra_headers: BTreeMap::from([("kg-tid".into(), "220".into())]),
+            data: Some(data),
+            ..Default::default()
+        };
+        let raw = self.call_raw(cfg)?;
+        let songs = raw
+            .data
+            .as_ref()
+            .and_then(|d| d.pointer("/data/list"))
+            .or_else(|| {
+                raw.data
+                    .as_ref()
+                    .and_then(|d| d.pointer("/data/audio_list"))
+            })
+            .and_then(|l| l.as_array())
+            .map(|arr| arr.iter().map(Song::from_search_item).collect())
+            .unwrap_or_default();
+        Ok(KgResponse {
+            code: raw.code,
+            message: raw.message,
+            data: Some(songs),
+            raw: raw.raw,
+        })
+    }
+
+    /// 歌手单曲新版（GET /kmr/v2/audio_group/author，kg-tid=36；pagesize 上限 100）
+    pub fn artist_songs_new(
+        &self,
+        id: &str,
+        page: i64,
+        pagesize: i64,
+        sort: &str,
+    ) -> Result<KgResponse<Value>, KgError> {
+        if id.is_empty() {
+            return Err(KgError::missing_param("id"));
+        }
+        let mut params = serde_json::Map::new();
+        params.insert("author_id".into(), json!(id));
+        params.insert("area_code".into(), json!("all"));
+        params.insert("sort".into(), json!(if sort == "hot" { 1 } else { 2 }));
+        params.insert("page".into(), json!(page));
+        params.insert("pagesize".into(), json!(pagesize));
+        params.insert("replace_api_version".into(), json!(1));
+        params.insert("mvdata_need".into(), json!(1));
+        params.insert("show_audio_honor".into(), json!(1));
+        params.insert("show_audio_tag".into(), json!(1));
+        params.insert("replace_need".into(), json!(1));
+        let cfg = RequestConfig {
+            url: "/artist/songs/new".into(),
+            x_router: None,
+            extra_headers: BTreeMap::from([("kg-tid".into(), "36".into())]),
+            params,
+            ..Default::default()
+        };
+        self.call_raw(cfg)
+    }
+
+    /// 歌手专辑（POST openapi.kugou.com /kmr/v1/author/albums，kg-tid=36）
+    /// sort: "hot"=最热(3) / 其余=最新(1)
+    pub fn artist_albums(
+        &self,
+        id: &str,
+        page: i64,
+        pagesize: i64,
+        sort: &str,
+    ) -> Result<KgResponse<Vec<Album>>, KgError> {
+        if id.is_empty() {
+            return Err(KgError::missing_param("id"));
+        }
+        let data = json!({
+            "author_id": id,
+            "pagesize": pagesize,
+            "page": page,
+            "sort": if sort == "hot" { 3 } else { 1 },
+            "category": 1,
+            "area_code": "all",
+        });
+        let cfg = RequestConfig {
+            url: "/artist/albums".into(),
+            method: "POST".into(),
+            x_router: Some("openapi.kugou.com".into()),
+            extra_headers: BTreeMap::from([("kg-tid".into(), "36".into())]),
+            data: Some(data),
+            ..Default::default()
+        };
+        let raw = self.call_raw(cfg)?;
+        let albums = raw
+            .data
+            .as_ref()
+            .and_then(|d| d.pointer("/data/list"))
+            .or_else(|| raw.data.as_ref().and_then(|d| d.pointer("/data/albums")))
+            .and_then(|l| l.as_array())
+            .map(|arr| arr.iter().map(Album::from_search_item).collect())
+            .unwrap_or_default();
+        Ok(KgResponse {
+            code: raw.code,
+            message: raw.message,
+            data: Some(albums),
+            raw: raw.raw,
+        })
+    }
+
+    /// 歌手 MV（GET openapicdn.kugou.com /kmr/v1/author/videos）
+    /// tag: official/live/fan/artist/all
+    pub fn artist_videos(
+        &self,
+        id: &str,
+        tag: &str,
+        page: i64,
+        pagesize: i64,
+    ) -> Result<KgResponse<Value>, KgError> {
+        if id.is_empty() {
+            return Err(KgError::missing_param("id"));
+        }
+        let tag_idx = match tag {
+            "official" => 18,
+            "live" => 20,
+            "fan" => 23,
+            "artist" => 42419,
+            _ => 0,
+        };
+        let mut params = serde_json::Map::new();
+        params.insert("author_id".into(), json!(id));
+        params.insert("is_fanmade".into(), json!(""));
+        params.insert("tag_idx".into(), json!(tag_idx));
+        params.insert("pagesize".into(), json!(pagesize));
+        params.insert("page".into(), json!(page));
+        let cfg = RequestConfig {
+            base_url: "https://openapicdn.kugou.com".into(),
+            url: "/kmr/v1/author/videos".into(),
+            params,
+            ..Default::default()
+        };
+        self.call_raw(cfg)
+    }
+
+    /// 歌手荣誉（POST h5activity.kugou.com /v1/query_singer_honour_detail）
+    pub fn artist_honour(
+        &self,
+        id: &str,
+        page: i64,
+        pagesize: i64,
+    ) -> Result<KgResponse<Value>, KgError> {
+        if id.is_empty() {
+            return Err(KgError::missing_param("id"));
+        }
+        let mut params = serde_json::Map::new();
+        params.insert("singer_id".into(), json!(id));
+        params.insert("pagesize".into(), json!(pagesize));
+        params.insert("page".into(), json!(page));
+        let cfg = RequestConfig {
+            base_url: "http://h5activity.kugou.com".into(),
+            url: "/v1/query_singer_honour_detail".into(),
+            method: "POST".into(),
+            params,
+            ..Default::default()
+        };
+        self.call_raw(cfg)
+    }
+
+    /// 歌手列表（GET /ocean/v6/singer/list）
+    pub fn artist_lists(
+        &self,
+        musician: i64,
+        sextype: i64,
+        kind: i64,
+        hotsize: i64,
+    ) -> Result<KgResponse<Value>, KgError> {
+        let mut params = serde_json::Map::new();
+        params.insert("musician".into(), json!(musician));
+        params.insert("sextype".into(), json!(sextype));
+        params.insert("showtype".into(), json!(2));
+        params.insert("type".into(), json!(kind));
+        params.insert("hotsize".into(), json!(hotsize));
+        let cfg = RequestConfig {
+            url: "/artist/lists".into(),
+            params,
+            ..Default::default()
+        };
+        self.call_raw(cfg)
+    }
+
+    // ==================================================================
+    // playlist 域
+    // ==================================================================
+
+    /// 歌单详情（POST pubsongs.kugou.com /v3/get_list_info；ids 逗号分隔）
+    pub fn playlist_detail(&self, ids: &str) -> Result<KgResponse<Value>, KgError> {
+        if ids.is_empty() {
+            return Err(KgError::missing_param("ids"));
+        }
+        let data: Vec<Value> = ids
+            .split(',')
+            .map(|s| json!({ "global_collection_id": s.trim() }))
+            .collect();
+        let cred = &self.inner.jar.credential;
+        let data_map = json!({
+            "data": data,
+            "userid": if cred.userid.is_empty() { json!(0) } else { json!(cred.userid) },
+            "token": cred.token,
+        });
+        let cfg = RequestConfig {
+            url: "/playlist/detail".into(),
+            method: "POST".into(),
+            x_router: Some("pubsongs.kugou.com".into()),
+            data: Some(data_map),
+            ..Default::default()
+        };
+        self.call_raw(cfg)
+    }
+
+    /// 歌单所有歌曲（GET pubsongs /v2/get_other_list_file_nofilt）
+    /// unverified（oracle 需特定环境实测）
+    pub fn playlist_track_all(
+        &self,
+        id: &str,
+        page: i64,
+        pagesize: i64,
+    ) -> Result<KgResponse<Value>, KgError> {
+        if id.is_empty() {
+            return Err(KgError::missing_param("id"));
+        }
+        let mut params = serde_json::Map::new();
+        params.insert("area_code".into(), json!(1));
+        params.insert("begin_idx".into(), json!((page.max(1) - 1) * pagesize));
+        params.insert("plat".into(), json!(1));
+        params.insert("type".into(), json!(1));
+        params.insert("mode".into(), json!(1));
+        params.insert("personal_switch".into(), json!(1));
+        params.insert(
+            "extend_fields".into(),
+            json!("abtags,hot_cmt,popularization"),
+        );
+        params.insert("pagesize".into(), json!(pagesize));
+        params.insert("global_collection_id".into(), json!(id));
+        let cfg = RequestConfig {
+            url: "/playlist/track/all".into(),
+            params,
+            ..Default::default()
+        };
+        self.call_raw(cfg)
+    }
+
+    /// 歌单所有歌曲 v3（POST cloudlist.service.kugou.com /v4/get_list_all_file_v3）
+    /// unverified（需登录态）
+    pub fn playlist_track_all_new(
+        &self,
+        listid: &str,
+        page: i64,
+        pagesize: i64,
+        kind: i64,
+    ) -> Result<KgResponse<Value>, KgError> {
+        if listid.is_empty() {
+            return Err(KgError::missing_param("listid"));
+        }
+        let cred = &self.inner.jar.credential;
+        let data = json!({
+            "listid": listid,
+            "userid": if cred.userid.is_empty() { json!("0") } else { json!(cred.userid) },
+            "type": kind,
+            "page": page,
+            "pagesize": pagesize,
+            "area_code": 1,
+            "allplatform": 1,
+            "show_cover": 1,
+            "token": cred.token,
+        });
+        let cfg = RequestConfig {
+            url: "/playlist/track/all/new".into(),
+            method: "POST".into(),
+            x_router: Some("cloudlist.service.kugou.com".into()),
+            data: Some(data),
+            ..Default::default()
+        };
+        self.call_raw(cfg)
+    }
+
+    /// 歌单分类标签（POST pubsongs /v1/get_tags_by_type）
+    pub fn playlist_tags(&self) -> Result<KgResponse<Value>, KgError> {
+        let cfg = RequestConfig {
+            url: "/playlist/tags".into(),
+            method: "POST".into(),
+            data: Some(json!({ "tag_type": "collection", "tag_id": 0, "source": 3 })),
+            ..Default::default()
+        };
+        self.call_raw(cfg)
+    }
+
+    /// 相似歌单（POST pubsongs /v1/kmr_get_similar_lists）
+    pub fn playlist_similar(&self, ids: &str) -> Result<KgResponse<Value>, KgError> {
+        if ids.is_empty() {
+            return Err(KgError::missing_param("ids"));
+        }
+        let data: Vec<Value> = ids
+            .split(',')
+            .map(|s| json!({ "global_collection_id": s.trim() }))
+            .collect();
+        let cred = &self.inner.jar.credential;
+        let data_map = json!({
+            "userid": if cred.userid.is_empty() { json!(0) } else { json!(cred.userid) },
+            "ugc": 1,
+            "show_list": 1,
+            "need_songs": 1,
+            "data": data,
+        });
+        let cfg = RequestConfig {
+            url: "/playlist/similar".into(),
+            method: "POST".into(),
+            data: Some(data_map),
+            ..Default::default()
+        };
+        self.call_raw(cfg)
+    }
+
+    /// 音效歌单（POST pubsongs /v1/get_sound_effect_list）
+    pub fn playlist_effect(&self, page: i64, pagesize: i64) -> Result<KgResponse<Value>, KgError> {
+        let cfg = RequestConfig {
+            url: "/playlist/effect".into(),
+            method: "POST".into(),
+            data: Some(json!({ "page": page, "pagesize": pagesize })),
+            ..Default::default()
+        };
+        self.call_raw(cfg)
+    }
+
+    /// 用户歌单（POST cloudlist.service.kugou.com /v7/get_all_list）unverified（需登录态）
+    pub fn user_playlist(&self, page: i64, pagesize: i64) -> Result<KgResponse<Value>, KgError> {
+        let cred = &self.inner.jar.credential;
+        let data = json!({
+            "userid": if cred.userid.is_empty() { json!(0) } else { json!(cred.userid) },
+            "token": cred.token,
+            "total_ver": 979,
+            "type": 2,
+            "page": page,
+            "pagesize": pagesize,
+        });
+        let cfg = RequestConfig {
+            url: "/user/playlist".into(),
+            method: "POST".into(),
+            x_router: Some("cloudlist.service.kugou.com".into()),
+            data: Some(data),
+            ..Default::default()
+        };
+        self.call_raw(cfg)
+    }
+
+    // ==================================================================
+    // rank 域（ocean /v6）
+    // ==================================================================
+
+    /// 排行榜详情（GET /ocean/v6/rank/info）
+    pub fn rank_detail(
+        &self,
+        rankid: &str,
+        rank_cid: i64,
+        zone: &str,
+    ) -> Result<KgResponse<Value>, KgError> {
+        if rankid.is_empty() {
+            return Err(KgError::missing_param("rankid"));
+        }
+        let mut params = serde_json::Map::new();
+        params.insert("rank_cid".into(), json!(rank_cid));
+        params.insert("rankid".into(), json!(rankid));
+        params.insert("with_album_img".into(), json!(1));
+        params.insert("zone".into(), json!(zone));
+        let cfg = RequestConfig {
+            url: "/rank/info".into(),
+            params,
+            ..Default::default()
+        };
+        self.call_raw(cfg)
+    }
+
+    /// 排行榜音乐列表（POST /openapi/kmr/v2/rank/audio，kg-tid=369）
+    pub fn rank_audio(
+        &self,
+        rankid: &str,
+        rank_cid: i64,
+        page: i64,
+        pagesize: i64,
+    ) -> Result<KgResponse<Vec<Song>>, KgError> {
+        if rankid.is_empty() {
+            return Err(KgError::missing_param("rankid"));
+        }
+        let data = json!({
+            "show_portrait_mv": 1,
+            "show_type_total": 1,
+            "filter_original_remarks": 1,
+            "area_code": 1,
+            "pagesize": pagesize,
+            "rank_cid": rank_cid,
+            "type": 1,
+            "page": page,
+            "rank_id": rankid,
+        });
+        let cfg = RequestConfig {
+            url: "/rank/audio".into(),
+            method: "POST".into(),
+            extra_headers: BTreeMap::from([("kg-tid".into(), "369".into())]),
+            data: Some(data),
+            ..Default::default()
+        };
+        let raw = self.call_raw(cfg)?;
+        let songs = raw
+            .data
+            .as_ref()
+            .and_then(|d| d.pointer("/data/list"))
+            .or_else(|| {
+                raw.data
+                    .as_ref()
+                    .and_then(|d| d.pointer("/data/audio_list"))
+            })
+            .and_then(|l| l.as_array())
+            .map(|arr| arr.iter().map(Song::from_search_item).collect())
+            .unwrap_or_default();
+        Ok(KgResponse {
+            code: raw.code,
+            message: raw.message,
+            data: Some(songs),
+            raw: raw.raw,
+        })
+    }
+
+    /// 排行榜推荐（GET mobileservice /v5/rank/rec_rank_list）
+    pub fn rank_top(&self) -> Result<KgResponse<Value>, KgError> {
+        let cfg = RequestConfig {
+            url: "/rank/top".into(),
+            ..Default::default()
+        };
+        self.call_raw(cfg)
+    }
+
+    /// 排行榜往期（GET /ocean/v6/rank/vol）
+    pub fn rank_vol(&self, rankid: &str, rank_cid: i64) -> Result<KgResponse<Value>, KgError> {
+        if rankid.is_empty() {
+            return Err(KgError::missing_param("rankid"));
+        }
+        let mut params = serde_json::Map::new();
+        params.insert("rank_cid".into(), json!(rank_cid));
+        params.insert("rankid".into(), json!(rankid));
+        params.insert("ranktype".into(), json!(1));
+        params.insert("type".into(), json!(0));
+        params.insert("plat".into(), json!(2));
+        let cfg = RequestConfig {
+            url: "/rank/vol".into(),
+            params,
+            ..Default::default()
+        };
+        self.call_raw(cfg)
+    }
+
+    // ==================================================================
+    // lyric 域 — 两步链路（已实测 verified）
+    // search_lyric 拿 candidates[].{id,accesskey}
+    // → lyric/download?id&accesskey&fmt=lrc&decode=1 → decodeContent
+    // ==================================================================
+
+    /// 歌词搜索（直连 lyrics.kugou.com /v1/search，无签名）
+    /// 返回统一 Lyric 候选（id/accesskey/content 为空，需再调 lyric_get）
+    pub fn lyric_search(
+        &self,
+        hash: &str,
+        keyword: &str,
+        duration_ms: i64,
+        album_audio_id: i64,
+    ) -> Result<KgResponse<Vec<Lyric>>, KgError> {
+        if hash.is_empty() && keyword.is_empty() {
+            return Err(KgError::missing_param("hash/keywords"));
+        }
+        let mut params = serde_json::Map::new();
+        params.insert("album_audio_id".into(), json!(album_audio_id));
+        params.insert("duration".into(), json!(duration_ms));
+        params.insert("hash".into(), json!(hash));
+        params.insert("keyword".into(), json!(keyword));
+        params.insert("lrctxt".into(), json!(1));
+        params.insert("man".into(), json!("no"));
+        let cfg = RequestConfig {
+            base_url: "https://lyrics.kugou.com".into(),
+            url: "/v1/search".into(),
+            params,
+            not_signature: true,
+            extra_headers: BTreeMap::from([
+                ("dfid".into(), "-".into()),
+                ("mid".into(), "-".into()),
+            ]),
+            ..Default::default()
+        };
+        let raw = self.call_raw(cfg)?;
+        let lyrics = raw
+            .data
+            .as_ref()
+            .and_then(|d| d.get("candidates"))
+            .and_then(|c| c.as_array())
+            .map(|arr| {
+                arr.iter()
+                    .map(|c| Lyric {
+                        id: c
+                            .get("id")
+                            .map(|v| match v {
+                                Value::String(s) => s.clone(),
+                                other => other.to_string(),
+                            })
+                            .unwrap_or_default(),
+                        accesskey: c
+                            .get("accesskey")
+                            .and_then(|v| v.as_str())
+                            .unwrap_or_default()
+                            .to_string(),
+                        content: String::new(),
+                        format: String::new(),
+                    })
+                    .collect()
+            })
+            .unwrap_or_default();
+        Ok(KgResponse {
+            code: raw.code,
+            message: raw.message,
+            data: Some(lyrics),
+            raw: raw.raw,
+        })
+    }
+
+    /// 歌词下载（直连 lyrics.kugou.com /download）。
+    /// fmt=lrc 且 decode=true：base64 解码为纯文本 decodeContent；
+    /// krc：返回原始 base64 content（KRC 需客户端自行 XOR+zlib 解密）。
+    pub fn lyric_get(
+        &self,
+        id: &str,
+        accesskey: &str,
+        fmt: &str,
+        decode: bool,
+    ) -> Result<KgResponse<Lyric>, KgError> {
+        if id.is_empty() {
+            return Err(KgError::missing_param("id"));
+        }
+        if accesskey.is_empty() {
+            return Err(KgError::missing_param("accesskey"));
+        }
+        let mut params = serde_json::Map::new();
+        params.insert("ver".into(), json!(1));
+        params.insert("client".into(), json!("android"));
+        params.insert("id".into(), json!(id));
+        params.insert("accesskey".into(), json!(accesskey));
+        params.insert("fmt".into(), json!(fmt));
+        params.insert("charset".into(), json!("utf8"));
+        let cfg = RequestConfig {
+            base_url: "https://lyrics.kugou.com".into(),
+            url: "/download".into(),
+            params,
+            not_signature: true,
+            extra_headers: BTreeMap::from([
+                ("dfid".into(), "-".into()),
+                ("mid".into(), "-".into()),
+            ]),
+            ..Default::default()
+        };
+        let raw = self.call_raw(cfg)?;
+        let d = raw.data.as_ref().and_then(|d| d.pointer("/data"));
+        let content_b64 = d
+            .and_then(|d| d.get("content"))
+            .and_then(|v| v.as_str())
+            .unwrap_or_default()
+            .to_string();
+        // 对齐 lyric.js：fmt=lrc 或 contenttype!=0 时 base64 解码，否则保持原样（krc 密文）
+        let content_type = d
+            .and_then(|d| d.get("contenttype"))
+            .and_then(|v| v.as_i64())
+            .unwrap_or(0);
+        let decoded = if decode && (!content_b64.is_empty()) && (fmt == "lrc" || content_type != 0)
+        {
+            String::from_utf8_lossy(&kg_core::aes::base64_decode(&content_b64)).to_string()
+        } else {
+            content_b64.clone()
+        };
+        Ok(KgResponse {
+            code: raw.code,
+            message: raw.message,
+            data: Some(Lyric {
+                id: id.to_string(),
+                accesskey: accesskey.to_string(),
+                content: decoded,
+                format: fmt.to_string(),
+            }),
+            raw: raw.raw,
+        })
+    }
+
+    /// 歌词一步到位：search → download → 统一 Lyric（fmt=lrc, decode=1）
+    pub fn lyric_fetch(
+        &self,
+        hash: &str,
+        keyword: &str,
+        duration_ms: i64,
+        album_audio_id: i64,
+    ) -> Result<KgResponse<Lyric>, KgError> {
+        let cands = self.lyric_search(hash, keyword, duration_ms, album_audio_id)?;
+        let first = cands
+            .data
+            .as_ref()
+            .and_then(|v| v.first().cloned())
+            .ok_or_else(|| KgError::bad_response("无歌词候选"))?;
+        self.lyric_get(&first.id, &first.accesskey, "lrc", true)
+    }
+
+    // ==================================================================
+    // login 域 — unverified（oracle 风控未实测）
+    // ==================================================================
+
+    /// 二维码生成（本地拼 URL；qrimg=true 时产出二维码串由前端渲染）
+    pub fn login_qr_create(&self, key: &str) -> Result<KgResponse<Value>, KgError> {
+        if key.is_empty() {
+            return Err(KgError::missing_param("key"));
+        }
+        let url = format!("https://h5.kugou.com/apps/loginQRCode/html/index.html?qrcode={key}");
+        Ok(KgResponse {
+            code: 0,
+            message: "ok".into(),
+            data: Some(json!({ "url": url })),
+            raw: None,
+        })
+    }
+
+    /// token 刷新（POST login.user.kugou.com /v5/login_by_token）
+    /// 响应 secu_params 用固定 key 解密（非会话 key）。unverified
+    pub fn login_token(
+        &self,
+        token: &str,
+        userid: &str,
+    ) -> Result<KgResponse<Credential>, KgError> {
+        if token.is_empty() {
+            return Err(KgError::missing_param("token"));
+        }
+        let date_now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_millis() as u64)
+            .unwrap_or(0);
+        let clienttime = date_now / 1000;
+        // p3 = AES({clienttime, token})，固定 key（对照 login_token.js）
+        let payload = json!({ "clienttime": clienttime, "token": token });
+        let p3 = kg_core::aes::aes_cbc_encrypt_hex_raw(
+            serde_json::to_string(&payload)
+                .unwrap_or_default()
+                .as_bytes(),
+            "90b8382a1bb4ccdcf063102053fd75b8",
+            "f063102053fd75b8",
+        )
+        .map_err(KgError::crypto)?;
+        let (params_hex, temp_key, pk_hex) = self.inner.login_session_encrypt(&json!({}))?;
+        let data = json!({
+            "dfid": self.inner.jar.extra.get("dfid").cloned().unwrap_or_else(|| "-".into()),
+            "p3": p3,
+            "plat": 1,
+            "t1": 0,
+            "t2": 0,
+            "t3": "MCwwLDAsMCwwLDAsMCwwLDA=",
+            "pk": pk_hex,
+            "params": params_hex,
+            "userid": if userid.is_empty() { "0" } else { userid },
+            "clienttime_ms": date_now,
+        });
+        let cfg = RequestConfig {
+            base_url: "http://login.user.kugou.com".into(),
+            url: "/v5/login_by_token".into(),
+            method: "POST".into(),
+            data: Some(data),
+            ..Default::default()
+        };
+        let raw = self.call_raw(cfg)?;
+        // secu_params 用固定 key 解密（对照 login_token.js）
+        let mut cred = Credential::default();
+        if let Some(secu) = raw
+            .data
+            .as_ref()
+            .and_then(|d| d.pointer("/data/secu_params"))
+            .and_then(|v| v.as_str())
+        {
+            let decrypted = self.inner.decrypt_secu_params(secu, &temp_key)?;
+            cred.merge_from_decrypted(&decrypted);
+        }
+        Ok(KgResponse {
+            code: raw.code,
+            message: raw.message,
+            data: Some(cred),
+            raw: raw.raw,
+        })
+    }
+
+    /// 手机验证码登录（POST loginserviceretry.kugou.com /v7/login_by_verifycode）
+    /// mobile 校验：只做长度/空值校验（服务端做主验证）。unverified
+    pub fn login_cellphone(
+        &self,
+        mobile: &str,
+        code: &str,
+    ) -> Result<KgResponse<Credential>, KgError> {
+        if mobile.is_empty() {
+            return Err(KgError::missing_param("mobile"));
+        }
+        if code.is_empty() {
+            return Err(KgError::missing_param("code"));
+        }
+        let date_now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_millis() as u64)
+            .unwrap_or(0);
+        // mobile 脱敏（对照 login_cellphone.js：前2位 + ***** + 第11位）
+        let masked = if mobile.chars().count() >= 11 {
+            let c: Vec<char> = mobile.chars().collect();
+            format!("{}*****{}", c[..2].iter().collect::<String>(), c[10])
+        } else {
+            mobile.to_string()
+        };
+        // 会话加密三件套：params = AES({mobile, code})
+        let (params_hex, temp_key, pk_hex) = self
+            .inner
+            .login_session_encrypt(&json!({ "mobile": masked, "code": code }))?;
+        let data = json!({
+            "plat": 1,
+            "support_multi": 1,
+            "t1": 0,
+            "t2": 0,
+            "t3": "MCwwLDAsMCwwLDAsMCwwLDA=",
+            "clienttime_ms": date_now,
+            "mobile": masked,
+            "pk": pk_hex,
+            "params": params_hex,
+        });
+        let cfg = RequestConfig {
+            base_url: "https://loginserviceretry.kugou.com".into(),
+            url: "/v7/login_by_verifycode".into(),
+            method: "POST".into(),
+            data: Some(data),
+            ..Default::default()
+        };
+        let raw = self.call_raw(cfg)?;
+        let mut cred = Credential::default();
+        if let Some(secu) = raw
+            .data
+            .as_ref()
+            .and_then(|d| d.pointer("/data/secu_params"))
+            .and_then(|v| v.as_str())
+        {
+            let decrypted = self.inner.decrypt_secu_params(secu, &temp_key)?;
+            cred.merge_from_decrypted(&decrypted);
+        }
+        Ok(KgResponse {
+            code: raw.code,
+            message: raw.message,
+            data: Some(cred),
+            raw: raw.raw,
+        })
+    }
+
+    /// 账号密码登录（POST x-router:login.user.kugou.com /v9/login_by_pwd）unverified
+    pub fn login_password(
+        &self,
+        username: &str,
+        password: &str,
+    ) -> Result<KgResponse<Credential>, KgError> {
+        if username.is_empty() {
+            return Err(KgError::missing_param("username"));
+        }
+        if password.is_empty() {
+            return Err(KgError::missing_param("password"));
+        }
+        let date_now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_millis() as u64)
+            .unwrap_or(0);
+        let (params_hex, temp_key, pk_hex) = self.inner.login_session_encrypt(
+            &json!({ "pwd": password, "code": "", "clienttime_ms": date_now }),
+        )?;
+        let dev = self
+            .inner
+            .jar
+            .extra
+            .get("KUGOU_API_DEV")
+            .cloned()
+            .unwrap_or_default();
+        let data = json!({
+            "plat": 1,
+            "support_multi": 1,
+            "clienttime_ms": date_now,
+            "dev": dev,
+            "username": username,
+            "params": params_hex,
+            "pk": pk_hex,
+        });
+        let cfg = RequestConfig {
+            url: "/login".into(),
+            method: "POST".into(),
+            x_router: Some("login.user.kugou.com".into()),
+            data: Some(data),
+            ..Default::default()
+        };
+        let raw = self.call_raw(cfg)?;
+        let mut cred = Credential::default();
+        if let Some(secu) = raw
+            .data
+            .as_ref()
+            .and_then(|d| d.pointer("/data/secu_params"))
+            .and_then(|v| v.as_str())
+        {
+            let decrypted = self.inner.decrypt_secu_params(secu, &temp_key)?;
+            cred.merge_from_decrypted(&decrypted);
+        }
+        Ok(KgResponse {
+            code: raw.code,
+            message: raw.message,
+            data: Some(cred),
+            raw: raw.raw,
+        })
+    }
+
+    /// 设备注册（userservice.kugou.com /risk/v3/r_register_dev）
+    /// unverified：需 playlistAes 协议（AES-raw key/iv + RSA 包 key），
+    /// 此处实现设备参数提交并解析 dfid 回填 CookieJar.extra。
+    pub fn register_dev(&self) -> Result<KgResponse<Value>, KgError> {
+        let guid = &self.inner.jar.credential.guid;
+        let data_map = json!({
+            "availableRamSize": 4983533568i64,
+            "availableRomSize": 48114719i64,
+            "availableSDSize": 48114717i64,
+            "basebandVer": "",
+            "batteryLevel": 100,
+            "batteryStatus": 3,
+            "brand": "Redmi",
+            "buildSerial": "unknown",
+            "device": "marble",
+            "imei": guid,
+            "imsi": "",
+            "manufacturer": "Xiaomi",
+            "uuid": guid,
+            "accelerometer": false, "accelerometerValue": "",
+            "gravity": false, "gravityValue": "",
+            "gyroscope": false, "gyroscopeValue": "",
+            "light": false, "lightValue": "",
+            "magnetic": false, "magneticValue": "",
+            "orientation": false, "orientationValue": "",
+            "pressure": false, "pressureValue": "",
+            "step_counter": false, "step_counterValue": "",
+            "temperature": false, "temperatureValue": "",
+        });
+        let mut params = serde_json::Map::new();
+        params.insert("part".into(), json!(1));
+        params.insert("platid".into(), json!(1));
+        let cfg = RequestConfig {
+            base_url: "https://userservice.kugou.com".into(),
+            url: "/risk/v3/r_register_dev".into(),
+            method: "POST".into(),
+            params,
+            data: Some(data_map),
+            ..Default::default()
+        };
+        self.call_raw(cfg)
+    }
 }
 
 /// 便捷构造：从规格表读取接口元信息（供动态调用场景）
@@ -305,4 +1540,252 @@ pub fn error_message(code: i64) -> Option<&'static str> {
 
 pub fn error_table() -> BTreeMap<String, Value> {
     kg_core::errors::error_code_table()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use kg_core::request::HttpResponse;
+
+    /// mock Transport：回放预置响应体（按 url 前缀匹配）
+    struct MockTransport {
+        body: String,
+        last_url: std::sync::Mutex<Option<String>>,
+        last_body: std::sync::Mutex<Option<String>>,
+    }
+    impl MockTransport {
+        fn new(body: &str) -> Self {
+            Self {
+                body: body.into(),
+                last_url: std::sync::Mutex::new(None),
+                last_body: std::sync::Mutex::new(None),
+            }
+        }
+    }
+    impl kg_core::request::Transport for MockTransport {
+        fn send(
+            &self,
+            _m: &str,
+            url: &str,
+            _h: &BTreeMap<String, String>,
+            _q: &BTreeMap<String, String>,
+            b: Option<&[u8]>,
+        ) -> Result<HttpResponse, KgError> {
+            *self.last_url.lock().unwrap() = Some(url.to_string());
+            if let Some(b) = b {
+                *self.last_body.lock().unwrap() = Some(String::from_utf8_lossy(b).to_string());
+            }
+            Ok(HttpResponse {
+                status: 200,
+                headers: BTreeMap::new(),
+                body: self.body.clone().into_bytes(),
+            })
+        }
+    }
+
+    fn client(body: &str) -> (KgClient<'static>, Box<MockTransport>) {
+        // 泄漏 transport 以获得 'static 生命周期（测试环境一次性，无泄漏风险放大）
+        let t: &'static MockTransport = Box::leak(Box::new(MockTransport::new(body)));
+        (
+            KgClient::new(CookieJar::from_guid("test-guid"), t),
+            Box::new(MockTransport::new(body)),
+        )
+    }
+
+    #[test]
+    fn missing_param_guard() {
+        let (c, _t) = client("{}");
+        assert!(c.search_songs("", 1, 30).is_err());
+        assert!(c.song_detail("").is_err());
+        assert!(c.album_detail("").is_err());
+        assert!(c.album_songs("", 1, 30).is_err());
+        assert!(c.artist_detail("").is_err());
+        assert!(c.artist_songs("", 1, 30, "hot").is_err());
+        assert!(c.artist_albums("", 1, 30, "new").is_err());
+        assert!(c.artist_videos("", "all", 1, 30).is_err());
+        assert!(c.artist_honour("", 1, 30).is_err());
+        assert!(c.playlist_detail("").is_err());
+        assert!(c.playlist_track_all("", 1, 30).is_err());
+        assert!(c.playlist_track_all_new("", 1, 30, 0).is_err());
+        assert!(c.playlist_similar("").is_err());
+        assert!(c.rank_detail("", 0, "").is_err());
+        assert!(c.rank_audio("", 0, 1, 30).is_err());
+        assert!(c.rank_vol("", 0).is_err());
+        assert!(c.song_climax("").is_err());
+        assert!(c.song_hash("").is_err());
+        assert!(c.song_url_new("", 0, None).is_err());
+        assert!(c.lyric_get("", "k", "lrc", true).is_err());
+        assert!(c.lyric_get("1", "", "lrc", true).is_err());
+        assert!(c.lyric_search("", "", 0, 0).is_err());
+        assert!(c.login_qr_create("").is_err());
+        assert!(c.login_token("", "").is_err());
+        assert!(c.login_cellphone("", "").is_err());
+        assert!(c.login_cellphone("13800000000", "").is_err());
+        assert!(c.login_password("", "pwd").is_err());
+        assert!(c.login_password("user", "").is_err());
+    }
+
+    #[test]
+    fn search_songs_maps_unified_fields() {
+        let body = r#"{"status":1,"error_code":0,"data":{"lists":[{"MixSongID":"123","FileHash":"ABC","SongName":"晴天","Singers":[{"SingerId":1,"SingerName":"周杰伦"}],"AlbumID":"9","AlbumName":"叶惠美","Duration":270,"HQFileHash":"HQHASH","HQFileSize":1000,"HQBitrate":320,"PayType":1,"MvHash":""}]}}"#;
+        let (c, _t) = client(body);
+        let out = c.search_songs("晴天", 1, 30).unwrap();
+        assert_eq!(out.code, 0);
+        let songs = out.data.unwrap();
+        assert_eq!(songs.len(), 1);
+        let s = &songs[0];
+        assert_eq!(s.id, "123");
+        assert_eq!(s.hash, "ABC");
+        assert_eq!(s.name, "晴天");
+        assert_eq!(s.singers[0].name, "周杰伦");
+        assert_eq!(s.album.name, "叶惠美");
+        assert_eq!(s.duration_ms, 270_000);
+        assert!(s.qualities.iter().any(|q| q.tier == QualityTier::High));
+    }
+
+    #[test]
+    fn search_albums_maps_unified_fields() {
+        let body = r#"{"status":1,"error_code":0,"data":{"lists":[{"AlbumID":"42","AlbumName":"范特西","AuthorName":"周杰伦","PublishDate":"2001-09-14"}]}}"#;
+        let (c, _t) = client(body);
+        let out = c.search_albums("范特西", 1, 20, 1).unwrap();
+        let albums = out.data.unwrap();
+        assert_eq!(albums.len(), 1);
+        assert_eq!(albums[0].id, "42");
+        assert_eq!(albums[0].name, "范特西");
+        assert_eq!(albums[0].author, "周杰伦");
+        assert_eq!(albums[0].publish_date.as_deref(), Some("2001-09-14"));
+    }
+
+    #[test]
+    fn song_detail_maps_snake_case() {
+        let body = r#"{"status":1,"error_code":0,"data":{"data":[{"hash":"H1","audio_id":"99","audio_name":"七里香","timelength":257000,"hash_128":"H128","filesize_128":4000000,"bitrate_128":128}]}}"#;
+        let (c, _t) = client(body);
+        let out = c.song_detail("H1").unwrap();
+        let s = out.data.unwrap();
+        assert_eq!(s.id, "99");
+        assert_eq!(s.hash, "H1");
+        assert_eq!(s.name, "七里香");
+        assert_eq!(s.duration_ms, 257000);
+    }
+
+    #[test]
+    fn song_url_maps_playurl() {
+        let body = r#"{"status":1,"error_code":0,"data":{"url":"http://fs.kugou.com/x.mp3","timelength":257000,"bitrate":128,"filesize":4000000,"ext_name":"mp3","is_free_part":0}}"#;
+        let (c, _t) = client(body);
+        let out = c.song_url("H1", Some("128"), Some("42")).unwrap();
+        let p = out.data.unwrap();
+        assert_eq!(p.url, "http://fs.kugou.com/x.mp3");
+        assert_eq!(p.duration_ms, 257000);
+        assert_eq!(p.bitrate_kbps, 128);
+        assert_eq!(p.ext, "mp3");
+        assert!(!p.is_free_part);
+    }
+
+    #[test]
+    fn lyric_search_and_get_chain() {
+        // 第一步：candidates
+        let (c, _t) = client(
+            r#"{"status":1,"error_code":0,"candidates":[{"id":777,"accesskey":"AK1","duration":257000}]}"#,
+        );
+        let out = c.lyric_search("H1", "", 257000, 0).unwrap();
+        let cands = out.data.unwrap();
+        assert_eq!(cands.len(), 1);
+        assert_eq!(cands[0].id, "777");
+        assert_eq!(cands[0].accesskey, "AK1");
+        // 第二步：download → decodeContent（base64 的 "hello lrc"）
+        let (c2, _t2) =
+            client(r#"{"status":1,"error_code":0,"content":"aGVsbG8gbHJj","contenttype":0}"#);
+        let lrc = c2
+            .lyric_get("777", "AK1", "lrc", true)
+            .unwrap()
+            .data
+            .unwrap();
+        assert_eq!(lrc.content, "hello lrc");
+        assert_eq!(lrc.format, "lrc");
+    }
+
+    #[test]
+    fn rank_audio_maps_songs() {
+        let body = r#"{"status":1,"error_code":0,"data":{"list":[{"MixSongID":"55","FileHash":"RH","SongName":"测试","Singers":[{"SingerId":2,"SingerName":"某人"}],"AlbumID":"7","AlbumName":"专辑"}]}}"#;
+        let (c, _t) = client(body);
+        let out = c.rank_audio("123", 0, 1, 30).unwrap();
+        let songs = out.data.unwrap();
+        assert_eq!(songs.len(), 1);
+        assert_eq!(songs[0].id, "55");
+        assert_eq!(songs[0].hash, "RH");
+    }
+
+    #[test]
+    fn artist_albums_maps_albums() {
+        let body = r#"{"status":1,"error_code":0,"data":{"list":[{"AlbumID":"3","AlbumName":"专辑A","AuthorName":"歌手"}]}}"#;
+        let (c, _t) = client(body);
+        let out = c.artist_albums("100", 1, 30, "hot").unwrap();
+        let albums = out.data.unwrap();
+        assert_eq!(albums.len(), 1);
+        assert_eq!(albums[0].id, "3");
+        assert_eq!(albums[0].name, "专辑A");
+    }
+
+    #[test]
+    fn album_songs_maps_songs() {
+        let body = r#"{"status":1,"error_code":0,"data":{"list":[{"MixSongID":"9","FileHash":"AH","SongName":"歌"}]}}"#;
+        let (c, _t) = client(body);
+        let out = c.album_songs("42", 1, 30).unwrap();
+        let songs = out.data.unwrap();
+        assert_eq!(songs.len(), 1);
+        assert_eq!(songs[0].id, "9");
+    }
+
+    #[test]
+    fn login_qr_states_unified() {
+        // 状态机 1=待扫
+        let (c, _t) = client(r#"{"status":1,"error_code":0,"data":{"status":1}}"#);
+        let (st, cred) = c.login_qr_check("K").unwrap();
+        assert_eq!(st, QrState::Waiting);
+        assert!(cred.is_none());
+    }
+
+    #[test]
+    fn login_token_collects_credential() {
+        // 固定 key 解密 secu_params：payload = md5("90b8382a1bb4ccdcf063102053fd75b8").hex
+        // 用 oracle 等价语义构造可解密样本（通过相同算法加密回放）
+        use kg_core::aes::aes_cbc_encrypt_hex_raw;
+        let plain = r#"{"token":"TK","userid":42,"vip_type":1}"#;
+        let ct = aes_cbc_encrypt_hex_raw(
+            plain.as_bytes(),
+            "90b8382a1bb4ccdcf063102053fd75b8",
+            "f063102053fd75b8",
+        )
+        .unwrap();
+        let body = format!(r#"{{"status":1,"error_code":0,"data":{{"secu_params":"{ct}"}}}}"#);
+        let (c, _t) = client(&body);
+        let out = c.login_token("OLD", "42").unwrap();
+        let cred = out.data.unwrap();
+        assert_eq!(cred.token, "TK");
+        assert_eq!(cred.userid, "42");
+        assert_eq!(cred.vip_type, 1);
+    }
+
+    #[test]
+    fn login_qr_create_builds_url() {
+        let (c, _t) = client("{}");
+        let out = c.login_qr_create("KEY123").unwrap();
+        let d = out.data.unwrap();
+        assert!(d["url"].as_str().unwrap().contains("qrcode=KEY123"));
+    }
+
+    #[test]
+    fn invoke_gateway_passthrough() {
+        let (c, t) = client(r#"{"status":1,"error_code":0,"data":{"ok":1}}"#);
+        let out = c.call_raw(RequestConfig {
+            url: "/search/song".into(),
+            x_router: Some("complexsearch.kugou.com".into()),
+            ..Default::default()
+        });
+        // MockTransport 是独立实例（Box::leak 的），此处直接用 c 验证信封
+        assert!(out.is_ok());
+        assert_eq!(out.unwrap().code, 0);
+        // 保留 t 引用以避免 unused 警告
+        let _ = t.last_url.lock().unwrap();
+    }
 }

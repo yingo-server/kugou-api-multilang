@@ -246,7 +246,27 @@ impl Album {
             name: s("album_name").unwrap_or_default(),
             author: s("author_name").unwrap_or_default(),
             cover: s("sizable_cover").or_else(|| s("cover")),
-            publish_date: s("publish_date"),
+            publish_date: s("publish_date").or_else(|| s("_PGpublishDate")),
+            intro: s("intro"),
+            language: s("language"),
+        }
+    }
+
+    /// 从 search(album) 响应的单条（PascalCase）转换
+    pub fn from_search_item(v: &Value) -> Album {
+        let s = |k: &str| v.get(k).and_then(|x| x.as_str()).map(|x| x.to_string());
+        Album {
+            id: s("AlbumID").or_else(|| s("album_id")).unwrap_or_default(),
+            name: s("AlbumName")
+                .or_else(|| s("album_name"))
+                .unwrap_or_default(),
+            author: s("AuthorName")
+                .or_else(|| s("author_name"))
+                .unwrap_or_default(),
+            cover: s("AlbumImage")
+                .or_else(|| s("sizable_cover"))
+                .or_else(|| s("cover")),
+            publish_date: s("PublishDate").or_else(|| s("publish_date")),
             intro: s("intro"),
             language: s("language"),
         }
@@ -271,6 +291,25 @@ pub struct PlayUrl {
     /// true = 返回的是试听片段
     #[serde(default)]
     pub is_free_part: bool,
+}
+
+/// 歌词统一模型（search_lyric → lyric 两步链路收敛）
+/// - search_lyric 返回 candidates[]（含 id/accesskey）
+/// - lyric/download 返回 content（base64），fmt=lrc + decode=1 时为纯文本
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct Lyric {
+    /// 歌词候选 id（candidates[].id）
+    #[serde(default)]
+    pub id: String,
+    /// 下载凭证（candidates[].accesskey）
+    #[serde(default)]
+    pub accesskey: String,
+    /// 歌词内容（lrc 文本；krc 为解密前 base64 密文）
+    #[serde(default)]
+    pub content: String,
+    /// 格式：lrc / krc
+    #[serde(default)]
+    pub format: String,
 }
 
 /// 登录凭证统一模型（见 spec/credential.md）

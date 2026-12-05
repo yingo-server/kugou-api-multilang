@@ -43,6 +43,18 @@ pub fn aes_cbc_encrypt_hex(plaintext: &[u8], key_str: &str) -> Result<String, St
     Ok(hex_encode(&ct))
 }
 
+/// 原始 key/iv AES-128-CBC + PKCS7 加密，hex 输出。
+/// 对齐 login_token.js：key/iv 为固定 hex 字符串（非 md5 派生）。
+pub fn aes_cbc_encrypt_hex_raw(
+    plaintext: &[u8],
+    key_hex: &str,
+    iv_hex: &str,
+) -> Result<String, String> {
+    let ct = aes_cbc(plaintext, key_hex.as_bytes(), iv_hex.as_bytes(), true)
+        .map_err(|e| format!("aes encrypt: {e}"))?;
+    Ok(hex_encode(&ct))
+}
+
 /// 会话 AES 解密（secu_params 用）。输入 hex 密文 + key 字符串。
 pub fn aes_cbc_decrypt_hex(hex_ct: &str, key_str: &str) -> Result<Vec<u8>, String> {
     let ct = hex_decode(hex_ct).ok_or("invalid hex")?;
@@ -82,6 +94,30 @@ pub(crate) fn hex_decode(s: &str) -> Option<Vec<u8>> {
 
 pub(crate) fn hex_encode(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+/// base64 解码（歌词 content 用；无外部依赖，手写标准表）
+pub fn base64_decode(input: &str) -> Vec<u8> {
+    const TABLE: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = Vec::new();
+    let mut buf: u32 = 0;
+    let mut bits = 0u32;
+    for c in input.bytes() {
+        if c == b'=' || c.is_ascii_whitespace() {
+            continue;
+        }
+        let v = match TABLE.iter().position(|&t| t == c) {
+            Some(p) => p as u32,
+            None => continue,
+        };
+        buf = (buf << 6) | v;
+        bits += 6;
+        if bits >= 8 {
+            bits -= 8;
+            out.push((buf >> bits) as u8);
+        }
+    }
+    out
 }
 
 #[cfg(test)]
