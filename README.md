@@ -78,3 +78,17 @@ let songs = client.search_songs("周杰伦", 1, 30)?;
 
 GitHub Actions：test → 全平台交叉编译矩阵（含 wasm32）→ lint。
 cargo registry 与 target 分层缓存，增量构建只编译变更部分。
+
+## 端点验收状态
+
+spec/endpoints.json 中每个端点带 `verified` 标记（逐族 oracle 实测）：
+
+| 状态 | 端点 | 说明 |
+|---|---|---|
+| ✅ verified (6) | search, rank_list, album_detail, audio_detail, song_climax, search_lyric+lyric | oracle 实测通 |
+| ❌ 未验收 (240) | 其余 | 撞风控(20028)、需登录态(20010)、或参数要求待查源码 |
+
+**已知协议要点（实测发现）：**
+- 歌词是**两步链路**：`search_lyric`（无签名，直连 lyrics.kugou.com/v1/search）拿 `candidates[].{id,accesskey}` → `lyric?id&accesskey&fmt=lrc`（直连 /download）拿内容
+- playlist 族在无登录态下返回 20010——沙箱 IP 无法验证，需真实凭证后补测
+- song_url 等播放族依赖登录态 + 出口 IP（风控 20028，附 edt/sid 指纹）

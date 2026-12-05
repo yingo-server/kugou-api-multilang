@@ -77,7 +77,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "ai_recommend_song",
@@ -97,7 +99,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "album",
@@ -124,7 +128,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "album_detail",
@@ -143,7 +149,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": true,
+      "note": "oracle 实测通；Album::from_album_detail"
     },
     {
       "name": "album_dycover",
@@ -163,7 +171,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "album_shop",
@@ -180,7 +190,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "album_songs",
@@ -201,7 +213,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "artist_albums",
@@ -222,7 +236,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "artist_audios",
@@ -245,7 +261,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "artist_audios_new",
@@ -266,7 +284,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "artist_detail",
@@ -284,7 +304,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "artist_follow",
@@ -307,7 +329,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "artist_follow_newsongs",
@@ -327,7 +351,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "artist_honour",
@@ -347,7 +373,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "artist_lists",
@@ -368,7 +396,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "artist_unfollow",
@@ -391,7 +421,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "artist_videos",
@@ -412,7 +444,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "audio",
@@ -438,7 +472,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "audio_accompany_matching",
@@ -458,7 +494,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "audio_ktv_total",
@@ -478,7 +516,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "audio_match",
@@ -499,7 +539,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "audio_related",
@@ -523,7 +565,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "blacklist",
@@ -554,7 +598,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "blacklist_list",
@@ -581,7 +627,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "brush",
@@ -606,7 +654,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "captcha_sent",
@@ -626,7 +676,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "comment_album",
@@ -648,7 +700,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "comment_album_send",
@@ -672,7 +726,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "comment_count",
@@ -691,7 +747,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "comment_floor",
@@ -718,7 +776,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "comment_floor_send",
@@ -747,7 +807,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "comment_music",
@@ -769,7 +831,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "comment_music_classify",
@@ -791,7 +855,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "comment_music_del",
@@ -813,7 +879,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "comment_music_hotword",
@@ -834,7 +902,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "comment_music_send",
@@ -859,7 +929,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "comment_playlist",
@@ -881,7 +953,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "comment_playlist_send",
@@ -905,7 +979,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "discovery_card_channel",
@@ -931,7 +1007,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "discovery_card_lab",
@@ -954,7 +1032,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "discovery_card_longaudio",
@@ -978,7 +1058,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "discovery_card_recommend",
@@ -1026,7 +1108,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "discovery_card_single",
@@ -1058,7 +1142,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "discovery_card_tag",
@@ -1084,7 +1170,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "effects_artist",
@@ -1103,7 +1191,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "effects_brand",
@@ -1122,7 +1212,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "effects_brand_detail",
@@ -1142,7 +1234,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "effects_car_brand",
@@ -1159,7 +1253,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "effects_car_brand_lists",
@@ -1179,7 +1275,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "effects_match",
@@ -1196,7 +1294,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "everyday_friend",
@@ -1213,7 +1313,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "everyday_history",
@@ -1234,7 +1336,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "everyday_recommend",
@@ -1252,7 +1356,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "everyday_style_recommend",
@@ -1271,7 +1377,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "favorite_count",
@@ -1289,7 +1397,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "fm_class",
@@ -1310,7 +1420,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "fm_image",
@@ -1336,7 +1448,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "fm_recommend",
@@ -1357,7 +1471,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "fm_songs",
@@ -1385,7 +1501,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "get_mode_info",
@@ -1405,7 +1523,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "get_model",
@@ -1425,7 +1545,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "get_verify_info",
@@ -1447,7 +1569,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "home_discover",
@@ -1472,7 +1596,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "images",
@@ -1493,7 +1619,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "images_audio",
@@ -1515,7 +1643,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "import_playlist",
@@ -1584,7 +1714,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "ip",
@@ -1605,7 +1737,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "ip_dateil",
@@ -1623,7 +1757,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "ip_playlist",
@@ -1643,7 +1779,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "ip_zone",
@@ -1672,7 +1810,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "ip_zone_home",
@@ -1690,7 +1830,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "kmr_audio_mv",
@@ -1709,7 +1851,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "krm_audio",
@@ -1728,7 +1872,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "lastest_songs_listen",
@@ -1751,7 +1897,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "listen_together_chat",
@@ -1766,7 +1914,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "listen_together_discovery",
@@ -1781,7 +1931,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "listen_together_music",
@@ -1796,7 +1948,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "listen_together_room",
@@ -1811,7 +1965,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "listen_together_study",
@@ -1826,7 +1982,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "login",
@@ -1864,7 +2022,9 @@
       "notes": [
         "credential_aes_session"
       ],
-      "credential_flow": true
+      "credential_flow": true,
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "login_cellphone",
@@ -1905,7 +2065,9 @@
       "notes": [
         "credential_aes_session"
       ],
-      "credential_flow": true
+      "credential_flow": true,
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "login_device",
@@ -1927,7 +2089,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "login_device_kick",
@@ -1971,7 +2135,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "login_openplat",
@@ -1998,7 +2164,9 @@
         "credential_aes_session",
         "openplat"
       ],
-      "credential_flow": true
+      "credential_flow": true,
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "login_qq",
@@ -2038,7 +2206,9 @@
         "credential_aes_session",
         "openplat"
       ],
-      "credential_flow": true
+      "credential_flow": true,
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "login_qq_qr_check",
@@ -2070,7 +2240,9 @@
         "credential_aes_session",
         "openplat"
       ],
-      "credential_flow": true
+      "credential_flow": true,
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "login_qq_qr_create",
@@ -2085,7 +2257,9 @@
       "uses_axios_direct": true,
       "uses_weixin": false,
       "uses_qq_ptlogin": true,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "login_qr_authorize",
@@ -2122,7 +2296,9 @@
       "uses_qq_ptlogin": false,
       "notes": [
         "qr_poll"
-      ]
+      ],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "login_qr_check",
@@ -2157,7 +2333,9 @@
       "uses_qq_ptlogin": false,
       "notes": [
         "qr_poll"
-      ]
+      ],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "login_qr_create",
@@ -2177,7 +2355,9 @@
       "uses_qq_ptlogin": false,
       "notes": [
         "qr_poll"
-      ]
+      ],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "login_qr_key",
@@ -2197,7 +2377,9 @@
       "uses_qq_ptlogin": false,
       "notes": [
         "qr_poll"
-      ]
+      ],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "login_token",
@@ -2240,7 +2422,9 @@
       "notes": [
         "credential_aes_session"
       ],
-      "credential_flow": true
+      "credential_flow": true,
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "login_wx_check",
@@ -2257,7 +2441,9 @@
       "uses_axios_direct": true,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "login_wx_create",
@@ -2272,7 +2458,9 @@
       "uses_axios_direct": true,
       "uses_weixin": true,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "longaudio_album_audios",
@@ -2292,7 +2480,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "longaudio_album_detail",
@@ -2310,7 +2500,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "longaudio_album_list",
@@ -2333,7 +2525,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "longaudio_daily_recommend",
@@ -2352,7 +2546,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "longaudio_rank_recommend",
@@ -2369,7 +2565,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "longaudio_search",
@@ -2393,7 +2591,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "longaudio_tag_list",
@@ -2410,7 +2610,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "longaudio_vip_recommend",
@@ -2427,7 +2629,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "longaudio_week_recommend",
@@ -2444,7 +2648,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "lyric",
@@ -2478,7 +2684,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": true,
+      "note": "实测通；直连 lyrics.kugou.com/download；需 id+accesskey(来自 search_lyric)；decode=1 返回 decodeContent(LRC文本)"
     },
     {
       "name": "mv_collect",
@@ -2517,7 +2725,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "mv_collect_del",
@@ -2556,7 +2766,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "pc_diantai",
@@ -2576,7 +2788,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "personal_fm",
@@ -2611,7 +2825,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "playhistory_upload",
@@ -2636,7 +2852,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "playlist_add",
@@ -2665,7 +2883,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "playlist_del",
@@ -2700,7 +2920,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "playlist_detail",
@@ -2723,7 +2945,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "playlist_effect",
@@ -2742,7 +2966,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "playlist_pic",
@@ -2761,7 +2987,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "playlist_pic_upload",
@@ -2782,7 +3010,9 @@
       "uses_axios_direct": true,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "playlist_share_official",
@@ -2804,7 +3034,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "playlist_similar",
@@ -2825,7 +3057,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "playlist_sort",
@@ -2844,7 +3078,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "playlist_tags",
@@ -2861,7 +3097,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "playlist_track_all",
@@ -2881,7 +3119,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "playlist_track_all_new",
@@ -2907,7 +3147,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "playlist_tracks_add",
@@ -2931,7 +3173,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "playlist_tracks_del",
@@ -2955,7 +3199,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "playlist_tracks_sort",
@@ -2976,7 +3222,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "playlist_update",
@@ -3001,7 +3249,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "privilege_lite",
@@ -3034,7 +3284,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "rank_audio",
@@ -3055,7 +3307,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "rank_info",
@@ -3076,7 +3330,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "rank_list",
@@ -3094,7 +3350,8 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": true
     },
     {
       "name": "rank_top",
@@ -3111,7 +3368,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "rank_vol",
@@ -3130,7 +3389,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "recommend_songs",
@@ -3151,7 +3412,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "register_dev",
@@ -3218,7 +3481,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "scene_audio_list",
@@ -3245,7 +3510,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "scene_collection_list",
@@ -3270,7 +3537,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "scene_lists",
@@ -3287,7 +3556,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "scene_lists_v2",
@@ -3311,7 +3582,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "scene_module",
@@ -3329,7 +3602,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "scene_module_info",
@@ -3348,7 +3623,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "scene_music",
@@ -3368,7 +3645,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "scene_video_list",
@@ -3393,7 +3672,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "search",
@@ -3445,7 +3726,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": true,
+      "note": "oracle 实测通；响应 PascalCase；Song::from_search_item 映射"
     },
     {
       "name": "search_complex",
@@ -3465,7 +3748,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "search_default",
@@ -3487,7 +3772,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "search_hot",
@@ -3504,7 +3791,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "search_lyric",
@@ -3526,7 +3815,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": true,
+      "note": "实测通；直连 lyrics.kugou.com/v1/search，无签名(clearDefaultParams+notSign)；返回 candidates[].accesskey"
     },
     {
       "name": "search_mixed",
@@ -3551,7 +3842,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "search_suggest",
@@ -3573,7 +3866,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "server_now",
@@ -3595,7 +3890,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "sheet_collection",
@@ -3613,7 +3910,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "sheet_detail",
@@ -3631,7 +3930,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "sheet_explore",
@@ -3653,7 +3954,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "sheet_rank",
@@ -3675,7 +3978,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "sheet_song",
@@ -3695,7 +4000,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "sheet_tags",
@@ -3712,7 +4019,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "sidedt",
@@ -3737,7 +4046,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "singer_list",
@@ -3757,7 +4068,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "song_auth",
@@ -3779,7 +4092,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "song_barrage",
@@ -3801,7 +4116,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "song_barrage_send",
@@ -3827,7 +4144,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "song_climax",
@@ -3845,7 +4164,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": true,
+      "note": "实测通；raw 透传"
     },
     {
       "name": "song_ranking",
@@ -3863,7 +4184,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "song_ranking_filter",
@@ -3883,7 +4206,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "song_url",
@@ -3906,7 +4231,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "song_url_auth",
@@ -3930,7 +4257,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "song_url_auth_merge",
@@ -3952,7 +4281,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "song_url_new",
@@ -3985,7 +4316,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "team_history",
@@ -4027,7 +4360,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "team_join",
@@ -4068,7 +4403,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "team_my",
@@ -4109,7 +4446,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "team_my_info",
@@ -4150,7 +4489,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "team_my_status",
@@ -4191,7 +4532,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "team_period_info",
@@ -4231,7 +4574,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "theme_music",
@@ -4252,7 +4597,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "theme_music_detail",
@@ -4273,7 +4620,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "theme_playlist",
@@ -4293,7 +4642,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "theme_playlist_track",
@@ -4314,7 +4665,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "top_album",
@@ -4336,7 +4689,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "top_card",
@@ -4360,7 +4715,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "top_card_youth",
@@ -4380,7 +4737,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "top_ip",
@@ -4409,7 +4768,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "top_playlist",
@@ -4437,7 +4798,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "top_song",
@@ -4460,7 +4823,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_batch_union_vipinfo",
@@ -4491,7 +4856,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_batch_union_vipinfo_v1",
@@ -4524,7 +4891,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_cloud",
@@ -4561,7 +4930,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_cloud_del",
@@ -4606,7 +4977,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_cloud_match",
@@ -4649,7 +5022,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_cloud_upload",
@@ -4707,7 +5082,9 @@
       "uses_axios_direct": true,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_cloud_url",
@@ -4728,7 +5105,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_detail",
@@ -4750,7 +5129,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_fans",
@@ -4776,7 +5157,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_follow",
@@ -4798,7 +5181,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_follow_add",
@@ -4827,7 +5212,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_follow_chat",
@@ -4882,7 +5269,9 @@
       "uses_axios_direct": true,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_follow_del",
@@ -4911,7 +5300,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_follow_message",
@@ -4935,7 +5326,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_friends",
@@ -4961,7 +5354,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_grade_info",
@@ -4996,7 +5391,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_history",
@@ -5019,7 +5416,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_info",
@@ -5044,7 +5443,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_listen",
@@ -5067,7 +5468,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_listen_report",
@@ -5120,7 +5523,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_playlist",
@@ -5144,7 +5549,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_preference",
@@ -5174,7 +5581,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_preference_update",
@@ -5204,7 +5613,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_purchased_albums",
@@ -5226,7 +5637,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_purchased_songs",
@@ -5248,7 +5661,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_update",
@@ -5272,7 +5687,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_update_avatar",
@@ -5292,7 +5709,9 @@
       "uses_axios_direct": true,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_verify",
@@ -5323,7 +5742,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_video_collect",
@@ -5347,7 +5768,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_video_love",
@@ -5368,7 +5791,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_vip_detail",
@@ -5385,7 +5810,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "user_visitors",
@@ -5421,7 +5848,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "verify_user_info",
@@ -5447,7 +5876,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "video_barrage",
@@ -5469,7 +5900,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "video_barrage_send",
@@ -5495,7 +5928,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "video_detail",
@@ -5518,7 +5953,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "video_privilege",
@@ -5542,7 +5979,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "video_url",
@@ -5559,7 +5998,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "youth_channel_all",
@@ -5578,7 +6019,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "youth_channel_amway",
@@ -5596,7 +6039,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "youth_channel_detail",
@@ -5614,7 +6059,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "youth_channel_similar",
@@ -5635,7 +6082,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "youth_channel_song",
@@ -5655,7 +6104,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "youth_channel_song_detail",
@@ -5674,7 +6125,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "youth_channel_song_list",
@@ -5694,7 +6147,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "youth_channel_sub",
@@ -5713,7 +6168,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "youth_day_vip",
@@ -5731,7 +6188,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "youth_day_vip_upgrade",
@@ -5751,7 +6210,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "youth_dynamic",
@@ -5768,7 +6229,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "youth_dynamic_recent",
@@ -5785,7 +6248,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "youth_listen_level_rank",
@@ -5818,7 +6283,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "youth_listen_rank",
@@ -5846,7 +6313,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "youth_listen_rank_total",
@@ -5873,7 +6342,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "youth_listen_song",
@@ -5891,7 +6362,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "youth_month_vip_record",
@@ -5908,7 +6381,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "youth_playhistory_get",
@@ -5937,7 +6412,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "youth_playhistory_upload",
@@ -5970,7 +6447,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "youth_union_vip",
@@ -5987,7 +6466,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "youth_user_song",
@@ -6008,7 +6489,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "youth_vip",
@@ -6025,7 +6508,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "yueku",
@@ -6042,7 +6527,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "yueku_banner",
@@ -6062,7 +6549,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     },
     {
       "name": "yueku_fm",
@@ -6079,7 +6568,9 @@
       "uses_axios_direct": false,
       "uses_weixin": false,
       "uses_qq_ptlogin": false,
-      "notes": []
+      "notes": [],
+      "verified": false,
+      "note": "未实测（oracle 20010/风控/需登录态）"
     }
   ]
 }
