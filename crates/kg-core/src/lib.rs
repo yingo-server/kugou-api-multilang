@@ -12,6 +12,7 @@ pub mod models;
 pub mod request;
 pub mod rsa;
 pub mod sign;
+pub mod simulate;
 
 pub use errors::{KgError, KgResponse, SsaChallenge};
 pub use family::{registry, resolve, EndpointSpec, Family};
@@ -23,3 +24,4 @@ pub use sign::{
     sign_key, sign_params_key, signature_android_params, signature_register_params,
     signature_web_params,
 };
+pub use simulate::{generate_simulate, Simulate};

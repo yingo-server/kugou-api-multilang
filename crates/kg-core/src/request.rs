@@ -293,12 +293,27 @@ impl<'a> Client<'a> {
             .map_err(|_| KgError::bad_response("响应不是有效 JSON"))?;
 
         judge_upstream(&parsed).map_err(|e| {
-            // 风控：附加挑战信息（原项目在 body 附 edt/sid，此处归一为 SsaChallenge）
+            // 风控：上游行为是「主动生成」sid/edt 行为指纹并附在响应里
+            // （util/request.js → generateSimulate），此处对齐：优先用响应自带的，
+            // 缺失则本地生成一份
             if let Some(code) = &ssa_code {
+                let mut sid = parsed.get("sid").and_then(|v| v.as_str()).map(String::from);
+                let mut edt = parsed.get("edt").and_then(|v| v.as_str()).map(String::from);
+                if sid.is_none() || edt.is_none() {
+                    if let Ok(sim) = crate::simulate::generate_simulate(
+                        &self.jar.credential.mid,
+                        &self.jar.credential.userid,
+                        self.jar.extra.get("dfid").map(|s| s.as_str()).unwrap_or(""),
+                        self.jar.extra.get("KUGOU_API_WEBGL").map(|s| s.as_str()),
+                    ) {
+                        sid = sid.or(Some(sim.sid));
+                        edt = edt.or(Some(sim.edt));
+                    }
+                }
                 e.with_ssa(SsaChallenge {
                     ssa_code: code.clone(),
-                    sid: parsed.get("sid").and_then(|v| v.as_str()).map(String::from),
-                    edt: parsed.get("edt").and_then(|v| v.as_str()).map(String::from),
+                    sid,
+                    edt,
                 })
             } else {
                 e

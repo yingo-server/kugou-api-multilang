@@ -147,3 +147,54 @@ mod tests {
         );
     }
 }
+
+/// AES-CBC 加密（显式 key/iv 字节，PKCS7），输出 Base64
+/// 对齐 util/generate_simulate.js：AES-128-CBC(key=16 字符 ASCII, iv="kugousecurity123")
+pub fn aes_cbc_encrypt_base64(plaintext: &[u8], key: &[u8], iv: &[u8]) -> Result<String, String> {
+    let ct = aes_cbc_raw(plaintext, key, iv, true)?;
+    Ok(crate::rsa::base64_encode(&ct))
+}
+
+/// AES-CBC 解密（显式 key/iv 字节），Base64 输入输出
+pub fn aes_cbc_decrypt_base64(cipher_b64: &[u8], key: &[u8], iv: &[u8]) -> Result<String, String> {
+    let ct = crate::rsa::base64_decode(cipher_b64).ok_or("invalid base64")?;
+    let pt = aes_cbc_raw(&ct, key, iv, false)?;
+    Ok(String::from_utf8_lossy(&pt).to_string())
+}
+
+/// 显式 key/iv 的 AES-CBC（key 长度决定 AES-128/192/256）
+fn aes_cbc_raw(data: &[u8], key: &[u8], iv: &[u8], encrypt: bool) -> Result<Vec<u8>, String> {
+    use aes::cipher::block_padding::Pkcs7;
+    use aes::cipher::{BlockDecryptMut, BlockEncryptMut, KeyIvInit};
+    match key.len() {
+        16 => {
+            type Enc = cbc::Encryptor<aes::Aes128>;
+            type Dec = cbc::Decryptor<aes::Aes128>;
+            if encrypt {
+                Ok(Enc::new_from_slices(key, iv)
+                    .map_err(|e| e.to_string())?
+                    .encrypt_padded_vec_mut::<Pkcs7>(data))
+            } else {
+                Dec::new_from_slices(key, iv)
+                    .map_err(|e| e.to_string())?
+                    .decrypt_padded_vec_mut::<Pkcs7>(data)
+                    .map_err(|e| e.to_string())
+            }
+        }
+        32 => {
+            type Enc = cbc::Encryptor<aes::Aes256>;
+            type Dec = cbc::Decryptor<aes::Aes256>;
+            if encrypt {
+                Ok(Enc::new_from_slices(key, iv)
+                    .map_err(|e| e.to_string())?
+                    .encrypt_padded_vec_mut::<Pkcs7>(data))
+            } else {
+                Dec::new_from_slices(key, iv)
+                    .map_err(|e| e.to_string())?
+                    .decrypt_padded_vec_mut::<Pkcs7>(data)
+                    .map_err(|e| e.to_string())
+            }
+        }
+        _ => Err(format!("unsupported key length: {}", key.len())),
+    }
+}
