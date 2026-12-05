@@ -122,7 +122,7 @@ fn live_lyric_two_step() {
     assert!(!l.content.is_empty(), "歌词内容不应为空");
     println!(
         "歌词前 80 字: {}",
-        &l.content.chars().take(80).collect::<String>()
+        l.content.chars().take(80).collect::<String>()
     );
 }
 
