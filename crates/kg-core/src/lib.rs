@@ -21,7 +21,7 @@ pub use models::{Album, Credential, Lyric, PlayUrl, QrState, Quality, QualityTie
 pub use request::{Client, CookieJar, RequestConfig};
 pub use rsa::rsa_raw_encrypt_hex;
 pub use sign::{
-    sign_key, sign_params_key, signature_android_params, signature_register_params,
-    signature_web_params,
+    sign_cloud_key, sign_key, sign_params, sign_params_key, signature_android_params,
+    signature_concept_android_params, signature_register_params, signature_web_params,
 };
 pub use simulate::{generate_simulate, Simulate};
