@@ -92,9 +92,10 @@ impl Song {
                 .map(|s| Singer {
                     id: s
                         .get("SingerId")
-                        .and_then(|x| x.as_i64())
+                        .and_then(num_i64)
+                        .or_else(|| s.get("id").and_then(num_i64))
+                        .or_else(|| s.get("singer_id").and_then(num_i64))
                         .map(|x| x.to_string())
-                        .or_else(|| s.get("id").and_then(|x| x.as_str()).map(String::from))
                         .unwrap_or_default(),
                     name: s
                         .get("SingerName")

@@ -33,19 +33,6 @@ pub fn rsa_raw_encrypt_hex(message: &[u8], lite: bool) -> Result<String, String>
     Ok(crate::aes::hex_encode(&out))
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    /// 与 node-forge 输出对齐的黄金向量（离线由原项目生成）
-    #[test]
-    fn rsa_output_length_and_prefix() {
-        let out =
-            rsa_raw_encrypt_hex(br#"{"clienttime_ms":1700000000,"key":"abc"}"#, false).unwrap();
-        assert_eq!(out.len(), 256); // 1024-bit modulus → 128 字节 → 256 hex
-    }
-}
-
 /// Base64 编码（标准字母表，带 padding）
 pub fn base64_encode(data: &[u8]) -> String {
     const T: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
@@ -231,4 +218,17 @@ fn parse_spki_rsa_pem(pem: &str) -> Result<(BigUint, u64), String> {
         .iter()
         .fold(0u64, |acc, &b| (acc << 8) | b as u64);
     Ok((n, e_u64))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// 与 node-forge 输出对齐的黄金向量（离线由原项目生成）
+    #[test]
+    fn rsa_output_length_and_prefix() {
+        let out =
+            rsa_raw_encrypt_hex(br#"{"clienttime_ms":1700000000,"key":"abc"}"#, false).unwrap();
+        assert_eq!(out.len(), 256); // 1024-bit modulus → 128 字节 → 256 hex
+    }
 }

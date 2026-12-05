@@ -120,34 +120,6 @@ pub fn base64_decode(input: &str) -> Vec<u8> {
     out
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn md5_matches_oracle() {
-        assert_eq!(
-            md5_hex("周杰伦".as_bytes()),
-            "7a8941058aaf4df5147042ce104568da"
-        );
-    }
-
-    #[test]
-    fn aes_session_roundtrip() {
-        let plain = br#"{"mobile":"13800000000","code":"123456"}"#;
-        let ct = aes_cbc_encrypt_hex(plain, "abc123").unwrap();
-        assert_eq!(
-            ct,
-            "9f12504f26fb76bf944092b797d2605e5d7c0b64281add20d62984cdc95964551de465cc89be5c8880a99623318116bb"
-        );
-        let pt = aes_cbc_decrypt_hex(&ct, "abc123").unwrap();
-        assert_eq!(
-            String::from_utf8(pt).unwrap(),
-            String::from_utf8_lossy(plain)
-        );
-    }
-}
-
 /// AES-CBC 加密（显式 key/iv 字节，PKCS7），输出 Base64
 /// 对齐 util/generate_simulate.js：AES-128-CBC(key=16 字符 ASCII, iv="kugousecurity123")
 pub fn aes_cbc_encrypt_base64(plaintext: &[u8], key: &[u8], iv: &[u8]) -> Result<String, String> {
@@ -196,5 +168,33 @@ fn aes_cbc_raw(data: &[u8], key: &[u8], iv: &[u8], encrypt: bool) -> Result<Vec<
             }
         }
         _ => Err(format!("unsupported key length: {}", key.len())),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn md5_matches_oracle() {
+        assert_eq!(
+            md5_hex("周杰伦".as_bytes()),
+            "7a8941058aaf4df5147042ce104568da"
+        );
+    }
+
+    #[test]
+    fn aes_session_roundtrip() {
+        let plain = br#"{"mobile":"13800000000","code":"123456"}"#;
+        let ct = aes_cbc_encrypt_hex(plain, "abc123").unwrap();
+        assert_eq!(
+            ct,
+            "9f12504f26fb76bf944092b797d2605e5d7c0b64281add20d62984cdc95964551de465cc89be5c8880a99623318116bb"
+        );
+        let pt = aes_cbc_decrypt_hex(&ct, "abc123").unwrap();
+        assert_eq!(
+            String::from_utf8(pt).unwrap(),
+            String::from_utf8_lossy(plain)
+        );
     }
 }
