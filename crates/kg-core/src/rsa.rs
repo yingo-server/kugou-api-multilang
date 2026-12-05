@@ -19,7 +19,7 @@ pub fn rsa_raw_encrypt_hex(message: &[u8], lite: bool) -> Result<String, String>
         })
         .ok_or("bad modulus")?,
     );
-    let key_len = modulus.bits().div_ceil(8);
+    let key_len = modulus.bits().div_ceil(8) as usize; // BigUint::bits() -> u64
     if message.len() > key_len {
         return Err("Data length exceeds key size".into());
     }
