@@ -69,6 +69,7 @@ fn aes_cbc(data: &[u8], key: &[u8], iv: &[u8], encrypt: bool) -> Result<Vec<u8>,
     }
 }
 
+#[allow(clippy::manual_is_multiple_of)]
 pub(crate) fn hex_decode(s: &str) -> Option<Vec<u8>> {
     if s.len() % 2 != 0 {
         return None;

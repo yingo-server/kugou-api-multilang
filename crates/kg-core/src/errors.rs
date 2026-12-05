@@ -5,7 +5,7 @@
 //! - 响应 status==0 或 error_code!=0 → status=502（业务失败）
 //! - 响应头含 ssa-code → 风控二次验证，附加 edt/sid 指纹
 //! - 成功 → status=200
-//! 统一信封把这些收敛为 { code, message, data, raw }。
+//!   统一信封把这些收敛为 { code, message, data, raw }。
 
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;

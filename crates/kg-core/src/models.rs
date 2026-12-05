@@ -3,7 +3,7 @@
 //! 来源映射（实测样本）：
 //! - search: PascalCase（SongID/FileHash/HQFileHash/Singers/AlbumID...）
 //! - audio/detail 等: snake_case（hash_128/timelength_128/filesize_128...）
-//! 音质字段统一竖表化: qualities[] { tier, hash, size, bitrate, need_vip }
+//!   音质字段统一竖表化: qualities[] { tier, hash, size, bitrate, need_vip }
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -191,8 +191,12 @@ impl Song {
                 qualities.push(Quality {
                     tier,
                     hash: Some(h),
-                    size_bytes: v.get(&format!("filesize_{tag}")).and_then(|x| x.as_i64()),
-                    bitrate_kbps: v.get(&format!("bitrate_{tag}")).and_then(|x| x.as_i64()),
+                    size_bytes: v
+                        .get(format!("filesize_{tag}").as_str())
+                        .and_then(|x| x.as_i64()),
+                    bitrate_kbps: v
+                        .get(format!("bitrate_{tag}").as_str())
+                        .and_then(|x| x.as_i64()),
                     need_vip: false,
                     ext: None,
                 });

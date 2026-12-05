@@ -141,6 +141,7 @@ impl<'a> Client<'a> {
     }
 
     /// 构造签名参数与请求（对齐 createRequest）
+    #[allow(clippy::type_complexity)]
     pub fn build(
         &self,
         cfg: RequestConfig,
