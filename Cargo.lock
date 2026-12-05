@@ -529,6 +529,7 @@ name = "kg-sdk"
 version = "0.1.0"
 dependencies = [
  "kg-core",
+ "kg-transport",
  "serde",
  "serde_json",
 ]

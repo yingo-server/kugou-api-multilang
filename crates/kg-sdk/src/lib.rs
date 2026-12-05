@@ -1376,8 +1376,29 @@ impl<'a> KgClient<'a> {
             ..Default::default()
         };
         let raw = self.call_raw(cfg)?;
-        // secu_params 用固定 key 解密（对照 login_token.js）
+        // 实测（2026-12-05 oracle）：响应 data.token/userid/vip_type/t1 为明文，
+        // secu_params 需用本次会话 temp_key 解密，两者合并
         let mut cred = Credential::default();
+        if let Some(d) = raw.data.as_ref().and_then(|d| d.get("data")) {
+            if let Some(tok) = d.get("token").and_then(|v| v.as_str()) {
+                cred.token = tok.to_string();
+            }
+            if let Some(u) = d.get("userid") {
+                cred.userid = match u {
+                    Value::String(s) => s.clone(),
+                    other => other.to_string(),
+                };
+            }
+            if let Some(v) = d.get("vip_type").and_then(|v| v.as_i64()) {
+                cred.vip_type = v;
+            }
+            if let Some(t) = d.get("t1").and_then(|v| v.as_str()) {
+                cred.t1 = t.to_string();
+            }
+            if let Some(vt) = d.get("vip_token").and_then(|v| v.as_str()) {
+                cred.vip_token = vt.to_string();
+            }
+        }
         if let Some(secu) = raw
             .data
             .as_ref()
@@ -1422,9 +1443,11 @@ impl<'a> KgClient<'a> {
             mobile.to_string()
         };
         // 会话加密三件套：params = AES({mobile, code})
+        // 上游语义（module/login_cellphone.js）：AES 载荷用【未脱敏】手机号，
+        // 脱敏值只出现在 dataMap.mobile —— 两者不能混用
         let (params_hex, temp_key, pk_hex) = self
             .inner
-            .login_session_encrypt(&json!({ "mobile": masked, "code": code }))?;
+            .login_session_encrypt(&json!({ "mobile": mobile, "code": code }))?;
         let data = json!({
             "plat": 1,
             "support_multi": 1,
@@ -1433,7 +1456,9 @@ impl<'a> KgClient<'a> {
             "t3": "MCwwLDAsMCwwLDAsMCwwLDA=",
             "clienttime_ms": date_now,
             "mobile": masked,
-            "pk": pk_hex,
+            // key = signParamsKey(dateTime)（上游 login_cellphone.js 必带）
+            "key": kg_core::sign::sign_params_key(date_now, false),
+            "pk": pk_hex.to_uppercase(),
             "params": params_hex,
         });
         let cfg = RequestConfig {
@@ -1445,6 +1470,28 @@ impl<'a> KgClient<'a> {
         };
         let raw = self.call_raw(cfg)?;
         let mut cred = Credential::default();
+        // 实测（2026-12-05 oracle）：响应 data 中 token/userid/vip_type/t1 为明文字段，
+        // secu_params 是同会话 AES 加密的补充信息，两者合并收敛
+        if let Some(d) = raw.data.as_ref().and_then(|d| d.get("data")) {
+            if let Some(tok) = d.get("token").and_then(|v| v.as_str()) {
+                cred.token = tok.to_string();
+            }
+            if let Some(u) = d.get("userid") {
+                cred.userid = match u {
+                    Value::String(s) => s.clone(),
+                    other => other.to_string(),
+                };
+            }
+            if let Some(v) = d.get("vip_type").and_then(|v| v.as_i64()) {
+                cred.vip_type = v;
+            }
+            if let Some(t) = d.get("t1").and_then(|v| v.as_str()) {
+                cred.t1 = t.to_string();
+            }
+            if let Some(vt) = d.get("vip_token").and_then(|v| v.as_str()) {
+                cred.vip_token = vt.to_string();
+            }
+        }
         if let Some(secu) = raw
             .data
             .as_ref()
@@ -1506,6 +1553,28 @@ impl<'a> KgClient<'a> {
         };
         let raw = self.call_raw(cfg)?;
         let mut cred = Credential::default();
+        // 实测（2026-12-05 oracle）：响应 data 中 token/userid/vip_type/t1 为明文字段，
+        // secu_params 是同会话 AES 加密的补充信息，两者合并收敛
+        if let Some(d) = raw.data.as_ref().and_then(|d| d.get("data")) {
+            if let Some(tok) = d.get("token").and_then(|v| v.as_str()) {
+                cred.token = tok.to_string();
+            }
+            if let Some(u) = d.get("userid") {
+                cred.userid = match u {
+                    Value::String(s) => s.clone(),
+                    other => other.to_string(),
+                };
+            }
+            if let Some(v) = d.get("vip_type").and_then(|v| v.as_i64()) {
+                cred.vip_type = v;
+            }
+            if let Some(t) = d.get("t1").and_then(|v| v.as_str()) {
+                cred.t1 = t.to_string();
+            }
+            if let Some(vt) = d.get("vip_token").and_then(|v| v.as_str()) {
+                cred.vip_token = vt.to_string();
+            }
+        }
         if let Some(secu) = raw
             .data
             .as_ref()
