@@ -12,3 +12,5 @@ kg-core = { path = "../kg-core" }
 wasm-bindgen = "0.2"
 serde-wasm-bindgen = "0.6"
 js-sys = "0.3"
+serde.workspace = true
+serde_json.workspace = true
