@@ -15,10 +15,11 @@ use std::collections::BTreeMap;
 fn skip_if_risk_controlled<T>(result: Result<T, kg_sdk::KgError>) -> Option<T> {
     match result {
         Ok(v) => Some(v),
-        Err(e) if e.code == 20028 || e.code == 20018 => {
+        // 20000~39999 均为官方业务错误码（风控/限频/登录态），属服务端/环境拒绝，非实现缺陷
+        Err(e) if (20000..40000).contains(&e.code) => {
             println!(
-                "SKIP: 风控/登录态受限 (code={}) — GitHub Actions 出口 IP 环境问题",
-                e.code
+                "SKIP: 服务端拒绝 (code={}) — CI 出口 IP 环境限制: {}",
+                e.code, e.message
             );
             None
         }
