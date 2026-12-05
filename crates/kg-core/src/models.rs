@@ -116,7 +116,7 @@ impl Song {
                     tier,
                     hash: Some(h),
                     size_bytes: v
-                        .get(&format!("{prefix}FileSize"))
+                        .get(format!("{prefix}FileSize").as_str())
                         .and_then(|x| x.as_i64())
                         .or(if prefix.is_empty() {
                             v.get("FileSize").and_then(|x| x.as_i64())
@@ -124,7 +124,7 @@ impl Song {
                             None
                         }),
                     bitrate_kbps: v
-                        .get(&format!("{prefix}Bitrate"))
+                        .get(format!("{prefix}Bitrate").as_str())
                         .and_then(|x| x.as_i64())
                         .or(if prefix.is_empty() {
                             v.get("Bitrate").and_then(|x| x.as_i64())
@@ -132,12 +132,12 @@ impl Song {
                             None
                         }),
                     need_vip: v
-                        .get(&format!("{prefix}PayType"))
+                        .get(format!("{prefix}PayType").as_str())
                         .and_then(|x| x.as_i64())
                         .map(|p| p != 0)
                         .unwrap_or(false),
                     ext: v
-                        .get(&format!("{prefix}ExtName"))
+                        .get(format!("{prefix}ExtName").as_str())
                         .and_then(|x| x.as_str())
                         .map(String::from)
                         .or(if prefix.is_empty() {

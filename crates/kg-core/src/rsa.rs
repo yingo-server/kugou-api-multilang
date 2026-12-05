@@ -19,16 +19,16 @@ pub fn rsa_raw_encrypt_hex(message: &[u8], lite: bool) -> Result<String, String>
         })
         .ok_or("bad modulus")?,
     );
-    let key_len = modulus.bits().div_ceil(8) as usize;
-    if message.len() > key_len as usize {
+    let key_len = modulus.bits().div_ceil(8);
+    if message.len() > key_len {
         return Err("Data length exceeds key size".into());
     }
     let m = BigUint::from_bytes_be(message);
     let c = m.modpow(&BigUint::from(RSA_E), &modulus);
     let bytes = c.to_bytes_be();
     // 左零填充
-    let mut out = vec![0u8; key_len as usize];
-    let start = key_len as usize - bytes.len();
+    let mut out = vec![0u8; key_len];
+    let start = key_len - bytes.len();
     out[start..].copy_from_slice(&bytes);
     Ok(crate::aes::hex_encode(&out))
 }
