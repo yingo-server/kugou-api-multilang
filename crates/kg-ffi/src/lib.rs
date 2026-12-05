@@ -1,3 +1,5 @@
+#![allow(clippy::not_unsafe_ptr_arg_deref)]
+
 //! kg-ffi — kg-core 的稳定 C ABI
 //!
 //! 目的：**算法只有 Rust 一份**。Go / Python / Swift / Kotlin / Node 等语言
