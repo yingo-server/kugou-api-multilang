@@ -77,7 +77,7 @@ pub fn sign_params_key(clienttime_ms: u64, lite: bool) -> String {
 
 /// 按 key 字母序拼 "k=v" 连续串；stringify=true 时对象值 JSON 化
 fn concat_sorted_pairs(params: &Value, stringify: bool) -> String {
-    let mut pairs: Vec<(String, String)> = params
+    let pairs: Vec<(String, String)> = params
         .as_object()
         .map(|o| {
             o.iter()
