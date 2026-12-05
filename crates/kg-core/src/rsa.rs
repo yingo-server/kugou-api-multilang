@@ -196,7 +196,7 @@ fn parse_spki_rsa_pem(pem: &str) -> Result<(BigUint, u64), String> {
         return Err("rsa public key not found in pem".into());
     }
     // 内层 SEQUENCE 内容
-    let p = idx + 1;
+    let mut p = idx + 1;
     if der[p] & 0x80 != 0 {
         let n_bytes = (der[p] & 0x7f) as usize;
         p += 1 + n_bytes;
