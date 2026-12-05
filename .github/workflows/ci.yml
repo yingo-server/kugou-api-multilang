@@ -60,8 +60,8 @@ jobs:
         env:
           CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER: x86_64-w64-mingw32-gcc
 
-      - name: Build macOS aarch64 (compile check)
-        run: cargo build --release -p kg-core -p kg-sdk --target aarch64-apple-darwin --emit=metadata
+      - name: Check macOS aarch64 (compile check)
+        run: cargo check --release -p kg-core -p kg-sdk --target aarch64-apple-darwin
 
       - name: Build wasm32
         run: cargo build --release -p kg-wasm --target wasm32-unknown-unknown
