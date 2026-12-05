@@ -5,7 +5,7 @@
 
 use kg_core::request::RequestConfig;
 use kg_core::{signature_android_params, signature_register_params, signature_web_params};
-use serde_json::Value;
+use serde_json::{json, Value};
 use wasm_bindgen::prelude::*;
 
 #[wasm_bindgen]
