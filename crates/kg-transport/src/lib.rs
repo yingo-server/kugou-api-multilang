@@ -35,9 +35,11 @@ pub mod reqwest_impl {
     fn urlencode(s: &str) -> String {
         let mut out = String::new();
         for b in s.bytes() {
-            match b {
-                bA..=bZ | ba..=bz | b0..=b9 | b- | b_ | b. | b~ => out.push(b as char),
-                _ => out.push_str(&format!("%{b:02X}")),
+            let c = b as char;
+            if c.is_ascii_alphanumeric() || c == '-' || c == '_' || c == '.' || c == '~' {
+                out.push(c);
+            } else {
+                out.push_str(&format!("%{b:02X}"));
             }
         }
         out
