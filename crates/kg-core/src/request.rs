@@ -244,7 +244,6 @@ impl<'a> Client<'a> {
     pub fn login_session_encrypt(&self, payload: &Value) -> Result<(String, String, String), KgError> {
         use rand::Rng;
         let mut r = rand::thread_rng();
-        let temp_key: String = (0..16).map(|_| (b'0'..=b'z').nth(r.gen_range(0..10) as usize).unwrap() as char).collect();
         // 对齐 util.js randomString（小写字母数字）
         let temp_key: String = (0..16)
             .map(|_| {
@@ -285,8 +284,7 @@ fn value_to_query_string(v: &Value) -> String {
 mod tests {
     use super::*;
     use crate::models::Credential;
-    use std::cell::RefCell;
-
+    
     struct FakeTransport;
     impl Transport for FakeTransport {
         fn send(&self, _m: &str, _u: &str, _h: &BTreeMap<String, String>, _q: &BTreeMap<String, String>, _b: Option<&[u8]>) -> Result<HttpResponse, KgError> {
