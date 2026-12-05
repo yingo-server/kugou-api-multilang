@@ -971,7 +971,8 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire_status": "manual_required"
     },
     {
       "name": "comment_count",
@@ -1030,7 +1031,8 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire_status": "manual_required"
     },
     {
       "name": "comment_floor_send",
@@ -1061,7 +1063,8 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire_status": "manual_required"
     },
     {
       "name": "comment_music",
@@ -1151,7 +1154,8 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire_status": "manual_required"
     },
     {
       "name": "comment_music_hotword",
@@ -1210,7 +1214,8 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire_status": "manual_required"
     },
     {
       "name": "comment_playlist",
@@ -1269,7 +1274,8 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire_status": "manual_required"
     },
     {
       "name": "discovery_card_channel",
@@ -2542,7 +2548,23 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire": [
+        {
+          "url": "/rmservice/v1/group/chat",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "POST",
+          "base_url": null
+        },
+        {
+          "url": "/rmservice/v1/group/msg_history",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "POST",
+          "base_url": null
+        }
+      ]
     },
     {
       "name": "listen_together_discovery",
@@ -2559,7 +2581,65 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire": [
+        {
+          "url": "/v1/search/channel",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": "https://concepts.kugou.com"
+        },
+        {
+          "url": "/v1/kugroup/square",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": "https://concepts.kugou.com"
+        },
+        {
+          "url": "/v1/genting/square",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": "https://concepts.kugou.com"
+        },
+        {
+          "url": "/v1/kugroup/get_streamer_list",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": "https://concepts.kugou.com"
+        },
+        {
+          "url": "/v1/genting/get_streamer_list",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": "https://concepts.kugou.com"
+        },
+        {
+          "url": "/v3/user/recent_room_dynamic",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": "https://concepts.kugou.com"
+        },
+        {
+          "url": "/v1/privilege/operate",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": "https://concepts.kugou.com"
+        },
+        {
+          "url": "/v1/genting/recommend",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": "https://concepts.kugou.com"
+        }
+      ]
     },
     {
       "name": "listen_together_music",
@@ -2576,7 +2656,114 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire": [
+        {
+          "url": "/youth/v1/genting/history",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        },
+        {
+          "url": "/youth/v2/genting/recommend",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        },
+        {
+          "url": "/youth/v1/genting/get_musicroom_info",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        },
+        {
+          "url": "/youth/v1/genting/get_musicroom_member",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        },
+        {
+          "url": "/youth/v1/genting/init_musicroom",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        },
+        {
+          "url": "/youth/v1/genting/music_sync_player",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        },
+        {
+          "url": "/youth/v1/genting/music_reqcmd",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        },
+        {
+          "url": "/youth/v1/genting/music_sw",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        },
+        {
+          "url": "/youth/v1/genting/music_player_opr",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        },
+        {
+          "url": "/youth/v1/genting/music_fetch_list",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        },
+        {
+          "url": "/youth/v1/genting/music_recent_list",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        },
+        {
+          "url": "/youth/v1/genting/order_song",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        },
+        {
+          "url": "/youth/v1/genting/song_order_list",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        },
+        {
+          "url": "/youth/v1/genting/remove_song",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        },
+        {
+          "url": "/youth/v1/genting/music_add",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        }
+      ]
     },
     {
       "name": "listen_together_room",
@@ -2593,7 +2780,37 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire": [
+        {
+          "url": "/rmservice/v1/group/create",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "POST",
+          "base_url": null
+        },
+        {
+          "url": "/rmservice/v1/group/info",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "POST",
+          "base_url": null
+        },
+        {
+          "url": "/rmservice/v1/group/update_info",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "POST",
+          "base_url": null
+        },
+        {
+          "url": "/v1/risk/check_minor",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "POST",
+          "base_url": null
+        }
+      ]
     },
     {
       "name": "listen_together_study",
@@ -2610,7 +2827,65 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire": [
+        {
+          "url": "/v1/study/user_create_room_list",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        },
+        {
+          "url": "/youth/v1/room/delete_room",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        },
+        {
+          "url": "/v1/room/get_room_list_by_tag",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        },
+        {
+          "url": "/v1/room/get_room_detail",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        },
+        {
+          "url": "/v1/room/get_member_list",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        },
+        {
+          "url": "/v1/user/make_room",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        },
+        {
+          "url": "/v1/music/sync_player",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        },
+        {
+          "url": "/v1/music/fetch_list",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        }
+      ]
     },
     {
       "name": "login",
@@ -2948,7 +3223,8 @@
       "uses_qq_ptlogin": true,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire_status": "manual_required"
     },
     {
       "name": "login_qr_authorize",
@@ -3064,7 +3340,8 @@
         "qr_poll"
       ],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire_status": "manual_required"
     },
     {
       "name": "login_qr_key",
@@ -3168,7 +3445,8 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire_status": "manual_required"
     },
     {
       "name": "login_wx_create",
@@ -3185,7 +3463,30 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire": [
+        {
+          "url": "https://api.weixin.qq.com/cgi-bin/token",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        },
+        {
+          "url": "https://api.weixin.qq.com/cgi-bin/ticket/getticket",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        },
+        {
+          "url": "https://open.weixin.qq.com/connect/sdk/qrconnect",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        }
+      ]
     },
     {
       "name": "longaudio_album_audios",
@@ -3885,7 +4186,16 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire": [
+        {
+          "url": "/v1/modify_list_pic",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        }
+      ]
     },
     {
       "name": "playlist_pic_upload",
@@ -3908,7 +4218,16 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire": [
+        {
+          "url": "/stream.php",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "POST",
+          "base_url": "http://imgphp.kugou.com/imageupload"
+        }
+      ]
     },
     {
       "name": "playlist_share_official",
@@ -3994,7 +4313,16 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire": [
+        {
+          "url": "/v1/modify_list_sort",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        }
+      ]
     },
     {
       "name": "playlist_tags",
@@ -4183,7 +4511,16 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire": [
+        {
+          "url": "/v1/modify_song_sort",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        }
+      ]
     },
     {
       "name": "playlist_update",
@@ -4210,7 +4547,16 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire": [
+        {
+          "url": "/v1/modify_list",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "GET",
+          "base_url": null
+        }
+      ]
     },
     {
       "name": "privilege_lite",
@@ -5291,7 +5637,8 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire_status": "manual_required"
     },
     {
       "name": "singer_list",
@@ -5379,7 +5726,8 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire_status": "manual_required"
     },
     {
       "name": "song_barrage_send",
@@ -5407,7 +5755,8 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire_status": "manual_required"
     },
     {
       "name": "song_climax",
@@ -5589,7 +5938,8 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire_status": "manual_required"
     },
     {
       "name": "song_url_new",
@@ -7404,7 +7754,8 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire_status": "manual_required"
     },
     {
       "name": "user_verify",
@@ -7649,7 +8000,8 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire_status": "manual_required"
     },
     {
       "name": "video_barrage_send",
@@ -7677,7 +8029,8 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire_status": "manual_required"
     },
     {
       "name": "video_detail",
@@ -8206,7 +8559,8 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire_status": "manual_required"
     },
     {
       "name": "youth_listen_rank_total",
@@ -8235,7 +8589,8 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire_status": "manual_required"
     },
     {
       "name": "youth_listen_song",
@@ -8367,7 +8722,16 @@
       "uses_qq_ptlogin": false,
       "notes": [],
       "verified": false,
-      "note": "未实测（oracle 20010/风控/需登录态）"
+      "note": "未实测（oracle 20010/风控/需登录态）",
+      "wire": [
+        {
+          "url": "/playhistory/youth/v1/upload_songs",
+          "x_router": null,
+          "kg_tid": null,
+          "method": "POST",
+          "base_url": "https://gateway.kugou.com"
+        }
+      ]
     },
     {
       "name": "youth_union_vip",
