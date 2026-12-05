@@ -10,7 +10,7 @@
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
-pub const ERROR_CODES_JSON: &str = include_str!("../../spec/errors.json");
+pub const ERROR_CODES_JSON: &str = include_str!("../../../spec/errors.json");
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct KgError {
