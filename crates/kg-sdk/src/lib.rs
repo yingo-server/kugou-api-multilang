@@ -1176,8 +1176,11 @@ impl<'a> KgClient<'a> {
         if hash.is_empty() && keyword.is_empty() {
             return Err(KgError::missing_param("hash/keywords"));
         }
+        // 对照 module/search_lyric.js：clearDefaultParams=true + appid/clientver 必带
         let mut params = serde_json::Map::new();
         params.insert("album_audio_id".into(), json!(album_audio_id));
+        params.insert("appid".into(), json!(1005u32));
+        params.insert("clientver".into(), json!(20489u32));
         params.insert("duration".into(), json!(duration_ms));
         params.insert("hash".into(), json!(hash));
         params.insert("keyword".into(), json!(keyword));
@@ -1187,7 +1190,7 @@ impl<'a> KgClient<'a> {
             base_url: "https://lyrics.kugou.com".into(),
             url: "/v1/search".into(),
             params,
-            not_signature: true,
+            clear_default_params: true,
             extra_headers: BTreeMap::from([
                 ("dfid".into(), "-".into()),
                 ("mid".into(), "-".into()),
