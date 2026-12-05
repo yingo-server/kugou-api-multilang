@@ -73,7 +73,7 @@ fn random_guid() -> String {
     )
 }
 
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
 pub struct RequestConfig {
     pub base_url: String,
     pub url: String,
