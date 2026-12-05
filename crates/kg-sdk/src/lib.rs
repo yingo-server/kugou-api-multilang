@@ -10,8 +10,8 @@ use kg_core::KgResponse;
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 
-pub const ENDPOINTS_JSON: &str = include_str!("../../spec/endpoints.json");
-pub const ERRORS_JSON: &str = include_str!("../../spec/errors.json");
+pub const ENDPOINTS_JSON: &str = include_str!("../../../spec/endpoints.json");
+pub const ERRORS_JSON: &str = include_str!("../../../spec/errors.json");
 
 pub use kg_core::KgError;
 
