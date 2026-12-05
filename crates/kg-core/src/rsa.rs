@@ -108,7 +108,7 @@ pub fn base64_decode(s: &[u8]) -> Option<Vec<u8>> {
 pub fn rsa_oaep_sha256_base64(message: &[u8], _pem: &str) -> Result<String, String> {
     let n = BigUint::parse_bytes(SIMULATE_RSA_MODULUS_HEX.as_bytes(), 16).ok_or("bad modulus")?;
     let e: u64 = 65537;
-    let k = ((n.bits() + 7) / 8) as usize;
+    let k = n.bits().div_ceil(8) as usize;
     let msg_len = message.len();
     if msg_len + 2 * 32 + 2 > k {
         return Err("message too long for RSA-OAEP".into());
@@ -141,7 +141,7 @@ pub fn rsa_oaep_sha256_base64(message: &[u8], _pem: &str) -> Result<String, Stri
     let mut seed = vec![0u8; h_len];
     rand::thread_rng().fill_bytes(&mut seed);
     let db_mask = mgf1(&seed, k - h_len - 1);
-    let mut masked_db: Vec<u8> = em[1 + h_len..]
+    let masked_db: Vec<u8> = em[1 + h_len..]
         .iter()
         .zip(db_mask)
         .map(|(a, b)| a ^ b)
@@ -166,6 +166,7 @@ pub fn rsa_oaep_sha256_base64(message: &[u8], _pem: &str) -> Result<String, Stri
 pub const SIMULATE_RSA_MODULUS_HEX: &str = "a16dbe625a3c00b78f4904cfd31045945984387bc10fdb52facec30657ca12edd1cf3bd94da5f526d61b5f8f80554aa3e80473f0833e08a072a8616f6c737f5bae17c4d23eabbfcf7e9a8c22f75532765b91bd302262b5cea819b8ab7b83507e1684ab49c2fa1c41590bc26c815f940d88b6b2d46d253bcf56c703f6be8e5426e0e5af63e20a9d3af23894cfb93d7234e5636c9f3004b2b2d83810afda4fa963e6110b46a51e4833d57c29aa3a3da49d29839619b5f78b6f91cc82a1bd9531c6d2707556ea3e50cf956f61e3fc4805ce7a2e0bebe1a225f2716dc1b8f85095544c5b86aecd2d63d1ffb57bd9db675408ab86c56fe05bb645fa05f3eaf1ed61aad";
 
 /// 解析 SPKI PEM → (n, e)（保留给通用用途；simulate 走硬编码 modulus）
+#[allow(dead_code)]
 fn parse_spki_rsa_pem(pem: &str) -> Result<(BigUint, u64), String> {
     let b64: String = pem
         .lines()
@@ -195,7 +196,7 @@ fn parse_spki_rsa_pem(pem: &str) -> Result<(BigUint, u64), String> {
         return Err("rsa public key not found in pem".into());
     }
     // 内层 SEQUENCE 内容
-    let mut p = idx + 1;
+    let p = idx + 1;
     if der[p] & 0x80 != 0 {
         let n_bytes = (der[p] & 0x7f) as usize;
         p += 1 + n_bytes;
