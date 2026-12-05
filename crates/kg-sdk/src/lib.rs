@@ -1634,6 +1634,24 @@ impl<'a> KgClient<'a> {
         };
         self.call_raw(cfg)
     }
+
+    /// 生成风控行为指纹（sid/edt）
+    ///
+    /// 对照 util/generate_simulate.js：服务端在收到 ssa-code 风控响应后
+    /// 会附带生成的 sid/edt，客户端可据此重试。也可在调用方主动生成。
+    pub fn generate_simulate(
+        &self,
+        webgl_hash: Option<&str>,
+    ) -> Result<kg_core::Simulate, crate::KgError> {
+        let jar = &self.inner.jar;
+        kg_core::generate_simulate(
+            &jar.credential.mid,
+            &jar.credential.userid,
+            jar.extra.get("dfid").map(|s| s.as_str()).unwrap_or(""),
+            webgl_hash,
+        )
+        .map_err(crate::KgError::crypto)
+    }
 }
 
 /// 便捷构造：从规格表读取接口元信息（供动态调用场景）
