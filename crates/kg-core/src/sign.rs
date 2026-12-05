@@ -12,9 +12,9 @@ pub const SALT_REGISTER: &str = "1014";
 pub const SALT_SIGN_KEY: &str = "57ae12eb6890223e355ccfcb74edf70d";
 pub const SALT_SIGN_KEY_LITE: &str = "185672dd44712f60bb1736df5a377e82";
 
-pub const APPID: u32 = 1001;
+pub const APPID: u32 = 1005;
 pub const LITE_APPID: u32 = 3116;
-pub const CLIENTVER: u32 = 11430;
+pub const CLIENTVER: u32 = 20489;
 pub const LITE_CLIENTVER: u32 = 11621;
 
 /// Web 签名：md5(salt + sort("k=v")串 + body + salt)

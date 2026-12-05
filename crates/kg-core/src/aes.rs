@@ -55,8 +55,8 @@ pub fn aes_cbc_decrypt_hex(hex_ct: &str, key_str: &str) -> Result<Vec<u8>, Strin
 fn aes_cbc(data: &[u8], key: &[u8], iv: &[u8], encrypt: bool) -> Result<Vec<u8>, String> {
     use aes::cipher::block_padding::Pkcs7;
     use aes::cipher::{BlockDecryptMut, BlockEncryptMut, KeyIvInit};
-    type Enc = cbc::Encryptor<aes::Aes128>;
-    type Dec = cbc::Decryptor<aes::Aes128>;
+    type Enc = cbc::Encryptor<aes::Aes256>;
+    type Dec = cbc::Decryptor<aes::Aes256>;
     if encrypt {
         Ok(Enc::new_from_slices(key, iv)
             .map_err(|e| e.to_string())?

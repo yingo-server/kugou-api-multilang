@@ -1,10 +1,13 @@
 //! calculateMid — MD5 hex 视作 16 进制大整数转十进制字符串
 //! 对应 KuGouMusicApi/util/util.js 的 calculateMid。
 
+use crate::aes::md5_hex;
 use num_bigint::BigUint;
 
-pub fn calculate_mid(md5_hex: &str) -> String {
-    let n = BigUint::parse_bytes(md5_hex.as_bytes(), 16).expect("valid md5 hex");
+/// 对齐 util.js calculateMid：先对输入做 MD5，再把 MD5 hex 视作 16 进制大整数转十进制
+pub fn calculate_mid(input: &str) -> String {
+    let digest = md5_hex(input.as_bytes());
+    let n = BigUint::parse_bytes(digest.as_bytes(), 16).expect("valid md5 hex");
     n.to_string()
 }
 
