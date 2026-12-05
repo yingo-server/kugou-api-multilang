@@ -11,14 +11,13 @@ env:
   CARGO_INCREMENTAL: 0
   CARGO_NET_RETRY: 5
   RUSTFLAGS: "-C debuginfo=0"
-  # sccache 跨 job 共享编译缓存
   RUSTC_WRAPPER: sccache
   SCCACHE_GHA_ENABLED: "true"
   SCCACHE_CACHE_SIZE: "512M"
 
 jobs:
   ci:
-    name: Test → Build → Lint（单 job 串行，共享编译缓存）
+    name: test-build-lint
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,8 +30,7 @@ jobs:
       - name: Install sccache
         uses: mozilla-actions/sccache-action@v0.0.9
 
-      # ---------- 缓存层 1: 依赖产物（按 Cargo.lock 键控，代码变更不失效） ----------
-      - name: Cache cargo registry & deps
+      - name: Cache cargo deps
         uses: actions/cache@v4
         with:
           path: |
@@ -42,43 +40,34 @@ jobs:
           key: cargo-deps-${{ runner.os }}-${{ hashFiles('**/Cargo.lock') }}
           restore-keys: cargo-deps-${{ runner.os }}-
 
-      # ---------- 缓存层 2: sccache 编译产物（按源码内容键控，跨 run 增量） ----------
-      - name: Sccache stats (before)
-        run: sccache --show-stats || true
-
-      # ---------- 阶段 1: 测试（debug，最快） ----------
       - name: Test
         run: cargo test -p kg-core -p kg-sdk
 
-      # ---------- 阶段 2: 全平台构建矩阵（release，复用 sccache） ----------
-      - name: Build linux x86_64 (full: core+sdk+transport+reqwest)
+      - name: Build linux x86_64 full
         run: cargo build --release -p kg-core -p kg-sdk -p kg-transport --all-features
 
-      - name: Build linux aarch64 (core+sdk)
+      - name: Build linux aarch64
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq gcc-aarch64-linux-gnu
           cargo build --release -p kg-core -p kg-sdk --target aarch64-unknown-linux-gnu
         env:
           CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
 
-      - name: Build windows x86_64 (core+sdk, cross from linux)
-        run: cargo build --release -p kg-core -p kg-sdk --target x86_64-pc-windows-gnu
+      - name: Build windows x86_64
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq gcc-mingw-w64-x86-64
+          cargo build --release -p kg-core -p kg-sdk --target x86_64-pc-windows-gnu
         env:
           CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER: x86_64-w64-mingw32-gcc
 
-      - name: Build macOS aarch64 (core+sdk, rust-lld link check only)
+      - name: Build macOS aarch64 (compile check)
         run: cargo build --release -p kg-core -p kg-sdk --target aarch64-apple-darwin --emit=metadata
-        # apple 目标无法在 linux 链接；--emit=metadata 验证编译通过
 
-      - name: Build wasm32 (kg-wasm)
+      - name: Build wasm32
         run: cargo build --release -p kg-wasm --target wasm32-unknown-unknown
 
-      # ---------- 阶段 3: lint ----------
       - name: Format check
         run: cargo fmt --all -- --check
 
       - name: Clippy
         run: cargo clippy -p kg-core -p kg-sdk --all-targets -- -D warnings
-
-      - name: Sccache stats (after)
-        run: sccache --show-stats || true
