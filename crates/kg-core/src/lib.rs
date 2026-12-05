@@ -6,6 +6,7 @@
 
 pub mod aes;
 pub mod errors;
+pub mod family;
 pub mod mid;
 pub mod models;
 pub mod request;
@@ -13,6 +14,7 @@ pub mod rsa;
 pub mod sign;
 
 pub use errors::{KgError, KgResponse, SsaChallenge};
+pub use family::{registry, resolve, EndpointSpec, Family};
 pub use mid::calculate_mid;
 pub use models::{Album, Credential, PlayUrl, QrState, Quality, QualityTier, Singer, Song};
 pub use request::{Client, CookieJar, RequestConfig};
