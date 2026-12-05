@@ -41,16 +41,6 @@ pub struct kg_result {
 unsafe impl Send for kg_result {}
 unsafe impl Sync for kg_result {}
 
-fn empty_result() -> kg_result {
-    kg_result {
-        value: std::ptr::null_mut(),
-        error: kg_error {
-            code: KG_OK,
-            message: std::ptr::null_mut(),
-        },
-    }
-}
-
 fn ok_result(s: String) -> kg_result {
     kg_result {
         value: CString::new(s).unwrap_or_default().into_raw(),

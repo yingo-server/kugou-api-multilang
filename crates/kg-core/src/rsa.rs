@@ -155,7 +155,7 @@ pub fn rsa_oaep_sha256_base64(message: &[u8], _pem: &str) -> Result<String, Stri
 
     let m = BigUint::from_bytes_be(&full);
     let c = m.modpow(&BigUint::from(e), &n);
-    let mut bytes = c.to_bytes_be();
+    let bytes = c.to_bytes_be();
     let mut out = vec![0u8; k];
     let start = k - bytes.len();
     out[start..].copy_from_slice(&bytes);
@@ -203,7 +203,7 @@ fn parse_spki_rsa_pem(pem: &str) -> Result<(BigUint, u64), String> {
     } else {
         p += 1;
     }
-    let mut read_int = |p: &mut usize| -> Option<BigUint> {
+    let read_int = |p: &mut usize| -> Option<BigUint> {
         if *p >= der.len() || der[*p] != tag_int {
             return None;
         }
