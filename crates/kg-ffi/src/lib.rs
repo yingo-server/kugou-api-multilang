@@ -241,6 +241,28 @@ pub extern "C" fn kg_aes_decrypt(cipher_hex: *const c_char, key_str: *const c_ch
     }
 }
 
+/// 生成风控行为指纹 sid/edt（JSON: {"edt":"...","sid":"..."}）
+/// 对齐 util/generate_simulate.js
+#[no_mangle]
+pub extern "C" fn kg_generate_simulate(
+    mid: *const c_char,
+    userid: *const c_char,
+    dfid: *const c_char,
+    webgl_hash: *const c_char,
+) -> kg_result {
+    let m = unsafe { cstr(mid) }.unwrap_or("");
+    let u = unsafe { cstr(userid) }.unwrap_or("");
+    let d = unsafe { cstr(dfid) }.unwrap_or("");
+    let w = unsafe { cstr(webgl_hash) }.filter(|s| !s.is_empty());
+    match kg_core::generate_simulate(m, u, d, w) {
+        Ok(sim) => {
+            let json = serde_json::json!({"edt": sim.edt, "sid": sim.sid}).to_string();
+            ok_result(json)
+        }
+        Err(e) => err_result(KG_ERR_CRYPTO, &e),
+    }
+}
+
 /// kg-core 版本号（供绑定层做兼容性校验）
 #[no_mangle]
 pub extern "C" fn kg_version() -> *mut c_char {
@@ -275,6 +297,22 @@ mod tests {
         let s = unsafe { CStr::from_ptr(out) }.to_str().unwrap();
         assert_eq!(s, "49fe867a331ad724d93122546d1c00ae");
         kg_string_free(out);
+    }
+
+    #[test]
+    fn ffi_generate_simulate_returns_json() {
+        let mid = CString::new("m").unwrap();
+        let uid = CString::new("1").unwrap();
+        let dfid = CString::new("d").unwrap();
+        let webgl = CString::new("w").unwrap();
+        let r = kg_generate_simulate(mid.as_ptr(), uid.as_ptr(), dfid.as_ptr(), webgl.as_ptr());
+        assert_eq!(r.error.code, KG_OK);
+        assert!(!r.value.is_null());
+        let s = unsafe { CStr::from_ptr(r.value) }.to_str().unwrap();
+        let v: serde_json::Value = serde_json::from_str(s).expect("json");
+        assert!(v.get("edt").and_then(|x| x.as_str()).is_some());
+        assert!(v.get("sid").and_then(|x| x.as_str()).is_some());
+        kg_string_free(r.value);
     }
 
     #[test]

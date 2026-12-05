@@ -60,6 +60,11 @@ char* kg_sign_key(const char* hash, const char* mid, const char* userid, int32_t
 /* signParamsKey(appid + salt + clientver + clienttime_ms) */
 char* kg_sign_params_key(double clienttime_ms, int32_t lite);
 
+/* ---- 风控指纹 ---- */
+/* 生成行为指纹 sid/edt，返回 JSON: {"edt":"...","sid":"..."} */
+kg_result kg_generate_simulate(const char* mid, const char* userid,
+                                const char* dfid, const char* webgl_hash);
+
 /* ---- 加密 ---- */
 /* RSA 加密（上游 rsaRawEncrypt 语义），返回 hex */
 kg_result kg_rsa_encrypt(const char* plaintext, int32_t lite);
