@@ -71,6 +71,20 @@ jobs:
       - name: Build wasm32
         run: cargo build --release -p kg-wasm --target wasm32-unknown-unknown
 
+      # 打包可在任意平台直接加载的 wasm 产物（供“本机跑测试、不构建”使用）
+      - name: Install wasm-pack
+        run: curl -sSf https://rustwasm.github.io/wasm-pack/installer/init.sh | sh
+
+      - name: Package wasm (nodejs target)
+        run: wasm-pack build crates/kg-wasm --target nodejs --out-dir "${{ github.workspace }}/pkg" --release
+
+      - name: Upload wasm package
+        uses: actions/upload-artifact@v4
+        with:
+          name: kg-wasm-pkg
+          path: pkg/
+          retention-days: 14
+
       - name: Build wasm32 FFI
         run: cargo build --release -p kg-ffi --target wasm32-unknown-unknown
 
