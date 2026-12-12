@@ -12,6 +12,7 @@ pub mod models;
 pub mod request;
 pub mod rsa;
 pub mod sign;
+pub mod template;
 pub mod simulate;
 
 pub use errors::{KgError, KgResponse, SsaChallenge};

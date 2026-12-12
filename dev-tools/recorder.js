@@ -1,0 +1,158 @@
+#!/usr/bin/env node
+/**
+ * kg-recorder — 用原项目 module 捕获真实请求构造（参数模板）
+ *
+ * 原理：给每个 module 注入 mock useAxios，传带标记值的 params，
+ * 捕获它构造出的 {url, method, params, data, headers, encryptType}，
+ * 再把标记值还原成 {input.xxx} 占位符 → 参数模板。
+ *
+ * 产出：spec/requests.json —— Rust invoke 按模板填参即可，无需重写映射逻辑。
+ *
+ * 离线运行，不联网（useAxios 被 mock）。
+ */
+const fs = require('fs');
+const path = require('path');
+
+const KG_ROOT = process.argv[2] || '/var/minis/workspace/KuGouMusicApi';
+const OUT = process.argv[3] || path.join(__dirname, '../spec/requests.json');
+const MOD_DIR = path.join(KG_ROOT, 'module');
+
+// 静音 module 内部日志（如 generate_simulate 的 console.log）
+const realLog = console.log;
+console.log = () => {};
+
+// 标记前缀：用于从捕获结果中还原出输入字段名
+const MARK = '__KGIN__';
+const mark = (name) => `${MARK}${name}`;
+
+// 从 module 源码里静态收集 params.xxx / params?.xxx 访问的字段
+function collectParamKeys(src) {
+  const keys = new Set();
+  for (const m of src.matchAll(/params\?\.([A-Za-z_]\w*)/g)) keys.add(m[1]);
+  for (const m of src.matchAll(/params\.([A-Za-z_]\w*)/g)) keys.add(m[1]);
+  keys.delete('cookie');
+  return [...keys];
+}
+
+// 递归把标记值还原成 {input.xxx} 占位符（大小写不敏感：module 可能对值做 toLowerCase）
+function templatize(value) {
+  if (typeof value === 'string') {
+    const lower = value.toLowerCase();
+    const markLower = MARK.toLowerCase();
+    if (lower.startsWith(markLower)) {
+      return { __input: lower.slice(markLower.length) };
+    }
+    if (lower.includes(markLower)) {
+      return { __interpolate: lower.replaceAll(markLower, '{') };
+    }
+    return value;
+  }
+  if (typeof value === 'number') {
+    // 数字无法标记，保留为字面量（默认值/固定值）
+    return value;
+  }
+  if (Array.isArray(value)) return value.map(templatize);
+  if (value && typeof value === 'object') {
+    const out = {};
+    for (const [k, v] of Object.entries(value)) out[k] = templatize(v);
+    return out;
+  }
+  return value;
+}
+
+const results = {};
+const files = fs.readdirSync(MOD_DIR).filter((f) => f.endsWith('.js') && !f.startsWith('_'));
+
+let ok = 0;
+let failed = 0;
+const failures = [];
+
+for (const file of files) {
+  const name = file.replace(/\.js$/, '');
+  let mod;
+  try {
+    mod = require(path.join(MOD_DIR, file));
+  } catch (e) {
+    failures.push([name, 'require: ' + e.message]);
+    failed++;
+    continue;
+  }
+  if (typeof mod !== 'function') {
+    continue; // 非 handler 模块
+  }
+
+  const src = fs.readFileSync(path.join(MOD_DIR, file), 'utf8');
+  const keys = collectParamKeys(src);
+
+  // 构造输入：所有参数都给标记值（字符串形式）
+  const params = {};
+  for (const k of keys) params[k] = mark(k);
+  // 类型敏感参数给合理兜底（避免 Number(mark) 变 NaN 而丢失字段）
+  // 数值语义字段给数字；但 album_id/hash/album_audio_id 常是逗号列表 → 保持字符串
+  for (const k of ['page', 'pagesize', 'duration', 'page_id', 'pid', 'cmd', 'version', 'clientver', 'plat', 'appid', 'mixId', 'songId', 'show_detail']) {
+    if (k in params) params[k] = 1;
+  }
+  // 逗号列表字段：给单个标记值即可（split 后仍是标记）
+  for (const k of ['album_id', 'hash', 'album_audio_id', 'hashs', 'ids']) {
+    if (k in params) params[k] = mark(k);
+  }
+  if ('type' in params) params.type = 'song';
+  if ('quality' in params) params.quality = '128';
+  params.cookie = {
+    dfid: 'DFID',
+    KUGOU_API_MID: 'MID',
+    token: 'TOKEN',
+    userid: 1,
+    KUGOU_API_GUID: 'GUID',
+    KUGOU_API_DEV: 'DEV',
+    KUGOU_API_MAC: 'MAC',
+    t1: 'T1',
+  };
+
+  const calls = [];
+  const mockAxios = (cfg) => {
+    calls.push({
+      url: cfg.url,
+      method: (cfg.method || 'GET').toUpperCase(),
+      base_url: cfg.baseURL || null,
+      x_router: cfg.headers?.['x-router'] || null,
+      kg_tid: cfg.headers?.['kg-tid'] || null,
+      encrypt: cfg.encryptType || 'android',
+      clear_default_params: !!cfg.clearDefaultParams,
+      raw_params: cfg.params ? templatize(cfg.params) : null,
+      raw_data: cfg.data ? templatize(cfg.data) : null,
+    });
+    // 返回一个 pending promise，避免 module 后续 .then 逻辑报错
+    return new Promise(() => {});
+  };
+
+  try {
+    const ret = mod(params, mockAxios);
+    // 有些 module 返回 Promise（内部 await 第二个调用）
+    if (ret && typeof ret.then === 'function') {
+      ret.catch(() => {});
+    }
+    // 给同步调用一点时间
+    if (calls.length > 0) {
+      results[name] = {
+        inputs: keys,
+        calls,
+        branch: keys.length > 0 ? 'single' : 'no_params',
+      };
+      ok++;
+    } else {
+      failures.push([name, 'no useAxios call captured']);
+      failed++;
+    }
+  } catch (e) {
+    failures.push([name, 'invoke: ' + e.message]);
+    failed++;
+  }
+}
+
+fs.writeFileSync(OUT, JSON.stringify({ generated: new Date().toISOString(), endpoints: results, failures }, null, 2));
+realLog(`captured: ${ok}, failed: ${failed}, total modules: ${files.length}`);
+if (failures.length) {
+  realLog('failures (first 15):');
+  failures.slice(0, 15).forEach(([n, r]) => realLog('  ', n, '→', r.slice(0, 80)));
+}

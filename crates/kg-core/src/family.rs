@@ -132,11 +132,27 @@ pub fn family_verified(f: Family) -> bool {
 impl Client<'_> {
     /// 通用 invoke：任意 spec 提取端点。
     /// 网关族走统一签名管线；直连族用 spec 的 base_url + upstream_path。
+    /// 模板驱动 invoke（推荐）：用 oracle 录制的参数模板构造请求，
+    /// 自动获得原项目 module 里的重命名/默认值/条件分支逻辑。
+    /// 覆盖 215/246 端点。
+    pub fn invoke_tpl(
+        &self,
+        endpoint: &str,
+        inputs: Map<String, Value>,
+    ) -> Result<crate::KgResponse<Value>, KgError> {
+        let cfg = crate::template::build_config(endpoint, &inputs)?;
+        self.call(cfg)
+    }
+
+    /// 无模板端点走元数据推断（原逻辑，参数映射可能不准）
     pub fn invoke(
         &self,
         endpoint: &str,
         params: Map<String, Value>,
     ) -> Result<crate::KgResponse<Value>, KgError> {
+        if crate::template::has_template(endpoint) {
+            return self.invoke_tpl(endpoint, params);
+        }
         let spec = resolve(endpoint)?;
 
         let cfg = match spec.family {

@@ -1655,6 +1655,29 @@ impl<'a> KgClient<'a> {
         )
         .map_err(crate::KgError::crypto)
     }
+
+    /// 模板驱动调用任意端点（覆盖 215/246）
+    ///
+    /// 参数用原始输入名（如 search 用 `keyword`、album_detail 用 `id`），
+    /// 模板会自动完成重命名/默认值/条件字段，与 NodeJS 原项目行为一致。
+    ///
+    /// ```ignore
+    /// let mut inputs = Map::new();
+    /// inputs.insert("keyword".into(), json!("周杰伦"));
+    /// let r = client.call_endpoint("search", inputs)?;
+    /// ```
+    pub fn call_endpoint(
+        &self,
+        endpoint: &str,
+        inputs: Map<String, Value>,
+    ) -> Result<KgResponse<Value>, KgError> {
+        self.inner.invoke_tpl(endpoint, inputs)
+    }
+
+    /// 列出有模板（可直接调用）的端点
+    pub fn available_endpoints() -> Vec<String> {
+        kg_core::template::available()
+    }
 }
 
 /// 便捷构造：从规格表读取接口元信息（供动态调用场景）
