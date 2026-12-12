@@ -92,3 +92,55 @@ spec/endpoints.json 中每个端点带 `verified` 标记（逐族 oracle 实测�
 - 歌词是**两步链路**：`search_lyric`（无签名，直连 lyrics.kugou.com/v1/search）拿 `candidates[].{id,accesskey}` → `lyric?id&accesskey&fmt=lrc`（直连 /download）拿内容
 - playlist 族在无登录态下返回 20010——沙箱 IP 无法验证，需真实凭证后补测
 - song_url 等播放族依赖登录态 + 出口 IP（风控 20028，附 edt/sid 指纹）
+
+
+
+## API 可用性（真实状态）
+
+> 直接回答“是否全部 API 可用”：**217/246 端点有可调用模板（88%）**，不是全部。
+
+| 类别 | 数量 | 说明 |
+|---|---|---|
+| 模板驱动可调用 | 217 | oracle 录制真实 module 构造出的请求，`client.call_endpoint(name, inputs)` 直接用 |
+| 未覆盖 | 29 | 云歌单 AES 协议族 / 第三方登录(QQ/微信) / 多步编排，需专门适配器 |
+| 经真实网关实测通过 | 6+ | search / rank / album_detail / audio_detail / 歌词两步链路 |
+
+### 模板方案
+
+原项目每个 module 有 **67 处参数重命名**、**195 端点带默认值**、**25 个带条件分支**——手写 246 个映射必错。
+改用 oracle 录制：NodeJS 原项目自己跑每个 module（mock HTTP），捕获真实构造的 `{url, method, params, data, headers}`，
+标记值还原为占位符 → `spec/requests.json`。
+
+Rust 端只做模板填充：**只映射输入参数名与调用路径，响应原样透传（raw），不做任何加工**。
+
+### 未覆盖的 29 个（需专门实现）
+
+- `discovery_card_recommend`
+- `discovery_card_single`
+- `import_playlist`
+- `listen_together_chat`
+- `listen_together_discovery`
+- `listen_together_music`
+- `listen_together_room`
+- `listen_together_study`
+- `login_openplat`
+- `login_qq_qr_check`
+- `login_qq_qr_create`
+- `login_qr_create`
+- `login_wx_check`
+- `login_wx_create`
+- `playlist_pic`
+- `playlist_pic_upload`
+- `playlist_sort`
+- `playlist_tracks_sort`
+- `playlist_update`
+- `user_batch_union_vipinfo`
+- `user_batch_union_vipinfo_v1`
+- `user_cloud_upload`
+- `user_listen_report`
+- `user_preference_update`
+- `user_update`
+- `user_update_avatar`
+- `user_visitors`
+- `youth_playhistory_get`
+- `youth_playhistory_upload`

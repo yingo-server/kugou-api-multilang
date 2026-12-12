@@ -60,6 +60,7 @@ function templatize(value) {
   return value;
 }
 
+async function main() {
 const results = {};
 const files = fs.readdirSync(MOD_DIR).filter((f) => f.endsWith('.js') && !f.startsWith('_'));
 
@@ -89,7 +90,7 @@ for (const file of files) {
   for (const k of keys) params[k] = mark(k);
   // 类型敏感参数给合理兜底（避免 Number(mark) 变 NaN 而丢失字段）
   // 数值语义字段给数字；但 album_id/hash/album_audio_id 常是逗号列表 → 保持字符串
-  for (const k of ['page', 'pagesize', 'duration', 'page_id', 'pid', 'cmd', 'version', 'clientver', 'plat', 'appid', 'mixId', 'songId', 'show_detail']) {
+  for (const k of ['page', 'pagesize', 'duration', 'page_id', 'pid', 'cmd', 'version', 'clientver', 'plat', 'appid', 'mixId', 'songId', 'show_detail', 'tuid', 't_userid', 'listid', 'total_ver', 'mixsongid', 'special_id', 'childrenid', 'songid', 'albumid']) {
     if (k in params) params[k] = 1;
   }
   // 逗号列表字段：给单个标记值即可（split 后仍是标记）
@@ -111,33 +112,36 @@ for (const file of files) {
 
   const calls = [];
   const mockAxios = (cfg) => {
-    calls.push({
-      url: cfg.url,
-      method: (cfg.method || 'GET').toUpperCase(),
-      base_url: cfg.baseURL || null,
-      x_router: cfg.headers?.['x-router'] || null,
-      kg_tid: cfg.headers?.['kg-tid'] || null,
-      encrypt: cfg.encryptType || 'android',
-      clear_default_params: !!cfg.clearDefaultParams,
-      raw_params: cfg.params ? templatize(cfg.params) : null,
-      raw_data: cfg.data ? templatize(cfg.data) : null,
-    });
-    // 返回一个 pending promise，避免 module 后续 .then 逻辑报错
-    return new Promise(() => {});
+    if (calls.length < 8) {
+      calls.push({
+        url: cfg.url,
+        method: (cfg.method || 'GET').toUpperCase(),
+        base_url: cfg.baseURL || null,
+        x_router: cfg.headers?.['x-router'] || null,
+        kg_tid: cfg.headers?.['kg-tid'] || null,
+        encrypt: cfg.encryptType || 'android',
+        clear_default_params: !!cfg.clearDefaultParams,
+        raw_params: cfg.params ? templatize(cfg.params) : null,
+        raw_data: cfg.data ? templatize(cfg.data) : null,
+      });
+    }
+    // 返回可解析的假响应：让 await 之后的第二次/级联调用也能被捕获
+    return Promise.resolve({ status: 200, body: { status: 1, error_code: 0, data: {} }, cookie: [], headers: {} });
   };
 
   try {
     const ret = mod(params, mockAxios);
-    // 有些 module 返回 Promise（内部 await 第二个调用）
+    // 编排型 module 会 await 首个调用后再发第二个：等待其完成
     if (ret && typeof ret.then === 'function') {
-      ret.catch(() => {});
+      await Promise.race([ret.catch(() => {}), new Promise((r) => setTimeout(r, 200))]);
+    } else {
+      await new Promise((r) => setTimeout(r, 10));
     }
-    // 给同步调用一点时间
     if (calls.length > 0) {
       results[name] = {
         inputs: keys,
         calls,
-        branch: keys.length > 0 ? 'single' : 'no_params',
+        branch: calls.length > 1 ? 'orchestrated' : 'single',
       };
       ok++;
     } else {
@@ -156,3 +160,7 @@ if (failures.length) {
   realLog('failures (first 15):');
   failures.slice(0, 15).forEach(([n, r]) => realLog('  ', n, '→', r.slice(0, 80)));
 }
+
+}
+
+main();
