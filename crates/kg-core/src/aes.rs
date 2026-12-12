@@ -198,3 +198,14 @@ mod tests {
         );
     }
 }
+
+/// AES-CBC 加密（显式 key/iv 字节，PKCS7），返回原始密文字节
+/// 云歌单协议：key=aesKey(16 ASCII), iv=aesIv(16 ASCII)
+pub fn aes_cbc_encrypt_raw(plaintext: &[u8], key: &[u8], iv: &[u8]) -> Result<Vec<u8>, String> {
+    aes_cbc_raw(plaintext, key, iv, true)
+}
+
+/// AES-CBC 解密（显式 key/iv 字节，PKCS7），返回原始明文字节
+pub fn aes_cbc_decrypt_raw(cipher: &[u8], key: &[u8], iv: &[u8]) -> Result<Vec<u8>, String> {
+    aes_cbc_raw(cipher, key, iv, false)
+}

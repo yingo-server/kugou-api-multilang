@@ -254,3 +254,34 @@ mod tests {
         );
     }
 }
+
+/// 端点需要哪些输入参数（来自录制时 collect 的 params 访问字段）
+pub fn inputs(endpoint: &str) -> Option<Vec<String>> {
+    let meta = registry().get(endpoint)?;
+    meta.get("inputs").and_then(|v| v.as_array()).map(|a| {
+        a.iter()
+            .filter_map(|x| x.as_str().map(String::from))
+            .collect()
+    })
+}
+
+/// 全部端点及其输入参数（用于文档生成）
+pub fn all_with_inputs() -> Vec<(String, Vec<String>)> {
+    let mut out: Vec<(String, Vec<String>)> = registry()
+        .iter()
+        .map(|(name, meta)| {
+            let ins = meta
+                .get("inputs")
+                .and_then(|v| v.as_array())
+                .map(|a| {
+                    a.iter()
+                        .filter_map(|x| x.as_str().map(String::from))
+                        .collect()
+                })
+                .unwrap_or_default();
+            (name.clone(), ins)
+        })
+        .collect();
+    out.sort_by(|a, b| a.0.cmp(&b.0));
+    out
+}

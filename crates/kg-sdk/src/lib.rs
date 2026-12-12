@@ -1678,6 +1678,117 @@ impl<'a> KgClient<'a> {
     pub fn available_endpoints() -> Vec<String> {
         kg_core::template::available()
     }
+
+    // ---------- 云歌单（cloudlist 专用 AES 协议） ----------
+
+    /// 修改歌单信息（名称/排序/标签/简介/封面）
+    /// 对照 module/playlist_update.js
+    pub fn playlist_update(
+        &self,
+        listid: i64,
+        total_ver: i64,
+        name: Option<&str>,
+        tags: Option<&str>,
+        intro: Option<&str>,
+        pic: Option<&str>,
+        sort: i64,
+        kind: i64,
+    ) -> Result<KgResponse<Value>, KgError> {
+        if listid == 0 {
+            return Err(KgError::missing_param("listid"));
+        }
+        let mut data = json!({
+            "total_ver": total_ver,
+            "listid": listid,
+            "type": kind,
+            "sort": sort,
+            "tags": tags.unwrap_or(""),
+            "intro": intro.unwrap_or(""),
+        });
+        if let Some(n) = name {
+            data["name"] = json!(n);
+        }
+        if let Some(p) = pic {
+            data["pic"] = json!(p);
+        }
+        self.inner.cloud_call("/v1/modify_list", &data)
+    }
+
+    /// 歌单排序（data 形如 "listid|type|sort,listid|type|sort"）
+    pub fn playlist_sort(&self, total_ver: i64, data: &str) -> Result<KgResponse<Value>, KgError> {
+        if data.is_empty() {
+            return Err(KgError::missing_param("data"));
+        }
+        let resource: Vec<Value> = data
+            .split(',')
+            .map(|s| {
+                let parts: Vec<&str> = s.split('|').collect();
+                json!({
+                    "listid": parts.first().and_then(|x| x.parse::<i64>().ok()).unwrap_or(0),
+                    "type": parts.get(1).and_then(|x| x.parse::<i64>().ok()).unwrap_or(0),
+                    "sort": parts.get(2).and_then(|x| x.parse::<i64>().ok()).unwrap_or(0),
+                })
+            })
+            .collect();
+        let payload = json!({ "total_ver": total_ver, "data": resource });
+        self.inner.cloud_call("/v1/modify_list_sort", &payload)
+    }
+
+    /// 歌单内歌曲排序（data 形如 "fileid|sort,fileid|sort"）
+    pub fn playlist_tracks_sort(
+        &self,
+        listid: i64,
+        list_ver: i64,
+        kind: i64,
+        data: &str,
+    ) -> Result<KgResponse<Value>, KgError> {
+        if listid == 0 {
+            return Err(KgError::missing_param("listid"));
+        }
+        let resource: Vec<Value> = data
+            .split(',')
+            .map(|s| {
+                let parts: Vec<&str> = s.split('|').collect();
+                json!({
+                    "fileid": parts.first().and_then(|x| x.parse::<i64>().ok()).unwrap_or(0),
+                    "sort": parts.get(1).and_then(|x| x.parse::<i64>().ok()).unwrap_or(0),
+                })
+            })
+            .collect();
+        let payload = json!({
+            "listid": listid,
+            "list_ver": list_ver,
+            "type": kind,
+            "data": resource,
+        });
+        self.inner.cloud_call("/v1/modify_song_sort", &payload)
+    }
+
+    /// 设置歌单封面（data 形如 "listid|type|pic"）
+    pub fn playlist_pic(&self, total_ver: i64, data: &str) -> Result<KgResponse<Value>, KgError> {
+        if data.is_empty() {
+            return Err(KgError::missing_param("data"));
+        }
+        let resource: Vec<Value> = data
+            .split(',')
+            .map(|s| {
+                let parts: Vec<&str> = s.split('|').collect();
+                let pic = parts.get(2).copied().unwrap_or("");
+                let cover = if !pic.starts_with("stdmusic/") {
+                    format!("stdmusic/{}", pic.rsplit('/').next().unwrap_or(""))
+                } else {
+                    pic.to_string()
+                };
+                json!({
+                    "listid": parts.first().and_then(|x| x.parse::<i64>().ok()).unwrap_or(0),
+                    "type": parts.get(1).and_then(|x| x.parse::<i64>().ok()).unwrap_or(0),
+                    "pic": cover,
+                })
+            })
+            .collect();
+        let payload = json!({ "total_ver": total_ver, "data": resource });
+        self.inner.cloud_call("/v1/modify_list_pic", &payload)
+    }
 }
 
 /// 便捷构造：从规格表读取接口元信息（供动态调用场景）

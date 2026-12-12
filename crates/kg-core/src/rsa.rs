@@ -232,3 +232,49 @@ mod tests {
         assert_eq!(out.len(), 256); // 1024-bit modulus → 128 字节 → 256 hex
     }
 }
+
+/// RSAES-PKCS1-V1_5 加密（对齐 util/crypto.js rsaEncrypt2）
+/// EM = 0x00 || 0x02 || PS(随机非零) || 0x00 || M，输出小写 hex
+pub fn rsa_pkcs1v15_encrypt_hex(message: &[u8], lite: bool) -> Result<String, String> {
+    let modulus = BigUint::from_bytes_be(
+        &crate::aes::hex_decode(if lite {
+            RSA_MODULUS_LITE_HEX
+        } else {
+            RSA_MODULUS_STD_HEX
+        })
+        .ok_or("bad modulus")?,
+    );
+    let k = (modulus.bits() + 7) / 8;
+    let k = k as usize;
+    if message.len() + 11 > k {
+        return Err("message too long for RSAES-PKCS1-V1_5".into());
+    }
+    let ps_len = k - message.len() - 3;
+    use rand::RngCore;
+    let mut ps = vec![0u8; ps_len];
+    let mut rng = rand::thread_rng();
+    for b in ps.iter_mut() {
+        loop {
+            let mut one = [0u8; 1];
+            rng.fill_bytes(&mut one);
+            if one[0] != 0 {
+                *b = one[0];
+                break;
+            }
+        }
+    }
+    let mut em = Vec::with_capacity(k);
+    em.push(0x00);
+    em.push(0x02);
+    em.extend_from_slice(&ps);
+    em.push(0x00);
+    em.extend_from_slice(message);
+
+    let m = BigUint::from_bytes_be(&em);
+    let c = m.modpow(&BigUint::from(RSA_E), &modulus);
+    let bytes = c.to_bytes_be();
+    let mut out = vec![0u8; k];
+    let start = k - bytes.len();
+    out[start..].copy_from_slice(&bytes);
+    Ok(crate::aes::hex_encode(&out))
+}

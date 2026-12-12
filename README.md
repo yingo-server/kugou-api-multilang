@@ -144,3 +144,21 @@ Rust 端只做模板填充：**只映射输入参数名与调用路径，响应�
 - `user_visitors`
 - `youth_playhistory_get`
 - `youth_playhistory_upload`
+
+
+## 跨语言接入（Rust 一份实现）
+
+| 语言 | 方式 | 示例 |
+|---|---|---|
+| JS/TS/Node/Deno/Bun | wasm 产物（CI artifact `kg-wasm-pkg`） | `node wasm-smoke/test.mjs <pkg目录>` |
+| Python | ctypes 加载 `libkg_ffi.so` | `examples/ffi/ctypes_demo.py` |
+| Go | cgo 链接 `libkg_ffi.a` | `examples/ffi/go/cgo_demo.go` |
+| C/C++ | 直接 include `kg_core.h` | `crates/kg-ffi/include/kg_core.h` |
+| Swift/Kotlin | C interop / JNI | 同一 C ABI |
+
+本机验证（不本地构建）：下载 CI artifact `kg-ffi-aarch64`，`apk add gcompat` 后
+`python3 examples/ffi/ctypes_demo.py libkg_ffi.so`，6 项黄金向量应全通过。
+
+## 参数速查
+
+全部端点的输入参数见 [`docs/ENDPOINTS.md`](docs/ENDPOINTS.md)（由录制自动生成）。

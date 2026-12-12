@@ -435,3 +435,132 @@ mod tests {
         assert_eq!(c2.token, "plain-token");
     }
 }
+
+/// 云歌单协议配置（对齐 util/request.js CLOUDLIST_CONF）
+pub struct CloudListConf {
+    pub appid: u32,
+    pub clientver: u32,
+    pub appkey: &'static str,
+}
+
+pub const CLOUDLIST_DEFAULT: CloudListConf = CloudListConf {
+    appid: 1005,
+    clientver: 20489,
+    appkey: "OIlwieks28dk2k092lksi2UIkp",
+};
+
+impl Client<'_> {
+    /// 云歌单服务请求（cloudlist.service.kugou.com 专用加密协议）
+    ///
+    /// 对齐 util/request.js createCloudRequest：
+    /// 1. aes = 6 位随机；md5(aes) 前 16 字符作 AES key、后 16 作 iv
+    /// 2. key = md5(appid + appkey + clientver + clienttime)
+    /// 3. p = HEX(RSAES-PKCS1-V1_5(JSON({aes, uid, token}))).toUpperCase()
+    /// 4. body = AES-CBC(JSON(data))，响应 AES 解密
+    pub fn cloud_call(&self, url: &str, data: &Value) -> Result<KgResponse<Value>, KgError> {
+        let conf = if self.lite {
+            // 概念版配置（appkey 与 lite 保持一致）
+            CloudListConf {
+                appid: crate::sign::LITE_APPID,
+                clientver: crate::sign::LITE_CLIENTVER,
+                appkey: "LnT6xpN3khm36zse0QzvmgTZ3waWdRSA",
+            }
+        } else {
+            CLOUDLIST_DEFAULT
+        };
+        let jar = &self.jar;
+        let mid = jar.credential.mid.clone();
+        let dfid = jar.extra.get("dfid").cloned().unwrap_or_else(|| "-".into());
+        let userid = jar.credential.userid.clone();
+        let token = jar.credential.token.clone();
+
+        // 1. 随机 aes 与 MD5 派生
+        const ALPHABET: &[u8] = b"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        use rand::Rng;
+        let mut rng = rand::thread_rng();
+        let aes: String = (0..6)
+            .map(|_| ALPHABET[rng.gen_range(0..ALPHABET.len())] as char)
+            .collect();
+        let md5 = crate::aes::md5_hex(aes.as_bytes());
+        let aes_key = &md5[0..16];
+        let aes_iv = &md5[16..32];
+
+        // 2. key 签名
+        let clienttime = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs())
+            .unwrap_or(0);
+        let key = crate::aes::md5_hex(
+            format!(
+                "{}{}{}{}",
+                conf.appid, conf.appkey, conf.clientver, clienttime
+            )
+            .as_bytes(),
+        )
+        .to_lowercase();
+
+        // 3. portrait（RSA 包装会话串）
+        let portrait_plain = json!({ "aes": aes, "uid": userid, "token": token }).to_string();
+        let portrait = crate::rsa::rsa_pkcs1v15_encrypt_hex(portrait_plain.as_bytes(), self.lite)
+            .map_err(KgError::crypto)?
+            .to_uppercase();
+
+        // 4. body AES 加密
+        let body_plain = data.to_string();
+        let body = crate::aes::aes_cbc_encrypt_raw(
+            body_plain.as_bytes(),
+            aes_key.as_bytes(),
+            aes_iv.as_bytes(),
+        )
+        .map_err(KgError::crypto)?;
+
+        // 请求头（对齐 createCloudRequest）
+        let mut headers = BTreeMap::new();
+        headers.insert(
+            "Content-Type".to_string(),
+            "application/json;charset=utf-8".to_string(),
+        );
+        headers.insert(
+            "x-router".to_string(),
+            "cloudlist.service.kugou.com".to_string(),
+        );
+        headers.insert("dfid".to_string(), dfid);
+        headers.insert("clienttime".to_string(), clienttime.to_string());
+        headers.insert("mid".to_string(), mid.clone());
+        headers.insert("kg-rc".to_string(), "1".to_string());
+        headers.insert("kg-thash".to_string(), "5d816a0".to_string());
+        headers.insert("kg-rec".to_string(), "1".to_string());
+        headers.insert(
+            "kg-rf".to_string(),
+            "B9EDA08A64250DEFFBCADDEE00F8F25F".to_string(),
+        );
+
+        let mut query = BTreeMap::new();
+        query.insert("appid".to_string(), conf.appid.to_string());
+        query.insert("clientver".to_string(), conf.clientver.to_string());
+        query.insert("mid".to_string(), mid);
+        query.insert("clienttime".to_string(), clienttime.to_string());
+        query.insert("key".to_string(), key);
+        query.insert("dfid".to_string(), "-".to_string());
+        query.insert("p".to_string(), portrait);
+
+        let full_url = format!("{}{}", DEFAULT_BASE_URL, url);
+        let resp = self
+            .transport
+            .send("POST", &full_url, &headers, &query, Some(&body))?;
+
+        // 响应 AES 解密（失败则按 UTF-8 原文处理）
+        let text = match crate::aes::aes_cbc_decrypt_raw(
+            &resp.body,
+            aes_key.as_bytes(),
+            aes_iv.as_bytes(),
+        ) {
+            Ok(plain) => String::from_utf8_lossy(&plain).to_string(),
+            Err(_) => String::from_utf8_lossy(&resp.body).to_string(),
+        };
+        let parsed: Value = serde_json::from_str(&text)
+            .map_err(|_| KgError::bad_response("云歌单响应解密后非 JSON"))?;
+        judge_upstream(&parsed)?;
+        Ok(KgResponse::ok(parsed.clone()).with_raw(parsed))
+    }
+}

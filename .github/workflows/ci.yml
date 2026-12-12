@@ -54,9 +54,19 @@ jobs:
       - name: Build linux aarch64
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq gcc-aarch64-linux-gnu
-          cargo build --release -p kg-core -p kg-sdk --target aarch64-unknown-linux-gnu
+          cargo build --release -p kg-core -p kg-sdk -p kg-ffi --target aarch64-unknown-linux-gnu
         env:
           CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
+
+      - name: Upload FFI aarch64 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kg-ffi-aarch64
+          path: |
+            target/aarch64-unknown-linux-gnu/release/libkg_ffi.so
+            target/aarch64-unknown-linux-gnu/release/libkg_ffi.a
+            crates/kg-ffi/include/kg_core.h
+          retention-days: 14
 
       - name: Build windows x86_64
         run: |
