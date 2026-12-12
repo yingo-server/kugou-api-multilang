@@ -79,7 +79,7 @@ jobs:
         run: wasm-pack build crates/kg-wasm --target nodejs --out-dir "${{ github.workspace }}/pkg" --release
 
       - name: Smoke test wasm package (node)
-        run: node wasm-smoke/test.mjs pkg/kg_wasm.js
+        run: node wasm-smoke/test.mjs pkg
 
       - name: Upload wasm package
         uses: actions/upload-artifact@v4

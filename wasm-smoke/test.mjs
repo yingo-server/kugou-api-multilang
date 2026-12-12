@@ -9,14 +9,27 @@
 // 这是「本机拉产物跑测试、不本地构建」的验证入口。
 
 import assert from 'node:assert';
+import { pathToFileURL } from 'node:url';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 
-const [pkg] = process.argv.slice(2);
+let [pkg] = process.argv.slice(2);
 if (!pkg) {
-  console.error('用法: node wasm-smoke/test.mjs <kg-wasm nodejs 产物 index.js>');
+  console.error('用法: node wasm-smoke/test.mjs <kg-wasm nodejs 产物 .js>');
   process.exit(2);
 }
-
-const kg = await import(pkg);
+// 允许传目录：自动找 kg_wasm.js / index.js
+if (existsSync(pkg) && !pkg.endsWith('.js')) {
+  for (const cand of ['kg_wasm.js', 'index.js', 'kg-wasm.js']) {
+    const p = path.join(pkg, cand);
+    if (existsSync(p)) { pkg = p; break; }
+  }
+}
+if (!existsSync(pkg)) {
+  console.error('找不到 wasm 产物:', pkg);
+  process.exit(2);
+}
+const kg = await import(pathToFileURL(path.resolve(pkg)).href);
 
 // ---- 1. signature_web（黄金向量：49fe867a...）----
 const webParams = JSON.stringify({
