@@ -39,14 +39,82 @@ vectors/          黄金向量：原 NodeJS 项目生成，CI 逐字节比对验
 dev-tools/        spec 提取脚本（NodeJS，一次性辅助）
 ```
 
-## 全平台覆盖
+## 全平台 / 全 CPU 架构调用方式
 
-| 平台 | 方式 |
+本项目是 **Rust 单一实现**（算法只有一份），通过两种 ABI 覆盖所有平台与 CPU 架构：
+
+```
+kg-core (Rust 唯一实现)
+  ├── 原生静态库/动态库 ── kg-ffi (C ABI) ── Go / Python / Swift / Kotlin / Java / C / Dart(FFI)
+  └── WebAssembly ──────── kg-wasm ────────── Node / 浏览器 / Deno / Bun / 小程序 / Edge
+```
+
+### 1）原生平台 / 全 CPU 架构（C ABI）
+
+**适用范围**：Linux / macOS / Windows / Android / iOS，以及 x86_64、aarch64、armv7、riscv64 等任意有 C ABI 的 CPU 架构。
+
+CI 已交叉编译并上传产物：
+
+| 产物 | 目标环境 |
 |---|---|
-| Linux / Windows / macOS（x86_64、aarch64） | `cargo build` |
-| Android (JNI) / iOS (FFI) | kg-core 静态链接 |
-| 嵌入式（armv7/riscv） | 纯标准算法，无平台假设 |
-| 浏览器 / Node / Deno / Bun / 小程序 | kg-wasm |
+| `kg-ffi-aarch64` | glibc / GNU 用户态 |
+| `kg-ffi-aarch64-musl` | Alpine / musl / 静态化嵌入式 |
+| `kg-ffi` (本地 `cargo build -p kg-ffi`) | 任意目标三元组 |
+
+头文件：`crates/kg-ffi/include/kg_core.h`
+
+任意语言按 C ABI 绑定即可调用。Python ctypes 示例：
+
+```bash
+python3 examples/ffi/ctypes_demo.py /tmp/kgmusl/libkg_ffi.so
+# 6/6 黄金向量通过
+```
+
+Rust 源码集成：
+
+```rust
+use kg_core::request::CookieJar;
+use kg_transport::reqwest_impl::ReqwestTransport;
+use kg_sdk::KgClient;
+
+let jar = CookieJar::new_device();
+let transport = ReqwestTransport;
+let client = KgClient::new(jar, &transport);
+```
+
+### 2）JS / Web / 小程序（WASM）
+
+**适用范围**：浏览器、Node.js、Deno、Bun、小程序、Edge Runtime，以及任何能加载 WASM 的平台（架构无关）。
+
+CI 产物：`kg-wasm-pkg`
+
+```js
+import * as kg from './pkg/kg_wasm.js';
+
+kg.signature_android(paramsJson, bodyJson, false);
+kg.signature_web(paramsJson, bodyJson);
+kg.signature_register(paramsJson);
+kg.calculate_mid(input);
+kg.md5_hex('周杰伦');
+kg.aes_session_encrypt(plainJson, key);
+kg.aes_session_decrypt(cipherHex, key);
+kg.rsa_encrypt(plainJson, false);
+```
+
+本机零构建验证：
+
+```bash
+node wasm-smoke/test.mjs /tmp/kgwasm
+# 6/6 黄金向量通过
+```
+
+### 3）新平台接入步骤
+
+1. 用 Rust 目标三元组编译：`cargo build -p kg-ffi --target <triple>`（静态库/动态库）
+2. 按 `kg_core.h` 写一次薄绑定（cgo / ctypes / JNI / C-interop / NAPI）
+3. 若平台支持 WASM，直接复用 `kg-wasm-pkg`，无需重新编译
+
+**无需重写签名/加密/协议逻辑**——这是 Rust 单栈的核心价值。
 
 ## 统一约定
 
