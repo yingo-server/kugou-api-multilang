@@ -148,8 +148,15 @@ for (const file of files) {
     return Promise.resolve({ status: 200, body: { status: 1, error_code: 0, data: {} }, cookie: [], headers: {} });
   };
 
-  // ---- 工厂模式（createDomainHandler）：逐 operation 录制 ----
-  const factoryOps = collectOperations(src);
+  // ---- 工厂模式（createDomainHandler / operation === 'x'）：逐 operation 录制 ----
+  let factoryOps = collectOperations(src);
+  if (factoryOps.length === 0 && /\boperation\b/.test(src)) {
+    // 形如 if (operation === 'add_task')
+    const re = /operation\s*===?\s*['"]([\w-]+)['"]/g;
+    let m2;
+    while ((m2 = re.exec(src)) !== null) factoryOps.push(m2[1]);
+    if (factoryOps.length) factoryOps = [...new Set(factoryOps)];
+  }
   if (factoryOps.length > 0) {
     const operations = {};
     let opOk = 0;
