@@ -2075,10 +2075,8 @@ impl<'a> KgClient<'a> {
         q.insert("clienttime".into(), json!(clienttime));
         q.insert("userid".into(), json!(userid));
         q.insert("uuid".into(), json!("-"));
-        if let Some(b) = bp {
-            if !b.is_empty() {
-                q.insert("bp".into(), json!(b));
-            }
+        if let Some(b) = bp.filter(|b| !b.is_empty()) {
+            q.insert("bp".into(), json!(b));
         }
         q.insert("token".into(), json!(token));
         let sig =
