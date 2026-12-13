@@ -96,50 +96,17 @@ spec/endpoints.json 中每个端点带 `verified` 标记（逐族 oracle 实测�
 
 
 
+
 ## API 可用性（真实状态）
 
-> 直接回答“是否全部 API 可用”：**221/246 端点可调用（89%）**，不是全部。
+> 是否全部可用：**223/246（90%）**，不是全部。
 
-| 类别 | 数量 | 说明 |
-|---|---|---|
-| 模板驱动（`call_endpoint(name, inputs)`） | 217 | oracle 录制，参数名/路径自动映射，响应原样透传 |
-| 云歌单适配器（`playlist_*` 方法） | 4 | cloudlist AES 协议单独实现 |
-| 未覆盖 | 25 | 第三方登录 / 独立加密协议 / 多步编排，见下 |
-
-### 未覆盖的 25 个及原因
-
-| 端点 | 原因 |
+| 类别 | 数量 |
 |---|---|
-| `discovery_card_recommend` | 多步编排/内部依赖 |
-| `discovery_card_single` | 多步编排/内部依赖 |
-| `import_playlist` | 多步编排/内部依赖 |
-| `listen_together_chat` | 多步编排/内部依赖 |
-| `listen_together_discovery` | 多步编排/内部依赖 |
-| `listen_together_music` | 多步编排/内部依赖 |
-| `listen_together_room` | 多步编排/内部依赖 |
-| `listen_together_study` | 多步编排/内部依赖 |
-| `login_openplat` | 第三方登录流程（非酷狗网关） |
-| `login_qq_qr_check` | 第三方登录流程（非酷狗网关） |
-| `login_qq_qr_create` | 第三方登录流程（非酷狗网关） |
-| `login_qr_create` | 第三方登录流程（非酷狗网关） |
-| `login_wx_check` | 第三方登录流程（非酷狗网关） |
-| `login_wx_create` | 第三方登录流程（非酷狗网关） |
-| `playlist_pic_upload` | 独立加密协议或严格参数校验 |
-| `user_batch_union_vipinfo` | 独立加密协议或严格参数校验 |
-| `user_batch_union_vipinfo_v1` | 独立加密协议或严格参数校验 |
-| `user_cloud_upload` | 独立加密协议或严格参数校验 |
-| `user_listen_report` | 独立加密协议或严格参数校验 |
-| `user_preference_update` | 独立加密协议或严格参数校验 |
-| `user_update` | 独立加密协议或严格参数校验 |
-| `user_update_avatar` | 独立加密协议或严格参数校验 |
-| `user_visitors` | 独立加密协议或严格参数校验 |
-| `youth_playhistory_get` | 独立加密协议或严格参数校验 |
-| `youth_playhistory_upload` | 独立加密协议或严格参数校验 |
+| 模板驱动 `call_endpoint(name, inputs)` | 219 |
+| 云歌单适配器 `playlist_*` | 4 |
+| 未覆盖（第三方登录/独立协议/多步编排） | 23 |
 
-### 模板方案
+未覆盖清单：`import_playlist`, `listen_together_chat`, `listen_together_discovery`, `listen_together_music`, `listen_together_room`, `listen_together_study`, `login_openplat`, `login_qq_qr_check`, `login_qq_qr_create`, `login_qr_create`, `login_wx_check`, `login_wx_create`, `playlist_pic_upload`, `user_batch_union_vipinfo`, `user_batch_union_vipinfo_v1`, `user_cloud_upload`, `user_listen_report`, `user_preference_update`, `user_update`, `user_update_avatar`, `user_visitors`, `youth_playhistory_get`, `youth_playhistory_upload`
 
-原项目每个 module 有 67 处参数重命名、195 端点带默认值、25 个条件分支——手写映射必错。
-用 oracle 录制：NodeJS 原项目跑每个 module（mock HTTP），捕获真实请求 → 标记值还原占位符 → `spec/requests.json`。
-Rust 只填模板：**只映射参数名与调用路径，响应原样透传（raw）**。
-
-参数速查见 [`docs/ENDPOINTS.md`](docs/ENDPOINTS.md)。
+模板只负责**参数名与调用路径映射**，响应原样透传。参数速查见 [`docs/ENDPOINTS.md`](docs/ENDPOINTS.md)。

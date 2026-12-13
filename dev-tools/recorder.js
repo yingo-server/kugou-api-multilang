@@ -99,6 +99,12 @@ for (const file of files) {
   }
   if ('type' in params) params.type = 'song';
   if ('quality' in params) params.quality = '128';
+  // 特例：发现页卡片需要合法卡片 ID 数组与端点名
+  if ('cards' in params) params.cards = [3001];
+  if ('endpoint' in params) params.endpoint = 'youth_recommend';
+  if ('card_size' in params) params.card_size = 3;
+  // 特例：单卡片接口需要合法 card_id
+  if ('card_id' in params) params.card_id = 3001;
   params.cookie = {
     dfid: 'DFID',
     KUGOU_API_MID: 'MID',

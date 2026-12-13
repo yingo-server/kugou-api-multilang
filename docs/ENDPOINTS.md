@@ -1,8 +1,8 @@
 # 端点参数速查
 
-由 oracle 录制自动生成（spec/requests.json）。参数名为输入侧名称，调用时传入即可。
+由 oracle 录制自动生成（spec/requests.json）。参数名为输入侧名称。
 
-共 217 个端点可调用；29 个未覆盖（见文末）。
+模板可调用 219 个；另有 4 个云歌单方法（playlist_*）；未覆盖 23 个（见文末）。
 
 ## `ai_recommend`
 `POST /recommend` · x-router: `songlistairec.kugou.com`
@@ -208,6 +208,16 @@
 `POST /youth/v1/song/longaudio_recommend`
 
 参数: `album_playlist`
+
+## `discovery_card_recommend`
+`POST /card/v1/pxy/youth_recommend`
+
+参数: `cards`, `source_mixsong`, `card_size`, `endpoint`, `full`, `tagid`, `u_info`, `page`, `bi_index`, `label`, `album_playlist`, `ufeature`, `parse`
+
+## `discovery_card_single`
+`POST /youth/v1/song/single_card_recommend`
+
+参数: `card_id`, `source_mixsong`, `tagid`, `u_info`, `pagesize`, `page`, `bi_index`, `label`, `album_playlist`
 
 ## `discovery_card_tag`
 `POST /youth/v1/song/tag_card_recommend`
@@ -1089,10 +1099,8 @@
 
 参数: 无（直接调用）
 
-## 未覆盖端点（需专门适配器）
+## 未覆盖（需专门适配器）
 
-- `discovery_card_recommend`：no useAxios call captured
-- `discovery_card_single`：no useAxios call captured
 - `import_playlist`：no useAxios call captured
 - `listen_together_chat`：no useAxios call captured
 - `listen_together_discovery`：no useAxios call captured
@@ -1105,11 +1113,7 @@
 - `login_qr_create`：no useAxios call captured
 - `login_wx_check`：no useAxios call captured
 - `login_wx_create`：no useAxios call captured
-- `playlist_pic`：no useAxios call captured
 - `playlist_pic_upload`：no useAxios call captured
-- `playlist_sort`：no useAxios call captured
-- `playlist_tracks_sort`：no useAxios call captured
-- `playlist_update`：no useAxios call captured
 - `user_batch_union_vipinfo`：no useAxios call captured
 - `user_batch_union_vipinfo_v1`：no useAxios call captured
 - `user_cloud_upload`：no useAxios call captured
