@@ -2483,6 +2483,204 @@ impl<'a> KgClient<'a> {
         };
         self.inner.call(cfg)
     }
+
+    /// 微信扫码登录：生成二维码（需微信开放平台 appid/secret）
+    /// 对照 module/login_wx_create.js：access_token → ticket → SHA1 签名 → qrconnect
+    pub fn login_wx_create(
+        &self,
+        wx_appid: &str,
+        wx_secret: &str,
+    ) -> Result<KgResponse<Value>, KgError> {
+        if wx_appid.is_empty() || wx_secret.is_empty() {
+            return Err(KgError::missing_param(
+                "wx_appid/wx_secret（微信开放平台凭据）",
+            ));
+        }
+        let get = |url: &str, q: serde_json::Map<String, Value>| -> Result<Value, KgError> {
+            self.inner
+                .call(RequestConfig {
+                    base_url: "https://api.weixin.qq.com".into(),
+                    url: url.into(),
+                    method: "GET".into(),
+                    params: q,
+                    clear_default_params: true,
+                    not_signature: true,
+                    ..Default::default()
+                })
+                .map(|r| r.raw.unwrap_or(Value::Null))
+        };
+        // 1. access_token
+        let mut q1 = serde_json::Map::new();
+        q1.insert("appid".into(), json!(wx_appid));
+        q1.insert("secret".into(), json!(wx_secret));
+        q1.insert("grant_type".into(), json!("client_credential"));
+        let t = get("/cgi-bin/token", q1)?;
+        let access_token = t.get("access_token").and_then(|v| v.as_str()).unwrap_or("");
+        if access_token.is_empty() {
+            return Err(KgError::bad_response(format!(
+                "微信 access_token 获取失败: {t}"
+            )));
+        }
+        // 2. jsapi ticket
+        let mut q2 = serde_json::Map::new();
+        q2.insert("access_token".into(), json!(access_token));
+        q2.insert("type".into(), json!(2));
+        let tk = get("/cgi-bin/ticket/getticket", q2)?;
+        let ticket = tk.get("ticket").and_then(|v| v.as_str()).unwrap_or("");
+        if tk.get("errcode").and_then(|v| v.as_i64()).unwrap_or(-1) != 0 || ticket.is_empty() {
+            return Err(KgError::bad_response(format!("微信 ticket 获取失败: {tk}")));
+        }
+        // 3. 签名
+        use rand::Rng;
+        let mut rng = rand::thread_rng();
+        let nonce_seed: String = (0..16)
+            .map(|_| format!("{:x}", rng.gen_range(0u8..16)))
+            .collect();
+        let noncestr = kg_core::aes::md5_hex(nonce_seed.as_bytes());
+        let timestamp = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_millis() as u64)
+            .unwrap_or(0);
+        let sig_plain = format!(
+            "appid={wx_appid}&noncestr={noncestr}&sdk_ticket={ticket}&timestamp={timestamp}"
+        );
+        let signature = kg_core::aes::sha1_hex(sig_plain.as_bytes());
+        // 4. qrconnect
+        let mut q3 = serde_json::Map::new();
+        q3.insert("appid".into(), json!(wx_appid));
+        q3.insert("noncestr".into(), json!(noncestr));
+        q3.insert("timestamp".into(), json!(timestamp));
+        q3.insert("scope".into(), json!("snsapi_userinfo"));
+        q3.insert("signature".into(), json!(signature));
+        let conn = self
+            .inner
+            .call(RequestConfig {
+                base_url: "https://open.weixin.qq.com".into(),
+                url: "/connect/sdk/qrconnect".into(),
+                method: "GET".into(),
+                params: q3,
+                clear_default_params: true,
+                not_signature: true,
+                ..Default::default()
+            })?
+            .raw
+            .unwrap_or(Value::Null);
+        if conn.get("errcode").and_then(|v| v.as_i64()).unwrap_or(-1) != 0 {
+            return Err(KgError::bad_response(format!(
+                "微信 qrconnect 失败: {conn}"
+            )));
+        }
+        let uuid = conn.get("uuid").and_then(|v| v.as_str()).unwrap_or("");
+        let mut out = conn.clone();
+        out["qrcodeurl"] = json!(format!(
+            "https://open.weixin.qq.com/connect/confirm?uuid={uuid}"
+        ));
+        Ok(KgResponse::ok(out.clone()).with_raw(out))
+    }
+
+    /// 微信开放平台登录：code → 换 openid/access_token → 酷狗 login_by_openplat
+    /// 对照 module/login_openplat.js（partnerid=36）
+    pub fn login_openplat(
+        &self,
+        wx_appid: &str,
+        wx_secret: &str,
+        code: &str,
+    ) -> Result<KgResponse<Credential>, KgError> {
+        if code.is_empty() {
+            return Err(KgError::missing_param("code"));
+        }
+        if wx_appid.is_empty() || wx_secret.is_empty() {
+            return Err(KgError::missing_param("wx_appid/wx_secret"));
+        }
+        let mut q = serde_json::Map::new();
+        q.insert("secret".into(), json!(wx_secret));
+        q.insert("appid".into(), json!(wx_appid));
+        q.insert("code".into(), json!(code));
+        q.insert("grant_type".into(), json!("authorization_code"));
+        let wx = self
+            .inner
+            .call(RequestConfig {
+                base_url: "https://api.weixin.qq.com".into(),
+                url: "/sns/oauth2/access_token".into(),
+                method: "GET".into(),
+                params: q,
+                clear_default_params: true,
+                not_signature: true,
+                ..Default::default()
+            })?
+            .raw
+            .unwrap_or(Value::Null);
+        let access_token = wx
+            .get("access_token")
+            .and_then(|v| v.as_str())
+            .unwrap_or("");
+        let openid = wx.get("openid").and_then(|v| v.as_str()).unwrap_or("");
+        if access_token.is_empty() || openid.is_empty() {
+            return Err(KgError::bad_response(format!("微信 code 换取失败: {wx}")));
+        }
+
+        // 酷狗 login_by_openplat
+        let date_now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_millis() as u64)
+            .unwrap_or(0);
+        let (params_hex, temp_key, pk_hex) = self
+            .inner
+            .login_session_encrypt(&json!({ "access_token": access_token }))?;
+        let data = json!({
+            "dev": self.inner.jar.extra.get("KUGOU_API_DEV").cloned().unwrap_or_default(),
+            "force_login": 1,
+            "partnerid": 36,
+            "clienttime_ms": date_now,
+            "t1": 0,
+            "t2": 0,
+            "t3": "MCwwLDAsMCwwLDAsMCwwLDA=",
+            "openid": openid,
+            "params": params_hex,
+            "pk": pk_hex.to_uppercase(),
+        });
+        let raw = self.inner.call(RequestConfig {
+            url: "/v6/login_by_openplat".into(),
+            method: "POST".into(),
+            data: Some(data),
+            x_router: Some("login.user.kugou.com".into()),
+            ..Default::default()
+        })?;
+        let mut cred = Credential::default();
+        if let Some(d) = raw.data.as_ref().and_then(|v| v.get("data")) {
+            if let Some(t) = d.get("token").and_then(|v| v.as_str()) {
+                cred.token = t.to_string();
+            }
+            if let Some(u) = d.get("userid") {
+                cred.userid = match u {
+                    Value::String(s) => s.clone(),
+                    other => other.to_string(),
+                };
+            }
+            if let Some(v) = d.get("vip_type").and_then(|v| v.as_i64()) {
+                cred.vip_type = v;
+            }
+            if let Some(t) = d.get("t1").and_then(|v| v.as_str()) {
+                cred.t1 = t.to_string();
+            }
+        }
+        if let Some(secu) = raw
+            .data
+            .as_ref()
+            .and_then(|v| v.pointer("/data/secu_params"))
+            .and_then(|v| v.as_str())
+        {
+            if let Ok(dec) = self.inner.decrypt_secu_params(secu, &temp_key) {
+                cred.merge_from_decrypted(&dec);
+            }
+        }
+        Ok(KgResponse {
+            code: raw.code,
+            message: raw.message,
+            data: Some(cred),
+            raw: raw.raw,
+        })
+    }
 }
 
 /// 便捷构造：从规格表读取接口元信息（供动态调用场景）
