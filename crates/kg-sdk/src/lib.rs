@@ -66,7 +66,7 @@ pub fn user_visitors_signature(
     }
     data_json.push('}');
 
-    let mut kv = vec![
+    let mut kv = [
         ("appid".to_string(), appid.to_string()),
         ("clienttime".to_string(), clienttime.to_string()),
         ("clientver".to_string(), clientver.to_string()),
