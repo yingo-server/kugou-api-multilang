@@ -2462,6 +2462,27 @@ impl<'a> KgClient<'a> {
         }
         Ok(resp)
     }
+
+    /// 微信扫码登录状态轮询（GET long.open.weixin.qq.com/connect/l/qrconnect）
+    /// 对照 module/login_wx_check.js：直接透传微信响应（含 wx_errcode/redirect_uri）
+    pub fn login_wx_check(&self, uuid: &str) -> Result<KgResponse<Value>, KgError> {
+        if uuid.is_empty() {
+            return Err(KgError::missing_param("uuid"));
+        }
+        let mut q = serde_json::Map::new();
+        q.insert("f".into(), json!("json"));
+        q.insert("uuid".into(), json!(uuid));
+        let cfg = RequestConfig {
+            base_url: "https://long.open.weixin.qq.com".into(),
+            url: "/connect/l/qrconnect".into(),
+            method: "GET".into(),
+            params: q,
+            clear_default_params: true,
+            not_signature: true,
+            ..Default::default()
+        };
+        self.inner.call(cfg)
+    }
 }
 
 /// 便捷构造：从规格表读取接口元信息（供动态调用场景）
