@@ -88,6 +88,21 @@ fn now_secs() -> u64 {
         .unwrap_or(0)
 }
 
+/// 去重、过滤非正、最多 20 个（对齐 user_batch_union_vipinfo 的 toUserIds）
+fn normalize_user_ids(userids: &[i64]) -> Vec<i64> {
+    let mut seen = std::collections::BTreeSet::new();
+    let mut out = Vec::new();
+    for &id in userids {
+        if id > 0 && seen.insert(id) {
+            out.push(id);
+            if out.len() >= 20 {
+                break;
+            }
+        }
+    }
+    out
+}
+
 /// 高层客户端：注入 Transport，暴露统一字段 API
 pub struct KgClient<'a> {
     inner: Client<'a>,
@@ -2189,6 +2204,103 @@ impl<'a> KgClient<'a> {
             data: Some(body),
             clear_default_params: true,
             extra_headers: headers,
+            ..Default::default()
+        };
+        self.inner.call(cfg)
+    }
+
+    // ---------- VIP 批量查询（v2 标准签名 / v1 概念版签名） ----------
+
+    /// v2：批量查询联合会员信息（kugouvip.kugou.com/v2/batch_union_vipinfo，标准 android 签名）
+    pub fn user_batch_union_vipinfo(&self, userids: &[i64]) -> Result<KgResponse<Value>, KgError> {
+        let list = normalize_user_ids(userids);
+        if list.is_empty() {
+            return Ok(KgResponse::ok(json!({ "busi_vip": {} })));
+        }
+        let jar = &self.inner.jar;
+        let mut data = json!({
+            "get_type": "2",
+            "busi_type": "concept",
+            "useridlist": list,
+            "clientappid": "",
+        });
+        let uid: i64 = jar.credential.userid.parse().unwrap_or(0);
+        if uid > 0 {
+            data["kugouid"] = json!(uid.to_string());
+        }
+        if !jar.credential.token.is_empty() {
+            data["clienttoken"] = json!(jar.credential.token);
+        }
+        let mut headers = std::collections::BTreeMap::new();
+        headers.insert(
+            "Content-Type".into(),
+            "application/json; charset=utf-8".to_string(),
+        );
+        let cfg = RequestConfig {
+            base_url: "https://kugouvip.kugou.com".into(),
+            url: "/v2/batch_union_vipinfo".into(),
+            method: "POST".into(),
+            data: Some(data),
+            extra_headers: headers,
+            ..Default::default()
+        };
+        self.inner.call(cfg)
+    }
+
+    /// v1：概念版身份批量会员查询（/kugouvip/v1/batch_union_vipinfo，概念版签名）
+    pub fn user_batch_union_vipinfo_v1(
+        &self,
+        userids: &[i64],
+    ) -> Result<KgResponse<Value>, KgError> {
+        let uid_self: i64 = self.inner.jar.credential.userid.parse().unwrap_or(0);
+        let src: Vec<i64> = if userids.is_empty() {
+            vec![uid_self]
+        } else {
+            userids.to_vec()
+        };
+        let list = normalize_user_ids(&src);
+        if list.is_empty() {
+            return Err(KgError::missing_param("useridlist 为空"));
+        }
+        let jar = &self.inner.jar;
+        let token = jar.credential.token.clone();
+        let mid = jar.credential.mid.clone();
+        let dfid = jar.extra.get("dfid").cloned().unwrap_or_else(|| "-".into());
+        let clienttime = now_secs();
+
+        let data = json!({
+            "product_type": "svip",
+            "busi_type": "concept",
+            "useridlist": list,
+            "get_type": 3,
+        });
+        let data_json =
+            serde_json::to_string(&data).map_err(|e| KgError::bad_response(e.to_string()))?;
+
+        let mut q = serde_json::Map::new();
+        q.insert("appid".into(), json!(kg_core::sign::LITE_APPID));
+        q.insert("clientver".into(), json!(kg_core::sign::LITE_CLIENTVER));
+        q.insert("mid".into(), json!(mid));
+        q.insert("uuid".into(), json!("-"));
+        q.insert("dfid".into(), json!(dfid));
+        q.insert("kugouid".into(), json!(uid_self));
+        q.insert("clienttoken".into(), json!(token));
+        q.insert("clientappid".into(), json!(kg_core::sign::LITE_APPID));
+        q.insert("srcappid".into(), json!(2919u32));
+        q.insert("clienttime".into(), json!(clienttime));
+        let sig = kg_core::sign::signature_concept_android_params(
+            &Value::Object(q.clone()),
+            Some(&data_json),
+        );
+        q.insert("signature".into(), json!(sig));
+
+        let cfg = RequestConfig {
+            url: "/kugouvip/v1/batch_union_vipinfo".into(),
+            method: "POST".into(),
+            params: q,
+            data: Some(data),
+            clear_default_params: true,
+            not_signature: true,
             ..Default::default()
         };
         self.inner.call(cfg)
