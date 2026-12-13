@@ -8,6 +8,7 @@ license.workspace = true
 kg-core = { path = "../kg-core" }
 serde.workspace = true
 serde_json.workspace = true
+rand.workspace = true
 
 [dev-dependencies]
 kg-transport = { path = "../kg-transport", features = ["reqwest-impl"] }

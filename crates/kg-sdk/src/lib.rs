@@ -80,6 +80,14 @@ pub fn user_visitors_signature(
     kg_core::aes::md5_hex(format!("{SALT}{s}{data_json}{SALT}").as_bytes())
 }
 
+/// 当前 Unix 秒
+fn now_secs() -> u64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0)
+}
+
 /// 高层客户端：注入 Transport，暴露统一字段 API
 pub struct KgClient<'a> {
     inner: Client<'a>,
@@ -1996,6 +2004,190 @@ impl<'a> KgClient<'a> {
             raw_body: Some(data_json),
             clear_default_params: true,
             not_signature: true,
+            extra_headers: headers,
+            ..Default::default()
+        };
+        self.inner.call(cfg)
+    }
+
+    // ---------- 概念版听歌历史 / 二维码本地生成 ----------
+
+    /// 概念版云端听歌历史拉取（GET /playhistory/youth/v1/get_songs）
+    pub fn youth_playhistory_get(&self, bp: Option<&str>) -> Result<KgResponse<Value>, KgError> {
+        let jar = &self.inner.jar;
+        let userid: i64 = jar.credential.userid.parse().unwrap_or(0);
+        let token = jar.credential.token.clone();
+        if userid <= 0 || token.is_empty() {
+            return Err(KgError::missing_param("userid/token（需登录）"));
+        }
+        let mid = jar.credential.mid.clone();
+        let dfid = jar.extra.get("dfid").cloned().unwrap_or_else(|| "-".into());
+        let clienttime = now_secs();
+
+        let mut q = serde_json::Map::new();
+        q.insert("dfid".into(), json!(dfid));
+        q.insert("appid".into(), json!(kg_core::sign::LITE_APPID));
+        q.insert("mid".into(), json!(mid));
+        q.insert("clientver".into(), json!(kg_core::sign::LITE_CLIENTVER));
+        q.insert("type".into(), json!(1));
+        q.insert("clienttime".into(), json!(clienttime));
+        q.insert("userid".into(), json!(userid));
+        q.insert("uuid".into(), json!("-"));
+        if let Some(b) = bp {
+            if !b.is_empty() {
+                q.insert("bp".into(), json!(b));
+            }
+        }
+        q.insert("token".into(), json!(token));
+        let sig =
+            kg_core::sign::signature_concept_android_params(&Value::Object(q.clone()), Some(""));
+        q.insert("signature".into(), json!(sig));
+
+        let cfg = RequestConfig {
+            url: "/playhistory/youth/v1/get_songs".into(),
+            method: "GET".into(),
+            params: q,
+            clear_default_params: true,
+            not_signature: true,
+            ..Default::default()
+        };
+        self.inner.call(cfg)
+    }
+
+    /// 概念版听歌历史上传（POST /playhistory/youth/v1/upload_songs）
+    pub fn youth_playhistory_upload(&self, songs: &[Value]) -> Result<KgResponse<Value>, KgError> {
+        if songs.is_empty() {
+            return Err(KgError::missing_param("songs"));
+        }
+        let jar = &self.inner.jar;
+        let userid: i64 = jar.credential.userid.parse().unwrap_or(0);
+        let token = jar.credential.token.clone();
+        if userid <= 0 || token.is_empty() {
+            return Err(KgError::missing_param("userid/token（需登录）"));
+        }
+        let mid = jar.credential.mid.clone();
+        let dfid = jar.extra.get("dfid").cloned().unwrap_or_else(|| "-".into());
+        let clienttime = now_secs();
+
+        let songs_json =
+            serde_json::to_string(songs).map_err(|e| KgError::bad_response(e.to_string()))?;
+        let body_json = format!(
+            "{{\"songs\":{songs_json},\"userid\":{userid},\"token\":\"{token}\",\"type\":1}}"
+        );
+
+        let mut q = serde_json::Map::new();
+        q.insert("dfid".into(), json!(dfid));
+        q.insert("appid".into(), json!(kg_core::sign::LITE_APPID));
+        q.insert("mid".into(), json!(mid));
+        q.insert("clientver".into(), json!(kg_core::sign::LITE_CLIENTVER));
+        q.insert("clienttime".into(), json!(clienttime));
+        q.insert("userid".into(), json!(userid));
+        q.insert("uuid".into(), json!("-"));
+        q.insert("token".into(), json!(token));
+        let sig = kg_core::sign::signature_concept_android_params(
+            &Value::Object(q.clone()),
+            Some(&body_json),
+        );
+        q.insert("signature".into(), json!(sig));
+
+        let cfg = RequestConfig {
+            url: "/playhistory/youth/v1/upload_songs".into(),
+            method: "POST".into(),
+            params: q,
+            raw_body: Some(body_json),
+            clear_default_params: true,
+            not_signature: true,
+            ..Default::default()
+        };
+        self.inner.call(cfg)
+    }
+
+    /// 更新听歌偏好（gateway /userpreferservice/v1/update_user_conf）
+    /// 对照 module/user_preference_update.js：随机 16hex 会话 key，p=RSA-PKCS1({key,clienttime})，
+    /// params=AES({token}, key=会话key)
+    pub fn user_preference_update(
+        &self,
+        prefs: &std::collections::HashMap<String, String>,
+    ) -> Result<KgResponse<Value>, KgError> {
+        const FIELDS: &[&str] = &[
+            "mode",
+            "gender",
+            "age",
+            "lang",
+            "style",
+            "song_lang",
+            "stylerec_taglist",
+            "wish_taglist",
+            "inactive_taglist",
+            "inactive_singerlist",
+        ];
+        let mut data = serde_json::Map::new();
+        for k in FIELDS {
+            if let Some(v) = prefs.get(*k) {
+                data.insert((*k).to_string(), json!(v));
+            }
+        }
+        if data.is_empty() {
+            return Err(KgError::missing_param(
+                "至少一个偏好字段(gender/age/lang/style...)",
+            ));
+        }
+        let jar = &self.inner.jar;
+        let token = jar.credential.token.clone();
+        if token.is_empty() {
+            return Err(KgError::missing_param("token（需登录）"));
+        }
+        let userid: i64 = jar.credential.userid.parse().unwrap_or(0);
+        let mid = jar.credential.mid.clone();
+        let dfid = jar.extra.get("dfid").cloned().unwrap_or_else(|| "-".into());
+        let clienttime = now_secs();
+
+        // 会话 key：8 随机字节 → 16 hex
+        use rand::Rng;
+        let mut rng = rand::thread_rng();
+        let str_g2: String = (0..8).map(|_| format!("{:02x}", rng.gen::<u8>())).collect();
+
+        // p = RSA-PKCS1({key, clienttime 字符串})
+        let p_plain = format!("{{\"key\":\"{str_g2}\",\"clienttime\":\"{clienttime}\"}}");
+        let p = kg_core::rsa::rsa_pkcs1v15_encrypt_hex(p_plain.as_bytes(), false)
+            .map_err(KgError::crypto)?;
+
+        // params = AES({token}, key=strG2) 的 hex
+        let token_json = format!("{{\"token\":\"{token}\"}}");
+        let params_enc = kg_core::aes::aes_cbc_encrypt_hex(token_json.as_bytes(), &str_g2)
+            .map_err(KgError::crypto)?;
+
+        let body = json!({
+            "plat": 1,
+            "userid": userid,
+            "p": p,
+            "params": params_enc,
+            "data": data,
+        });
+
+        let mut q = serde_json::Map::new();
+        q.insert("appid".into(), json!(1005u32));
+        q.insert("clientver".into(), json!(20489u32));
+        q.insert("clienttime".into(), json!(clienttime));
+        q.insert("mid".into(), json!(mid));
+        q.insert("dfid".into(), json!(dfid));
+        q.insert("uuid".into(), json!("-"));
+
+        let mut headers = std::collections::BTreeMap::new();
+        headers.insert("Content-Type".into(), "application/json".to_string());
+        headers.insert(
+            "User-Agent".into(),
+            "Android15-1070-20489-201-0-update_user_conf-wifi".to_string(),
+        );
+        headers.insert("KG-Rec".into(), "1".into());
+        headers.insert("KG-RC".into(), "1".into());
+
+        let cfg = RequestConfig {
+            url: "/userpreferservice/v1/update_user_conf".into(),
+            method: "POST".into(),
+            params: q,
+            data: Some(body),
+            clear_default_params: true,
             extra_headers: headers,
             ..Default::default()
         };
