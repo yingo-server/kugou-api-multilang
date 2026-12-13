@@ -95,70 +95,51 @@ spec/endpoints.json 中每个端点带 `verified` 标记（逐族 oracle 实测�
 
 
 
+
 ## API 可用性（真实状态）
 
-> 直接回答“是否全部 API 可用”：**217/246 端点有可调用模板（88%）**，不是全部。
+> 直接回答“是否全部 API 可用”：**221/246 端点可调用（89%）**，不是全部。
 
 | 类别 | 数量 | 说明 |
 |---|---|---|
-| 模板驱动可调用 | 217 | oracle 录制真实 module 构造出的请求，`client.call_endpoint(name, inputs)` 直接用 |
-| 未覆盖 | 29 | 云歌单 AES 协议族 / 第三方登录(QQ/微信) / 多步编排，需专门适配器 |
-| 经真实网关实测通过 | 6+ | search / rank / album_detail / audio_detail / 歌词两步链路 |
+| 模板驱动（`call_endpoint(name, inputs)`） | 217 | oracle 录制，参数名/路径自动映射，响应原样透传 |
+| 云歌单适配器（`playlist_*` 方法） | 4 | cloudlist AES 协议单独实现 |
+| 未覆盖 | 25 | 第三方登录 / 独立加密协议 / 多步编排，见下 |
+
+### 未覆盖的 25 个及原因
+
+| 端点 | 原因 |
+|---|---|
+| `discovery_card_recommend` | 多步编排/内部依赖 |
+| `discovery_card_single` | 多步编排/内部依赖 |
+| `import_playlist` | 多步编排/内部依赖 |
+| `listen_together_chat` | 多步编排/内部依赖 |
+| `listen_together_discovery` | 多步编排/内部依赖 |
+| `listen_together_music` | 多步编排/内部依赖 |
+| `listen_together_room` | 多步编排/内部依赖 |
+| `listen_together_study` | 多步编排/内部依赖 |
+| `login_openplat` | 第三方登录流程（非酷狗网关） |
+| `login_qq_qr_check` | 第三方登录流程（非酷狗网关） |
+| `login_qq_qr_create` | 第三方登录流程（非酷狗网关） |
+| `login_qr_create` | 第三方登录流程（非酷狗网关） |
+| `login_wx_check` | 第三方登录流程（非酷狗网关） |
+| `login_wx_create` | 第三方登录流程（非酷狗网关） |
+| `playlist_pic_upload` | 独立加密协议或严格参数校验 |
+| `user_batch_union_vipinfo` | 独立加密协议或严格参数校验 |
+| `user_batch_union_vipinfo_v1` | 独立加密协议或严格参数校验 |
+| `user_cloud_upload` | 独立加密协议或严格参数校验 |
+| `user_listen_report` | 独立加密协议或严格参数校验 |
+| `user_preference_update` | 独立加密协议或严格参数校验 |
+| `user_update` | 独立加密协议或严格参数校验 |
+| `user_update_avatar` | 独立加密协议或严格参数校验 |
+| `user_visitors` | 独立加密协议或严格参数校验 |
+| `youth_playhistory_get` | 独立加密协议或严格参数校验 |
+| `youth_playhistory_upload` | 独立加密协议或严格参数校验 |
 
 ### 模板方案
 
-原项目每个 module 有 **67 处参数重命名**、**195 端点带默认值**、**25 个带条件分支**——手写 246 个映射必错。
-改用 oracle 录制：NodeJS 原项目自己跑每个 module（mock HTTP），捕获真实构造的 `{url, method, params, data, headers}`，
-标记值还原为占位符 → `spec/requests.json`。
+原项目每个 module 有 67 处参数重命名、195 端点带默认值、25 个条件分支——手写映射必错。
+用 oracle 录制：NodeJS 原项目跑每个 module（mock HTTP），捕获真实请求 → 标记值还原占位符 → `spec/requests.json`。
+Rust 只填模板：**只映射参数名与调用路径，响应原样透传（raw）**。
 
-Rust 端只做模板填充：**只映射输入参数名与调用路径，响应原样透传（raw），不做任何加工**。
-
-### 未覆盖的 29 个（需专门实现）
-
-- `discovery_card_recommend`
-- `discovery_card_single`
-- `import_playlist`
-- `listen_together_chat`
-- `listen_together_discovery`
-- `listen_together_music`
-- `listen_together_room`
-- `listen_together_study`
-- `login_openplat`
-- `login_qq_qr_check`
-- `login_qq_qr_create`
-- `login_qr_create`
-- `login_wx_check`
-- `login_wx_create`
-- `playlist_pic`
-- `playlist_pic_upload`
-- `playlist_sort`
-- `playlist_tracks_sort`
-- `playlist_update`
-- `user_batch_union_vipinfo`
-- `user_batch_union_vipinfo_v1`
-- `user_cloud_upload`
-- `user_listen_report`
-- `user_preference_update`
-- `user_update`
-- `user_update_avatar`
-- `user_visitors`
-- `youth_playhistory_get`
-- `youth_playhistory_upload`
-
-
-## 跨语言接入（Rust 一份实现）
-
-| 语言 | 方式 | 示例 |
-|---|---|---|
-| JS/TS/Node/Deno/Bun | wasm 产物（CI artifact `kg-wasm-pkg`） | `node wasm-smoke/test.mjs <pkg目录>` |
-| Python | ctypes 加载 `libkg_ffi.so` | `examples/ffi/ctypes_demo.py` |
-| Go | cgo 链接 `libkg_ffi.a` | `examples/ffi/go/cgo_demo.go` |
-| C/C++ | 直接 include `kg_core.h` | `crates/kg-ffi/include/kg_core.h` |
-| Swift/Kotlin | C interop / JNI | 同一 C ABI |
-
-本机验证（不本地构建）：下载 CI artifact `kg-ffi-aarch64`，`apk add gcompat` 后
-`python3 examples/ffi/ctypes_demo.py libkg_ffi.so`，6 项黄金向量应全通过。
-
-## 参数速查
-
-全部端点的输入参数见 [`docs/ENDPOINTS.md`](docs/ENDPOINTS.md)（由录制自动生成）。
+参数速查见 [`docs/ENDPOINTS.md`](docs/ENDPOINTS.md)。
