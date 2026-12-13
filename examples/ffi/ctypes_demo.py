@@ -23,7 +23,7 @@ class KgResult(ctypes.Structure):
     _fields_ = [("value", ctypes.c_char_p), ("error", KgError)]
 
 
-lib.kg_string_free.argtypes = [ctypes.c_char_p]
+lib.kg_string_free.argtypes = [ctypes.c_void_p]
 lib.kg_md5_hex.restype = ctypes.c_void_p
 lib.kg_md5_hex.argtypes = [ctypes.c_char_p]
 lib.kg_calculate_mid.restype = ctypes.c_void_p

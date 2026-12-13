@@ -255,6 +255,16 @@ pub fn all_with_inputs() -> Vec<(String, Vec<String>)> {
     out
 }
 
+/// 工厂型端点的可用操作名
+pub fn operations(endpoint: &str) -> Vec<String> {
+    registry()
+        .get(endpoint)
+        .and_then(|m| m.get("operations"))
+        .and_then(|o| o.as_object())
+        .map(|o| o.keys().cloned().collect())
+        .unwrap_or_default()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -319,14 +329,4 @@ mod tests {
             Some("2B9F770516C05517A2EDD07AE0E39743")
         );
     }
-}
-
-/// 工厂型端点的可用操作名
-pub fn operations(endpoint: &str) -> Vec<String> {
-    registry()
-        .get(endpoint)
-        .and_then(|m| m.get("operations"))
-        .and_then(|o| o.as_object())
-        .map(|o| o.keys().cloned().collect())
-        .unwrap_or_default()
 }
