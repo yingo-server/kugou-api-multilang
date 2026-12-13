@@ -51,14 +51,36 @@ pub fn has_template(endpoint: &str) -> bool {
 
 /// 取端点模板
 pub fn template(endpoint: &str) -> Result<EndpointTemplate, KgError> {
+    template_with_operation(endpoint, None)
+}
+
+/// 取端点模板（工厂型端点按 operation 选择动作）
+pub fn template_with_operation(
+    endpoint: &str,
+    operation: Option<&str>,
+) -> Result<EndpointTemplate, KgError> {
     let meta = registry().get(endpoint).ok_or_else(|| {
         KgError::missing_param(&format!("端点 {endpoint} 无模板（录制失败或非 HTTP 端点）"))
     })?;
-    let call = meta
-        .get("calls")
-        .and_then(|c| c.as_array())
-        .and_then(|a| a.first())
-        .ok_or_else(|| KgError::bad_response(format!("{endpoint} 模板无调用记录")))?;
+
+    // 工厂型（createDomainHandler）：operations: { send: [calls], history: [...] }
+    let call = if let Some(ops) = meta.get("operations").and_then(|v| v.as_object()) {
+        // 选择 operation：显式指定 > 第一个
+        let chosen = operation
+            .and_then(|op| ops.get(op))
+            .or_else(|| ops.values().next());
+        chosen
+            .and_then(|c| c.as_array())
+            .and_then(|a| a.first())
+            .cloned()
+            .ok_or_else(|| KgError::bad_response(format!("{endpoint} 无可用 operation")))?
+    } else {
+        meta.get("calls")
+            .and_then(|c| c.as_array())
+            .and_then(|a| a.first())
+            .cloned()
+            .ok_or_else(|| KgError::bad_response(format!("{endpoint} 模板无调用记录")))?
+    };
 
     Ok(EndpointTemplate {
         name: endpoint.to_string(),
@@ -155,7 +177,9 @@ fn fill(tpl: &Value, inputs: &Map<String, Value>) -> Value {
 
 /// 用模板构造请求配置
 pub fn build_config(endpoint: &str, inputs: &Map<String, Value>) -> Result<RequestConfig, KgError> {
-    let tpl = template(endpoint)?;
+    // 工厂型端点：inputs.operation 选择动作
+    let op = inputs.get("operation").and_then(|v| v.as_str());
+    let tpl = template_with_operation(endpoint, op)?;
 
     let params = match &tpl.params {
         Some(Value::Null) | None => Map::new(),
@@ -274,6 +298,17 @@ mod tests {
     }
 
     #[test]
+    fn factory_endpoint_operations() {
+        let ops = operations("listen_together_chat");
+        assert!(ops.contains(&"send".to_string()), "ops: {ops:?}");
+        let mut inputs = Map::new();
+        inputs.insert("operation".into(), json!("history"));
+        inputs.insert("groupid".into(), json!("123"));
+        let cfg = build_config("listen_together_chat", &inputs).expect("history template");
+        assert!(cfg.url.contains("msg_history"), "url: {}", cfg.url);
+    }
+
+    #[test]
     fn song_url_template_preserves_hash() {
         let mut inputs = Map::new();
         inputs.insert("hash".into(), json!("2B9F770516C05517A2EDD07AE0E39743"));
@@ -284,4 +319,14 @@ mod tests {
             Some("2B9F770516C05517A2EDD07AE0E39743")
         );
     }
+}
+
+/// 工厂型端点的可用操作名
+pub fn operations(endpoint: &str) -> Vec<String> {
+    registry()
+        .get(endpoint)
+        .and_then(|m| m.get("operations"))
+        .and_then(|o| o.as_object())
+        .map(|o| o.keys().cloned().collect())
+        .unwrap_or_default()
 }

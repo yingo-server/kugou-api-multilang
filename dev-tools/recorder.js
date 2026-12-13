@@ -61,6 +61,19 @@ function templatize(value) {
 }
 
 async function main() {
+
+// 从 createDomainHandler({...}) 里提取操作名
+function collectOperations(src) {
+  const m = src.match(/createDomainHandler\(\{([\s\S]*?)\n\}\)/);
+  if (!m) return [];
+  const body = m[1];
+  const ops = [];
+  const re = /^  ([A-Za-z_]\w*): \{/gm;
+  let r;
+  while ((r = re.exec(body)) !== null) ops.push(r[1]);
+  return ops;
+}
+
 const results = {};
 const files = fs.readdirSync(MOD_DIR).filter((f) => f.endsWith('.js') && !f.startsWith('_'));
 
@@ -134,6 +147,39 @@ for (const file of files) {
     // 返回可解析的假响应：让 await 之后的第二次/级联调用也能被捕获
     return Promise.resolve({ status: 200, body: { status: 1, error_code: 0, data: {} }, cookie: [], headers: {} });
   };
+
+  // ---- 工厂模式（createDomainHandler）：逐 operation 录制 ----
+  const factoryOps = collectOperations(src);
+  if (factoryOps.length > 0) {
+    const operations = {};
+    let opOk = 0;
+    for (const op of factoryOps) {
+      calls.length = 0;
+      try {
+        const p2 = { ...params, operation: op };
+        const ret2 = mod(p2, mockAxios);
+        if (ret2 && typeof ret2.then === 'function') {
+          await Promise.race([ret2.catch(() => {}), new Promise((r) => setTimeout(r, 150))]);
+        } else {
+          await new Promise((r) => setTimeout(r, 5));
+        }
+        if (calls.length > 0) {
+          operations[op] = calls.slice();
+          opOk++;
+        }
+      } catch (e) {
+        // 忽略单个 op 失败
+      }
+    }
+    if (opOk > 0) {
+      results[name] = { inputs: [...keys, 'operation'], operations, branch: 'operations' };
+      ok++;
+      continue;
+    }
+    failures.push([name, 'factory: no operation captured']);
+    failed++;
+    continue;
+  }
 
   try {
     const ret = mod(params, mockAxios);

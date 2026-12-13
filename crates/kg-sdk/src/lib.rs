@@ -1695,6 +1695,11 @@ impl<'a> KgClient<'a> {
         self.inner.invoke_tpl(endpoint, inputs)
     }
 
+    /// 工厂型端点的可用操作名（如 listen_together_* 的 send/history 等）
+    pub fn endpoint_operations(endpoint: &str) -> Vec<String> {
+        kg_core::template::operations(endpoint)
+    }
+
     /// 列出有模板（可直接调用）的端点
     pub fn available_endpoints() -> Vec<String> {
         kg_core::template::available()

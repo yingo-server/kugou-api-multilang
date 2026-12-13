@@ -97,16 +97,18 @@ spec/endpoints.json 中每个端点带 `verified` 标记（逐族 oracle 实测�
 
 
 
+
 ## API 可用性（真实状态）
 
-> 是否全部可用：**223/246（90%）**，不是全部。
+> 是否全部可用：**228/246（92%）**，不是全部。
 
 | 类别 | 数量 |
 |---|---|
-| 模板驱动 `call_endpoint(name, inputs)` | 219 |
+| 模板驱动 `call_endpoint(name, inputs)` | 224 |
 | 云歌单适配器 `playlist_*` | 4 |
-| 未覆盖（第三方登录/独立协议/多步编排） | 23 |
+| 未覆盖 | 18 |
 
-未覆盖清单：`import_playlist`, `listen_together_chat`, `listen_together_discovery`, `listen_together_music`, `listen_together_room`, `listen_together_study`, `login_openplat`, `login_qq_qr_check`, `login_qq_qr_create`, `login_qr_create`, `login_wx_check`, `login_wx_create`, `playlist_pic_upload`, `user_batch_union_vipinfo`, `user_batch_union_vipinfo_v1`, `user_cloud_upload`, `user_listen_report`, `user_preference_update`, `user_update`, `user_update_avatar`, `user_visitors`, `youth_playhistory_get`, `youth_playhistory_upload`
+未覆盖：`import_playlist`, `login_openplat`, `login_qq_qr_check`, `login_qq_qr_create`, `login_qr_create`, `login_wx_check`, `login_wx_create`, `playlist_pic_upload`, `user_batch_union_vipinfo`, `user_batch_union_vipinfo_v1`, `user_cloud_upload`, `user_listen_report`, `user_preference_update`, `user_update`, `user_update_avatar`, `user_visitors`, `youth_playhistory_get`, `youth_playhistory_upload`
 
-模板只负责**参数名与调用路径映射**，响应原样透传。参数速查见 [`docs/ENDPOINTS.md`](docs/ENDPOINTS.md)。
+模板只映射**参数名与调用路径**，响应原样透传。工厂型端点用 `operation` 参数选择动作。
+参数速查：[`docs/ENDPOINTS.md`](docs/ENDPOINTS.md)。

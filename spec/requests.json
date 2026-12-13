@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T01:41:54.969Z",
+  "generated": "2026-12-13T01:54:53.705Z",
   "endpoints": {
     "ai_recommend": {
       "inputs": [
@@ -19,7 +19,7 @@
           "raw_data": {
             "platform": "ios",
             "clientver": 20489,
-            "clienttime": 1797126107588,
+            "clienttime": 1797126879022,
             "userid": {
               "__input": "userid"
             },
@@ -28,7 +28,7 @@
             "playlist_ver": 2,
             "area_code": 1,
             "appid": 1005,
-            "key": "fd48ce15574c001d0c98682eaf469f4d",
+            "key": "45b7834275eb6396a50f6db9b9544466",
             "mid": "MID",
             "recommend_source": [
               {
@@ -86,7 +86,7 @@
           "raw_params": null,
           "raw_data": {
             "appid": 1005,
-            "clienttime": 1797126107616,
+            "clienttime": 1797126879126,
             "clientver": 20489,
             "data": [
               {
@@ -101,7 +101,7 @@
             "fields": {
               "__input": "fields"
             },
-            "key": "7c47f40b65e53e375cd8275b10d789f4",
+            "key": "713342eab725e7f388298c8e5e63e072",
             "mid": "MID",
             "token": "TOKEN",
             "userid": 1
@@ -265,8 +265,8 @@
             "appid": 1005,
             "clientver": 20489,
             "mid": "MID",
-            "clienttime": 1797126107,
-            "key": "86ff4560de09ca6fd4f1aa95d0e46008",
+            "clienttime": 1797126879,
+            "key": "21577e9b49fe354de564931408b9dc02",
             "author_id": {
               "__input": "id"
             },
@@ -353,15 +353,15 @@
           "encrypt": "android",
           "clear_default_params": false,
           "raw_params": {
-            "clienttime": 1797126107
+            "clienttime": 1797126879
           },
           "raw_data": {
             "plat": 0,
             "userid": null,
             "singerid": null,
             "source": 7,
-            "p": "7a69ca1dd7efddf0bcbd41b187e4bb661fbc86fa3d64afb28e33327553e00131c9fb8357d0cdafb4079dd45514a3b185082464adfb9589f12b5fdc8b136d93bdaef6c15402e18309f127e90e0e1c9f29497ae690f052be103c5e738fe43559bdeaef09577062b11d21f862dbb1a754d1802ec5b59363b33c714de6e50e967c1e",
-            "params": "97bf567e58e96f27ff6e80dbe46a702ddeaa028424bcf40561cc4fa5e55cfc42ab073c1584a745fb191c5d131c3376f9"
+            "p": "18ea874288b716144ba63795ce3c05ef0fbd5110254fb5e2995e143ca361b482b8f72604e59f6e6f929bee49a8d5d07407b0dcf634229063c064ab09a0ed03d3c048411938f09326178ade8abd2f99bc2ab3f7cacb42c10553eb9d0353914ba4a90a7fd84a506d258ca9291937e3754bafd7203819bd2e2b9df2c2c58f3b999f",
+            "params": "65a05e35b85a871be50976611bd48b2fecb12816c5122c11b18d0353df8d0acf6bf568cc23ebd1d8506026ce48f4827a"
           }
         }
       ],
@@ -480,8 +480,8 @@
               "__input": "id"
             },
             "source": 7,
-            "p": "092ce629208389c2d0b1ddcda7dad7c3496e7e16d8206b6d34d7af0cbcd51e33121983ed6fe8ce32ed4e6b677412f398343cedc0457d5d7b684d20115074c40af405110fbf910dc6d000e895d084c068ae62b581ca9da31376f14c703e107013254e8dedbd98349906902fa9cef4a24cd3449d270416fde82f5090a7aad4a958",
-            "params": "539e0940769555e2e50d766c2c8a85afdb5a8d6153f27caf34730bf098eccc344d699639932be24260564002b8dd0c9c26994d1fcc7de9eba912db04c3725f5a"
+            "p": "0ca366be817a87617b38d100a6993d37b317d0b523bf1215c54adc2e9e181b5a6b40d2734531a269b22f570b997847b069dfd2f423f58b7c1b0dd5ede9f9083c503c112aa969c24b0e4800692bc5a20ba9779f0e33706181b336b4a79a8b7aa99e4d35dee3db76295a6cb393a07a005b6212ed0b02487bf7fb6f372795da9fdf",
+            "params": "034d0a5b12719a9638b6b725656d202d9c60880c6cb2f82bec063f2459dc3957ab663886a8a0ac8e6302e9e9df24cb4940a360a4531f88a397d57448c1e5ca12"
           }
         }
       ],
@@ -536,7 +536,7 @@
           "raw_params": null,
           "raw_data": {
             "appid": 1005,
-            "clienttime": 1797126107850,
+            "clienttime": 1797126879790,
             "clientver": 20489,
             "data": [
               {
@@ -547,7 +547,7 @@
               }
             ],
             "dfid": "DFID",
-            "key": "9bbce700241e97def0a722773fa4aafb",
+            "key": "2b364b128741b65366e87ce22e6f9b95",
             "mid": "MID",
             "token": "TOKEN",
             "userid": 1
@@ -641,7 +641,7 @@
           "encrypt": "android",
           "clear_default_params": false,
           "raw_params": {
-            "fpid": 1797126107880,
+            "fpid": 1797126879880,
             "area_code": 1,
             "include_unpublish": 1,
             "useid": {
@@ -730,12 +730,12 @@
                   "__input": "hash"
                 },
                 "v": {
-                  "__interpolate": "{\"n\":\"{name\",\"m\":\"1\",\"t\":\"1797126107\"}"
+                  "__interpolate": "{\"n\":\"{name\",\"m\":\"1\",\"t\":\"1797126879\"}"
                 }
               }
             ],
             "action": "delete",
-            "p": "5e5f17068100298700deed5903c99a8e639b934cad9de317e2756ae00368a16871d592a89c577d599e39e173fca6d8ec97b3df56fa56867d02d33c07157363f342c49f65626b9b26fdd5879b486085edfad9961a75ed7fd19b48c807492a42a3ffbd47fa49683894a87ec9b286575df0f1dba304ba789188ed4692c19d7b6090"
+            "p": "827c18097e40412f164bc26843a43641044bfd58f2e292b1064143eb4f791b76ff962b73eeec4f2e3a38c4acfcc2479a6b379bb7d84ae3e4f4de5a4e2edcea3d2d94387c51c6c0769d35a580fc20a91f798cc90babbd4cae9a28404ee5b35602cd974f3f4560498b74e0ca3e9247a4d1bf99a7efc5958c09f9e96cfa6764799a"
           }
         }
       ],
@@ -765,7 +765,7 @@
             "userid": null,
             "source": null,
             "label": "song",
-            "p": "5e5f17068100298700deed5903c99a8e639b934cad9de317e2756ae00368a16871d592a89c577d599e39e173fca6d8ec97b3df56fa56867d02d33c07157363f342c49f65626b9b26fdd5879b486085edfad9961a75ed7fd19b48c807492a42a3ffbd47fa49683894a87ec9b286575df0f1dba304ba789188ed4692c19d7b6090",
+            "p": "827c18097e40412f164bc26843a43641044bfd58f2e292b1064143eb4f791b76ff962b73eeec4f2e3a38c4acfcc2479a6b379bb7d84ae3e4f4de5a4e2edcea3d2d94387c51c6c0769d35a580fc20a91f798cc90babbd4cae9a28404ee5b35602cd974f3f4560498b74e0ca3e9247a4d1bf99a7efc5958c09f9e96cfa6764799a",
             "page": 1,
             "pagesize": 1
           }
@@ -809,9 +809,9 @@
               "userid": 1,
               "appid": 1005,
               "playlist_ver": 2,
-              "clienttime": 1797126107952,
+              "clienttime": 1797126880020,
               "mid": "MID",
-              "new_sync_point": 1797126107952,
+              "new_sync_point": 1797126880020,
               "module_id": 1,
               "action": "login",
               "vip_type": {
@@ -831,7 +831,7 @@
                 "__input": "mode"
               },
               "active_swtich": "on",
-              "key": "666353f786a119e86cfb01ba45d65989"
+              "key": "9d26b20e5cdc52e3f77840818463e256"
             }
           }
         }
@@ -935,8 +935,8 @@
             "appid": 1005,
             "clientver": 20489,
             "mid": "MID",
-            "clienttime": 1797126108,
-            "key": "69fc16f63be7bdc9cf4167265a10a48e",
+            "clienttime": 1797126880,
+            "key": "aecb4a86f2423f40f27e566f3c9fce89",
             "uuid": "-",
             "dfid": "DFID"
           },
@@ -1059,8 +1059,8 @@
             "appid": 1005,
             "clientver": 20489,
             "mid": "MID",
-            "clienttime": 1797126108,
-            "key": "8f06032f6a35a01bedb80d9d8b01f7dd",
+            "clienttime": 1797126880,
+            "key": "702ae8701d0e6f55b9f5db693461781e",
             "uuid": "-",
             "dfid": "DFID",
             "content": {
@@ -1179,8 +1179,8 @@
             "appid": 1005,
             "clientver": 20489,
             "mid": "MID",
-            "clienttime": 1797126108,
-            "key": "8f06032f6a35a01bedb80d9d8b01f7dd",
+            "clienttime": 1797126880,
+            "key": "702ae8701d0e6f55b9f5db693461781e",
             "uuid": "-",
             "dfid": "DFID"
           },
@@ -1255,8 +1255,8 @@
             "appid": 1005,
             "clientver": 20489,
             "mid": "MID",
-            "clienttime": 1797126108,
-            "key": "fe1c6c0f3953a8c4d2bc2e45e6300c85",
+            "clienttime": 1797126880,
+            "key": "25387c63654cbed8e62d1268790e8da3",
             "uuid": "-",
             "dfid": "DFID"
           },
@@ -1341,8 +1341,8 @@
             "appid": 1005,
             "clientver": 20489,
             "mid": "MID",
-            "clienttime": 1797126108,
-            "key": "69fc16f63be7bdc9cf4167265a10a48e",
+            "clienttime": 1797126880,
+            "key": "aecb4a86f2423f40f27e566f3c9fce89",
             "uuid": "-",
             "dfid": "DFID"
           },
@@ -1378,17 +1378,17 @@
             "dfid": "DFID",
             "appid": "3116",
             "clientver": "11621",
-            "clienttime": "1797126108",
+            "clienttime": "1797126880",
             "bi_index": {
               "__input": "bi_index"
             },
             "label": {
               "__input": "label"
             },
-            "signature": "f0744271285bfabfd3b1a1e57215e042"
+            "signature": "303fb51c676bca8aeb9b9e3966c49a28"
           },
           "raw_data": {
-            "__interpolate": "{\"uuid\":\"-\",\"platform\":\"android\",\"clientver\":11621,\"dfid\":\"dfid\",\"clienttime\":1797126108,\"vip_flags\":3,\"action\":\"login\",\"userid\":1,\"vip_type\":6,\"playlist_ver\":2,\"area_code\":\"1\",\"u_info\":\"{u_info\",\"appid\":\"3116\",\"mid\":\"mid\",\"m_type\":1}"
+            "__interpolate": "{\"uuid\":\"-\",\"platform\":\"android\",\"clientver\":11621,\"dfid\":\"dfid\",\"clienttime\":1797126880,\"vip_flags\":3,\"action\":\"login\",\"userid\":1,\"vip_type\":6,\"playlist_ver\":2,\"area_code\":\"1\",\"u_info\":\"{u_info\",\"appid\":\"3116\",\"mid\":\"mid\",\"m_type\":1}"
           }
         }
       ],
@@ -1415,10 +1415,10 @@
             "dfid": "DFID",
             "appid": "3116",
             "clientver": "11621",
-            "clienttime": "1797126108",
+            "clienttime": "1797126880",
             "module_id": "1",
             "card_id": "3105",
-            "signature": "723b420f3758f9488d28e9ed8eb9285c"
+            "signature": "a4a4a300111c2c3e9a845ea9afc2df41"
           },
           "raw_data": null
         }
@@ -1448,10 +1448,10 @@
             "dfid": "DFID",
             "appid": "3116",
             "clientver": "11621",
-            "clienttime": "1797126108",
+            "clienttime": "1797126880",
             "module_id": "1",
             "card_id": "3105",
-            "signature": "26b730a9b6e0c02e44cd7ede73b96830"
+            "signature": "8e497065a2e0137e85a243ab1a1aeb5a"
           },
           "raw_data": {
             "album_playlist": []
@@ -1491,17 +1491,17 @@
             "uuid": "-",
             "appid": "3116",
             "clientver": "11621",
-            "clienttime": 1797126108,
+            "clienttime": 1797126880,
             "token": "TOKEN",
             "userid": "1",
             "card_size": "3",
             "card_rank": "3001",
-            "signature": "f65cfc72edb9798018c547ca0210bfff"
+            "signature": "464e30858a869c1901c9303afb2903d5"
           },
           "raw_data": {
             "requests": [
               {
-                "url": "https://gateway.kugou.com/youth/v1/song/single_card_recommend?area_code=1&mid=MID&userid=1&uuid=-&platform=android&token=TOKEN&dfid=DFID&appid=3116&clientver=11621&clienttime=1797126108&ver=v2&module_id=1&card_id=3001&pagesize=30&signature=97dc5c5cfa21fc067f5bc4af7fb57d0b",
+                "url": "https://gateway.kugou.com/youth/v1/song/single_card_recommend?area_code=1&mid=MID&userid=1&uuid=-&platform=android&token=TOKEN&dfid=DFID&appid=3116&clientver=11621&clienttime=1797126880&ver=v2&module_id=1&card_id=3001&pagesize=30&signature=8a52e1e7a254a8e144cd751a03684cf8",
                 "body": {
                   "__interpolate": "{\"source_mixsong\":\"{source_mixsong\",\"tagid\":\"{tagid\",\"u_info\":\"{u_info\"}"
                 },
@@ -1546,12 +1546,12 @@
             "dfid": "DFID",
             "appid": "3116",
             "clientver": "11621",
-            "clienttime": "1797126108",
+            "clienttime": "1797126880",
             "ver": "v2",
             "module_id": "1",
             "card_id": "3001",
             "pagesize": "1",
-            "signature": "8334594affc6c2474ae3673e149d27fd"
+            "signature": "c011d95c049bf22124115624b9947bf5"
           },
           "raw_data": {
             "__interpolate": "{\"source_mixsong\":\"{source_mixsong\",\"tagid\":\"{tagid\",\"u_info\":\"{u_info\"}"
@@ -1585,10 +1585,10 @@
             "dfid": "DFID",
             "appid": "3116",
             "clientver": "11621",
-            "clienttime": "1797126108",
+            "clienttime": "1797126880",
             "ver": "v2",
             "module_id": "1",
-            "signature": "9dfc2764c591fca6b9d3db45c4981ea5"
+            "signature": "886a5c7ff1886f83c8f81cdb850f8da9"
           },
           "raw_data": {
             "__interpolate": "{\"source_mixsong\":\"{source_mixsong\",\"tagid\":\"{tagid\",\"u_info\":\"{u_info\"}"
@@ -1926,13 +1926,13 @@
           "raw_params": null,
           "raw_data": {
             "kguid": 1,
-            "clienttime": 1797126108497,
+            "clienttime": 1797126881055,
             "mid": "MID",
             "platform": "android",
             "clientver": 20489,
             "uid": 1,
             "get_tracker": 1,
-            "key": "3dc88bee77495506c7e31bd47ba4df91",
+            "key": "f0d0a012e2fcd1c7f36eb9d2b92b9a9b",
             "appid": 1005
           }
         }
@@ -1958,7 +1958,7 @@
           "raw_params": null,
           "raw_data": {
             "appid": 1005,
-            "clienttime": 1797126108513,
+            "clienttime": 1797126881092,
             "clientver": 20489,
             "data": [
               {
@@ -1970,7 +1970,7 @@
               }
             ],
             "dfid": "DFID",
-            "key": "a9fa9a51f16b5114b5a563edf310984f",
+            "key": "b53f5c216d1ab981a5a707751bdc575d",
             "mid": "MID",
             "userid": 1,
             "token": "TOKEN"
@@ -1996,9 +1996,9 @@
           "raw_data": {
             "appid": 1005,
             "clientver": 20489,
-            "clienttime": 1797126108531,
+            "clienttime": 1797126881108,
             "mid": "MID",
-            "key": "8d536b49755b9dd3ea35ec17f29091e3",
+            "key": "c30004a285bc845d9f82e9d793031061",
             "rcmdsongcount": 1,
             "level": 0,
             "area_code": 1,
@@ -2033,7 +2033,7 @@
           "raw_data": {
             "appid": 1005,
             "area_code": 1,
-            "clienttime": 1797126108546,
+            "clienttime": 1797126881120,
             "clientver": 20489,
             "data": [
               {
@@ -2053,7 +2053,7 @@
               }
             ],
             "get_tracker": 1,
-            "key": "03da07c62d2c297aa4224959d7cf4258",
+            "key": "c846cdec7b613e5f86c054ae639dd7d4",
             "mid": "MID",
             "uid": 1
           }
@@ -2081,7 +2081,7 @@
             "req_src": "collection",
             "earphone_vip": 1,
             "sound_ver": 2,
-            "key": "01f879251b024af6b48f92ead04337b5",
+            "key": "256453aaa56a3c34345951b7a20ac02e",
             "page": 1,
             "pagesize": 1
           },
@@ -2478,6 +2478,738 @@
       ],
       "branch": "single"
     },
+    "listen_together_chat": {
+      "inputs": [
+        "operation"
+      ],
+      "operations": {
+        "send": [
+          {
+            "url": "/rmservice/v1/group/chat",
+            "method": "POST",
+            "base_url": "https://gateway.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": null,
+            "raw_data": {
+              "userid": 1,
+              "token": "TOKEN",
+              "biz": "1000",
+              "groupid": "",
+              "message": {
+                "msgtype": 801,
+                "nickname": "",
+                "img": "",
+                "alert": ""
+              }
+            }
+          }
+        ],
+        "history": [
+          {
+            "url": "/rmservice/v1/group/msg_history",
+            "method": "POST",
+            "base_url": "https://gateway.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": null,
+            "raw_data": {
+              "userid": 1,
+              "token": "TOKEN",
+              "biz": "1000",
+              "groupid": "",
+              "maxid": "0",
+              "pagesize": "20"
+            }
+          }
+        ]
+      },
+      "branch": "operations"
+    },
+    "listen_together_discovery": {
+      "inputs": [
+        "operation"
+      ],
+      "operations": {
+        "channel_search": [
+          {
+            "url": "/v1/search/channel",
+            "method": "GET",
+            "base_url": "https://youth.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "keyword": "",
+              "page": 1,
+              "position": 1
+            },
+            "raw_data": null
+          }
+        ],
+        "kugroup_square": [
+          {
+            "url": "/v1/kugroup/square",
+            "method": "GET",
+            "base_url": "https://youth.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "page": 1,
+              "pagesize": 20,
+              "order_type": 1
+            },
+            "raw_data": null
+          }
+        ],
+        "genting_square": [
+          {
+            "url": "/v1/genting/square",
+            "method": "GET",
+            "base_url": "https://youth.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "page": 1,
+              "pagesize": 20,
+              "order_type": 1
+            },
+            "raw_data": null
+          }
+        ],
+        "kugroup_streamers": [
+          {
+            "url": "/v1/kugroup/get_streamer_list",
+            "method": "GET",
+            "base_url": "https://youth.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "longitude": 0,
+              "latitude": 0
+            },
+            "raw_data": null
+          }
+        ],
+        "genting_streamers": [
+          {
+            "url": "/v1/genting/get_streamer_list",
+            "method": "GET",
+            "base_url": "https://youth.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "page": 1,
+              "pagesize": 20
+            },
+            "raw_data": null
+          }
+        ],
+        "recent_rooms": [
+          {
+            "url": "/v3/user/recent_room_dynamic",
+            "method": "GET",
+            "base_url": "https://youth.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {},
+            "raw_data": null
+          }
+        ],
+        "privilege": [
+          {
+            "url": "/v1/privilege/operate",
+            "method": "GET",
+            "base_url": "https://youth.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "event_type": 4
+            },
+            "raw_data": null
+          }
+        ],
+        "genting_recommend": [
+          {
+            "url": "/v1/genting/recommend",
+            "method": "POST",
+            "base_url": "https://concepts.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "page": 1,
+              "pagesize": 20,
+              "room_biz": 1006
+            },
+            "raw_data": {}
+          }
+        ]
+      },
+      "branch": "operations"
+    },
+    "listen_together_music": {
+      "inputs": [
+        "operation"
+      ],
+      "operations": {
+        "history": [
+          {
+            "url": "/youth/v1/genting/history",
+            "method": "GET",
+            "base_url": "https://gateway.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "last_id": 0
+            },
+            "raw_data": null
+          }
+        ],
+        "list": [
+          {
+            "url": "/youth/v2/genting/recommend",
+            "method": "POST",
+            "base_url": "https://gateway.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "page": 0,
+              "pagesize": 20,
+              "loop_pick": 0,
+              "tags": "",
+              "room_biz": "1009"
+            },
+            "raw_data": {
+              "data": []
+            }
+          }
+        ],
+        "detail": [
+          {
+            "url": "/youth/v1/genting/get_musicroom_info",
+            "method": "GET",
+            "base_url": "https://gateway.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "roomid": "",
+              "biz": "1009"
+            },
+            "raw_data": null
+          }
+        ],
+        "members": [
+          {
+            "url": "/youth/v1/genting/get_musicroom_member",
+            "method": "GET",
+            "base_url": "https://gateway.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "roomid": "",
+              "page": 1,
+              "pagesize": 100,
+              "apiver": "3"
+            },
+            "raw_data": null
+          }
+        ],
+        "initialize": [
+          {
+            "url": "/youth/v1/genting/init_musicroom",
+            "method": "POST",
+            "base_url": "https://gateway.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "roomid": ""
+            },
+            "raw_data": {
+              "sendall": 1,
+              "audios": []
+            }
+          }
+        ],
+        "sync_player": [
+          {
+            "url": "/youth/v1/genting/music_sync_player",
+            "method": "POST",
+            "base_url": "https://gateway.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "roomid": "",
+              "frm": 2
+            },
+            "raw_data": {}
+          }
+        ],
+        "playback_url": [
+          {
+            "url": "/youth/v1/genting/music_reqcmd",
+            "method": "POST",
+            "base_url": "https://gateway.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "page_id": 147780134,
+              "ppage_id": "356753938"
+            },
+            "raw_data": {
+              "userid": 1,
+              "token": "TOKEN",
+              "roomid": "",
+              "audio": {
+                "hash": "",
+                "mixsongid": ""
+              }
+            }
+          }
+        ],
+        "switch_song": [
+          {
+            "url": "/youth/v1/genting/music_sw",
+            "method": "POST",
+            "base_url": "https://gateway.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "roomid": ""
+            },
+            "raw_data": {
+              "act_type": 1,
+              "list_version": "",
+              "is_auto": "0",
+              "audio": {
+                "hash": "",
+                "mixsongid": ""
+              }
+            }
+          }
+        ],
+        "player_operation": [
+          {
+            "url": "/youth/v1/genting/music_player_opr",
+            "method": "POST",
+            "base_url": "https://gateway.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "roomid": ""
+            },
+            "raw_data": {
+              "action": 3,
+              "pause": "2"
+            }
+          }
+        ],
+        "playlist": [
+          {
+            "url": "/youth/v1/genting/music_fetch_list",
+            "method": "POST",
+            "base_url": "https://gateway.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "roomid": ""
+            },
+            "raw_data": {
+              "pagesize": 50
+            }
+          }
+        ],
+        "recent_playlist": [
+          {
+            "url": "/youth/v1/genting/music_recent_list",
+            "method": "POST",
+            "base_url": "https://gateway.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "roomid": ""
+            },
+            "raw_data": null
+          }
+        ],
+        "order_song": [
+          {
+            "url": "/youth/v1/genting/order_song",
+            "method": "POST",
+            "base_url": "https://gateway.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "roomid": ""
+            },
+            "raw_data": {
+              "mixsongid": "",
+              "hash": ""
+            }
+          }
+        ],
+        "song_order_list": [
+          {
+            "url": "/youth/v1/genting/song_order_list",
+            "method": "GET",
+            "base_url": "https://gateway.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "roomid": ""
+            },
+            "raw_data": null
+          }
+        ],
+        "remove_song": [
+          {
+            "url": "/youth/v1/genting/remove_song",
+            "method": "POST",
+            "base_url": "https://gateway.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "roomid": ""
+            },
+            "raw_data": {
+              "mixsongid": "",
+              "hash": "",
+              "order_userid": ""
+            }
+          }
+        ],
+        "music_add": [
+          {
+            "url": "/youth/v1/genting/music_add",
+            "method": "POST",
+            "base_url": "https://gateway.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "roomid": ""
+            },
+            "raw_data": {
+              "action": 4,
+              "list_version": "",
+              "sendall": 1,
+              "audios": []
+            }
+          }
+        ]
+      },
+      "branch": "operations"
+    },
+    "listen_together_room": {
+      "inputs": [
+        "operation"
+      ],
+      "operations": {
+        "create": [
+          {
+            "url": "/rmservice/v1/group/create",
+            "method": "POST",
+            "base_url": "https://gateway.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": null,
+            "raw_data": {
+              "userid": 1,
+              "token": "TOKEN",
+              "biz": "1000",
+              "pass_through_data": {
+                "room_privacy": 3,
+                "cp_notice": 1
+              },
+              "biz_defined_data": [
+                {
+                  "key": "lyric_switch",
+                  "value": 1
+                }
+              ]
+            }
+          }
+        ],
+        "join": [
+          {
+            "url": "/rmservice/v1/group/join",
+            "method": "POST",
+            "base_url": "https://gateway.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": null,
+            "raw_data": {
+              "userid": 1,
+              "token": "TOKEN",
+              "biz": "1000",
+              "groupid": "",
+              "pass_through_data": {
+                "cp_notice": 1
+              }
+            }
+          }
+        ],
+        "state": [
+          {
+            "url": "/rmservice/v1/group/info",
+            "method": "POST",
+            "base_url": "https://gateway.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "biz": "1000"
+            },
+            "raw_data": {
+              "groupid": ""
+            }
+          }
+        ],
+        "update_chat": [
+          {
+            "url": "/rmservice/v1/group/update_info",
+            "method": "POST",
+            "base_url": "https://gateway.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": null,
+            "raw_data": {
+              "groupid": "",
+              "biz": "1009",
+              "switch": {
+                "chat": 2
+              }
+            }
+          }
+        ],
+        "check_minor": [
+          {
+            "url": "/v1/risk/check_minor",
+            "method": "GET",
+            "base_url": "https://youth.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {},
+            "raw_data": null
+          }
+        ]
+      },
+      "branch": "operations"
+    },
+    "listen_together_study": {
+      "inputs": [
+        "operation"
+      ],
+      "operations": {
+        "created_rooms": [
+          {
+            "url": "/v1/study/user_create_room_list",
+            "method": "GET",
+            "base_url": "https://youth.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {},
+            "raw_data": null
+          }
+        ],
+        "delete_created_room": [
+          {
+            "url": "/youth/v1/room/delete_room",
+            "method": "DELETE",
+            "base_url": "https://gateway.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "global_collection_id": "",
+              "roomid": ""
+            },
+            "raw_data": null
+          }
+        ],
+        "list": [
+          {
+            "url": "/v1/room/get_room_list_by_tag",
+            "method": "GET",
+            "base_url": "https://youth.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "page": 1,
+              "pagesize": 20,
+              "sort": 0,
+              "page_id": 191708212,
+              "ppage_id": "356753938",
+              "tag_id": ""
+            },
+            "raw_data": null
+          }
+        ],
+        "detail": [
+          {
+            "url": "/v1/room/get_room_detail",
+            "method": "GET",
+            "base_url": "https://youth.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "room_id": ""
+            },
+            "raw_data": null
+          }
+        ],
+        "members": [
+          {
+            "url": "/v1/room/get_member_list",
+            "method": "GET",
+            "base_url": "https://youth.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "room_id": "",
+              "page": 1,
+              "pagesize": 20,
+              "member_type": 1
+            },
+            "raw_data": null
+          }
+        ],
+        "configure": [
+          {
+            "url": "/v1/user/make_room",
+            "method": "POST",
+            "base_url": "https://youth.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "page_id": 711586122,
+              "ppage_id": "356753938",
+              "type": 1
+            },
+            "raw_data": {
+              "room_id": "",
+              "room_name": "",
+              "global_collection_id": "",
+              "room_notice": "",
+              "allow_chat": 1,
+              "room_tag": "2",
+              "music_type": 1
+            }
+          }
+        ],
+        "sync_player": [
+          {
+            "url": "/v1/music/sync_player",
+            "method": "POST",
+            "base_url": "https://youth.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "page_id": 711586122,
+              "ppage_id": "356753938"
+            },
+            "raw_data": {
+              "roomid": "",
+              "frm": 2,
+              "userid": 1,
+              "token": "TOKEN"
+            }
+          }
+        ],
+        "playlist": [
+          {
+            "url": "/v1/music/fetch_list",
+            "method": "POST",
+            "base_url": "https://youth.kugou.com",
+            "x_router": null,
+            "kg_tid": null,
+            "encrypt": "android",
+            "clear_default_params": false,
+            "raw_params": {
+              "page_id": 711586122,
+              "ppage_id": "356753938"
+            },
+            "raw_data": {
+              "roomid": "",
+              "frm": 2,
+              "pagesize": 50,
+              "userid": 1,
+              "token": "TOKEN"
+            }
+          }
+        ]
+      },
+      "branch": "operations"
+    },
     "login": {
       "inputs": [
         "password",
@@ -2497,7 +3229,7 @@
           "raw_data": {
             "plat": 1,
             "support_multi": 1,
-            "clienttime_ms": 1797126108831,
+            "clienttime_ms": 1797126882387,
             "t1": "562a6f12a6e803453647d16a08f5f0c2ff7eee692cba2ab74cc4c8ab47fc467561a7c6b586ce7dc46a63613b246737c03a1dc8f8d162d8ce1d2c71893d19f1d4b797685a4c6d3d81341cbde65e488c4829a9b4d42ef2df470eb102979fa5adcdd9b4eecfea8b909ff7599abeb49867640f10c3c70fc444effca9d15db44a9a6c907731e2bb0f22cd9b3536380169995693e5f0e2424e3378097d3813186e3fe96bbe7023808a0981b4e2b6135a76faac",
             "t2": "31c4daf4cf480169ccea1cb7d4a209295865a9d2b788510301694db229b87807469ea0d41b4d4b9173c2151da7294aeebfc9738df154bbdf11a4e117bb5dff6a3af8ce5ce333e681c1f29a44038f27567d58992eb81283e080778ac77db1400fdf49b7cf7e26be2e5af4da7830cc3be4",
             "t3": "MCwwLDAsMCwwLDAsMCwwLDA=",
@@ -2505,8 +3237,8 @@
             "username": {
               "__input": "username"
             },
-            "params": "b3f08ee36302c34cbe4698f08a62b7eecc7c0a9dba2c7a1c96b856af8f7c80fd6909baa25f176527b271e83e51ff2dd66266afe47644af2f5bd03a6dbceff64f19624e1c25b328f600642c0e10a687c2",
-            "pk": "18C2C0A74EC440C012B17A7AC7DDA9D9E1368F10EEAA8AA4F3F9FF2702DD9E0E1E371A4DD376A084D34EF3D0FE5F571E6A19F308FB38D18897FEC2050ACAE81FA55C7FC26C4CC4D6B9904507A4D1599003BC62B7490DC70EC7393657E8FA3F4371A22937E30414FE0AF2E757526531B0442EC618467173425895FF91E4CF2493"
+            "params": "238f0ceabf6ad72d084d953a19cc27d634e8a162708694188d3a87d1961243205ac20ab7775c7436ab626c3e6abfdf9f5959a3a67cc1fede738234dcae4e4b70395559784b3ca54a07a3405b1477afe2",
+            "pk": "05EF2B1117642CF52A935170F37E2B975605049F62E82F0F0ED1F1D20AE7634887118EDB710B6A3B6E30AFFB5948EB8AEDB0AB3673284887AC75FEEE4BAB1375A3098C0042FD89F4575D0A25D5C45A0C6C053B3CE8C8EA3F2EE2056C88EA0A75914DA2529852F403731F4F46BBC605509594EF3FCF5C399AED23F2B5D6E1B80A"
           }
         }
       ],
@@ -2533,11 +3265,11 @@
             "support_multi": 1,
             "t1": 0,
             "t2": 0,
-            "clienttime_ms": 1797126108861,
+            "clienttime_ms": 1797126882606,
             "mobile": "__*****b",
-            "key": "5cdbfb066a60d86dbceaa39eae727777",
-            "pk": "8DE9F335576E6FFD9B31780E994F15DC55CDA9577BA95F6C11D6496A4C20EE96DF4E4BFDBDF86CDA9FA43057073BE12D5873B0AC02B6BA3981CCA288E230D2E60EE8823412AB3585EFB82A02C9760B8DF79B629BF7AFC3C118EB61873EE6866BBA8AE718329C5144AF0F6A66294E9E46F4AC069BF0EE9D68DC37ACA7223EAB61",
-            "params": "84223d22c5855937d7c9ff059b0954c348a1f235d93d554c4448f18f2d624c9f771254867d4b2d75f4284d5c538fcab7c496063ffd8deb568808ff503a533970",
+            "key": "0fc20d38844dc674666d045b57a26f3a",
+            "pk": "5CB1BEB39047568ED1FBB7E5384705C4C59BBDFD9BAF77E88FB6D42C70212B6233A1C0A24F44B99E2ECCC9ABC02FEA3DBF9512D179CE6DDFA7C5F060DDDBC6774B1D0A63DA2AB2F1EC50E2155924AE3D26D5190396C80E579007E8E9537E13276625BF44ECF4A9E829404E869E59948746A6D5D59A652D3CA5844524DCED58F3",
+            "params": "5a34a6527ac3851ee7196ee824c87b0209262595fe399407d4142e7f4b4f2a2ecb5173504e9084a334663dc7b9f71fc28200c0033cf6337aae2c9329967f3ca6",
             "userid": {
               "__input": "userid"
             },
@@ -2567,9 +3299,9 @@
             "userid": {
               "__input": "userid"
             },
-            "clienttime_ms": 1797126108884,
-            "pk": "BE3D9942E383022E08F17F7395006B4CA3CDDFDA8CF06E179366C81D5319EEE8887BA45CD9097E6E2CE8AA25351A06D821735512AFC85E6C948D498CFE2C6F3062E69F0C342A91E4C8067751AB3328287C648944617F3BBFB3AD517E31A7855BD601EB8443BF35E33BF7FF275BEBDFD1D2345C9CF1A4580D9A341C546348C315",
-            "params": "a3774b31ff22f5d9dcdbe0f7fcd2178252b8a8377df4edaeaa3232dede512c3a"
+            "clienttime_ms": 1797126882681,
+            "pk": "08843079296DAB06EA97E991B4FCCEAE02E480572D2C7D285CA368237284A3BB5656C5ED87102523E2467CF4A791D26F990DBC17AAFE239207E82CC7607CEE52BBDA4B7B346FC99371035B4D95CA38D9D58A4BEE4155B61730F514E98C9A167B726391CF5BB8C833FE5D90BD336C05727BDCE5011E769E9688DD05D97444EC3C",
+            "params": "384ec55bc6f5fa074639f854d600a6ef8c6ccae69dd7783bf937ff213b54ca20"
           }
         }
       ],
@@ -2599,7 +3331,7 @@
           "raw_params": {
             "appid": 1005,
             "clientver": 20489,
-            "clienttime": 1797126108926,
+            "clienttime": 1797126883548,
             "mid": "MID",
             "uuid": {
               "__input": "uuid"
@@ -2623,7 +3355,7 @@
             "t_clientver": {
               "__input": "t_clientver"
             },
-            "signature": "8dcda4aa0795eeaf6e9827edb1e9d7c7"
+            "signature": "ba5e5d2eb4c7fce1fe4c4542867d789b"
           },
           "raw_data": null
         }
@@ -2649,7 +3381,7 @@
             "dev": "DEV",
             "force_login": 1,
             "partnerid": 1,
-            "clienttime_ms": 1797126109495,
+            "clienttime_ms": 1797126886842,
             "t1": 0,
             "t2": 0,
             "t3": "MCwwLDAsMCwwLDAsMCwwLDA=",
@@ -2657,8 +3389,8 @@
             "openid": {
               "__input": "openid"
             },
-            "params": "058ce34f14fcd13153e8e4165757aecfb5aa46dced6fde8b34aa24368cf8e9c6e3c8b8641ab3d902702f19802c8e595d",
-            "pk": "632DB7EC8EC47ED3704B4F20E8525C3EE6C8C60B969C4792C95974D54F6334EDABD6084959A714F32336B67074E6CF21E5FC6D8E1DD564687BA5E521EBC4916A514E988EE1F9638E6FD38DE081622119BC0F63862D45BC0642DB0587464FF1F2CFD5632C294D1A998EFF35F6CC2F8EC5625EBC8C679CE253B3989984F9DF418F"
+            "params": "50c1f9e1f0fe335ac5724522dc9b517cb6a6dc56662d851f3e0c73b3852055e11e7d420c70ed8988063e551d378f934c",
+            "pk": "849D93553905A7E7BC05625ED91AFD89896B4E8E34C909E09C118D1AF65570B99A0E06F658397F59E14BD0F3EDD7B341627E4172065E54665242B6F3AE4F87C044B53CCA2C9E115D310AD644D1F2077D806993A7BA611FB08DF4B8578B6E0A4F36C96AD0F1323EF31855DFBF06E041D0A567CB064DAFCF8B3E196161E56603B2"
           }
         }
       ],
@@ -2760,17 +3492,17 @@
           "raw_params": null,
           "raw_data": {
             "dfid": "DFID",
-            "p3": "cf1ffdcaf302f47f92991dacab717818eda7db426e590ade5b2fcb001095b1bc2a9adaba1b778f3785fc50a16ec3d3729bccd1c9f16f266c40626833ee137354",
+            "p3": "cf1ffdcaf302f47f92991dacab7178189658dbe2a162363b5d2be72c46f2f858956fa173c8d39671d9993567e319451927b781c0a73f320fc789925229ff0971",
             "plat": 1,
             "t1": 0,
             "t2": 0,
             "t3": "MCwwLDAsMCwwLDAsMCwwLDA=",
-            "pk": "b0ca4c7fdbc5449a3e7f97db6e48ac0fe3eeb01c9235c86949025cefdb32c7c00579b8aeb7f8d61053ac23406e8ee47b5ca937047ddc0602b0507cf2359af1b464c46bccea8b874e6e8601f2c3ad3151c25f85a4103bf71f68249a5ca9c5cf14fc4c09a92cf64cfd7d60e331f518999d35554fdf806aa5b05c62a01694323eb5",
-            "params": "2fe2f8e60a950510c216b4580ab6c8f2",
+            "pk": "7f295acc6e1ec47a689419d0f8b668ca886e95e371c4cd160f145c36166aa253f303f1635512942dbaeb7f4061d9482883e71e4b3066835e65b6d2549b7999de0dfd456fd9751bcdf9aa6842d81ceb73fb2fc92d07adfa2193ca277fc7959a83931ba3546ae8f3bc75b1132fe38368124dc3dc1f308a68ff34920714299df4c9",
+            "params": "d3a366c8d01309487cf2c204afa44536",
             "userid": {
               "__input": "userid"
             },
-            "clienttime_ms": 1797126111132
+            "clienttime_ms": 1797126889467
           }
         }
       ],
@@ -3079,67 +3811,67 @@
           "encrypt": "android",
           "clear_default_params": false,
           "raw_params": {
-            "clienttime": 1797126111,
+            "clienttime": 1797126890,
             "mid": {
               "__input": "mid"
             },
-            "key": "3a0f60512b71c092aefcc8b08544d871",
+            "key": "ee89ad25f5636f73599b145d6f989677",
             "dfid": {
               "__input": "dfid"
             },
             "clientver": 20489,
             "appid": 1005,
-            "p": "952EA4AC67BA7DC48E0A9C3DB0BDA3F391990DF6D05EF9008E16853C1B2584C90D0A69FBAE31887A11392AF9A05258846F3C74F0E146D8E2CB888DE08AA1A5C4A3EF58C7E21BC7E32E0FD7B102D314B824A8A7EA10C49067205C97AAB1F8C01C84AC5AADE41556197C8341CA73832F2075B5CD9C858B1AFB58E7F356836A7186"
+            "p": "0C7D84BC34A48CCFE5D7058291129891BD35A9DFA8A599D0EC130D3C6DA79D57A5B0FC1C66314917A79D935F70C52C1D5C260C36FE960600B93F6F25322020496116B936ACE0EBAC560841C097C12B08D30C67611273A4E39113FE25D7B0E8418FC55FED6981D968A79D691DD3918CD1F77A1F5723B55E3E509B79A32908E7DB"
           },
           "raw_data": {
-            "0": 114,
-            "1": 25,
-            "2": 188,
-            "3": 252,
-            "4": 59,
-            "5": 212,
-            "6": 230,
-            "7": 241,
-            "8": 135,
-            "9": 62,
-            "10": 67,
-            "11": 252,
-            "12": 140,
-            "13": 81,
-            "14": 88,
-            "15": 230,
-            "16": 64,
-            "17": 73,
-            "18": 122,
-            "19": 66,
-            "20": 113,
-            "21": 51,
-            "22": 28,
-            "23": 237,
-            "24": 154,
-            "25": 162,
-            "26": 45,
-            "27": 2,
-            "28": 235,
-            "29": 12,
-            "30": 109,
-            "31": 4,
-            "32": 90,
-            "33": 77,
-            "34": 180,
-            "35": 182,
-            "36": 14,
-            "37": 241,
-            "38": 210,
-            "39": 30,
-            "40": 144,
-            "41": 221,
-            "42": 62,
-            "43": 175,
-            "44": 12,
-            "45": 89,
-            "46": 122,
-            "47": 251
+            "0": 88,
+            "1": 72,
+            "2": 99,
+            "3": 38,
+            "4": 119,
+            "5": 66,
+            "6": 145,
+            "7": 128,
+            "8": 98,
+            "9": 82,
+            "10": 222,
+            "11": 26,
+            "12": 192,
+            "13": 35,
+            "14": 209,
+            "15": 204,
+            "16": 28,
+            "17": 147,
+            "18": 205,
+            "19": 29,
+            "20": 28,
+            "21": 21,
+            "22": 41,
+            "23": 31,
+            "24": 144,
+            "25": 58,
+            "26": 253,
+            "27": 101,
+            "28": 44,
+            "29": 1,
+            "30": 255,
+            "31": 54,
+            "32": 227,
+            "33": 129,
+            "34": 34,
+            "35": 142,
+            "36": 127,
+            "37": 95,
+            "38": 91,
+            "39": 194,
+            "40": 238,
+            "41": 52,
+            "42": 234,
+            "43": 214,
+            "44": 63,
+            "45": 63,
+            "46": 218,
+            "47": 96
           }
         }
       ],
@@ -3163,67 +3895,67 @@
           "encrypt": "android",
           "clear_default_params": false,
           "raw_params": {
-            "clienttime": 1797126111,
+            "clienttime": 1797126890,
             "mid": {
               "__input": "mid"
             },
-            "key": "3a0f60512b71c092aefcc8b08544d871",
+            "key": "ee89ad25f5636f73599b145d6f989677",
             "dfid": {
               "__input": "dfid"
             },
             "clientver": 20489,
             "appid": 1005,
-            "p": "7FA47135FBC28DA2721F384764BFAA1208FC167DC730C2BE7B6AAAF3C4AB6890772A0DA42CC8B369DE7A325CF07DDBDFAA3EE914B78FCD3DC26E68A56B1F5F760480B676552674F18E8737C81E9C7AA1598DE9ABE6D289C3831E75F9FB8D4D216FA7D224B4261CB0F7D04C4D101471EE4852EDA4788146E0A3CCF6994C960D04"
+            "p": "832DF8EBD68B055A5C1D6193377005EBEEEE891DF22FBAB4FA2638098E65EBB32DC3979D0E9E7F62FC5DE74E0702B25D37FD9BB48690606EDB3DFFE30DAD9091DB3D0A3C454955384457486D9815FDD1EA3799DA785AAA3FEC75240D22733DBEE375D09E5639A544B7432A43D0BD0BD8B0B47BDF081AA52CB0A1A28D8ACEF59C"
           },
           "raw_data": {
-            "0": 167,
-            "1": 172,
-            "2": 232,
-            "3": 230,
-            "4": 210,
-            "5": 1,
-            "6": 25,
-            "7": 4,
-            "8": 219,
-            "9": 65,
-            "10": 81,
-            "11": 25,
-            "12": 60,
-            "13": 77,
-            "14": 157,
-            "15": 131,
-            "16": 32,
-            "17": 109,
-            "18": 129,
-            "19": 40,
-            "20": 181,
-            "21": 60,
-            "22": 93,
-            "23": 100,
-            "24": 115,
-            "25": 172,
-            "26": 199,
-            "27": 113,
-            "28": 167,
-            "29": 108,
-            "30": 66,
-            "31": 179,
-            "32": 68,
-            "33": 194,
-            "34": 232,
-            "35": 30,
-            "36": 134,
-            "37": 113,
-            "38": 159,
-            "39": 215,
-            "40": 206,
-            "41": 229,
-            "42": 115,
-            "43": 196,
-            "44": 201,
-            "45": 115,
-            "46": 149,
-            "47": 218
+            "0": 181,
+            "1": 108,
+            "2": 164,
+            "3": 222,
+            "4": 88,
+            "5": 112,
+            "6": 55,
+            "7": 205,
+            "8": 246,
+            "9": 64,
+            "10": 163,
+            "11": 69,
+            "12": 247,
+            "13": 50,
+            "14": 196,
+            "15": 190,
+            "16": 2,
+            "17": 3,
+            "18": 122,
+            "19": 140,
+            "20": 36,
+            "21": 178,
+            "22": 68,
+            "23": 179,
+            "24": 16,
+            "25": 181,
+            "26": 179,
+            "27": 161,
+            "28": 29,
+            "29": 71,
+            "30": 99,
+            "31": 87,
+            "32": 198,
+            "33": 160,
+            "34": 171,
+            "35": 184,
+            "36": 71,
+            "37": 190,
+            "38": 197,
+            "39": 123,
+            "40": 49,
+            "41": 69,
+            "42": 107,
+            "43": 86,
+            "44": 66,
+            "45": 210,
+            "46": 116,
+            "47": 2
           }
         }
       ],
@@ -3280,7 +4012,7 @@
           "raw_params": null,
           "raw_data": {
             "appid": 1005,
-            "clienttime": 1797126111857,
+            "clienttime": 1797126890788,
             "mid": "MID",
             "action": {
               "__input": "action"
@@ -3300,7 +4032,7 @@
               "__input": "mode"
             },
             "fakem": "ca981cfc583a4c37f28d2d49000013c16a0a",
-            "key": "500875738760916b0e8291c7f4b61f98",
+            "key": "153564fff877743cc7b322a8ca7527c1",
             "userid": 1,
             "kguid": 1,
             "token": "TOKEN",
@@ -3431,15 +4163,15 @@
           "encrypt": "android",
           "clear_default_params": false,
           "raw_params": {
-            "clienttime": 1797126111,
-            "key": "3a0f60512b71c092aefcc8b08544d871",
+            "clienttime": 1797126890,
+            "key": "ee89ad25f5636f73599b145d6f989677",
             "last_area": "gztx",
             "clientver": 20489,
             "appid": 1005,
-            "last_time": 1797126111,
-            "p": "AB5F593C9D70528BA2A5EFB059A81194093ABFE2E0F7A0EA77A12FBFED12FEBFB20C9DE06D919EFE7C3B7E868DFC10761FC53D60839FDD90C87287EEF787238CF1C8CB06C3106002DE2690E8625F1BD3B0322572E0242434DAFD14BC3A900DD73E7C2371E4C678864D21204C338FE534B2CC151F9FFA5F87F256A4CCBFEB09C8"
+            "last_time": 1797126890,
+            "p": "6C7AD4899CEC6CF93FA1B0F7C395D63012AE6DA3D175F61FCC66AB4C70645BA667BEACAFEC7C9A43473BF6902B60C0535209AF4A873DB1007DCDF24AC72CC69B5F4029544BAC7C24384E0C8B017576D29621A355A808A8EA71B1AFC601F715BE04B6900D956862F811197316E9F930666FB3E954BCD00E724A6A732D2930F808"
           },
-          "raw_data": "R0x5kpj3Phhdosfs1Ql2YnM07gDxB/yzDgGYhueCvH/AZlaeygdukKDSpiFqok/1"
+          "raw_data": "0ix7mUrHfipNvoyAyG/sBuAz+C31lWLr8hHzEaWvZie4va4pbz/fSlNl9ned7VS8"
         }
       ],
       "branch": "single"
@@ -3548,8 +4280,8 @@
           "raw_data": {
             "appid": 1005,
             "clientver": 20489,
-            "clienttime": 1797126112234,
-            "key": "9916324569c254519d76c93717df0978",
+            "clienttime": 1797126891691,
+            "key": "c0d5e2b03b0556101809aa853e124d1c",
             "userid": {
               "__input": "userid"
             },
@@ -3677,7 +4409,7 @@
           "encrypt": "android",
           "clear_default_params": false,
           "raw_params": {
-            "last_time": 1797126112,
+            "last_time": 1797126891,
             "last_area": "gztx",
             "userid": {
               "__input": "userid"
@@ -4026,9 +4758,9 @@
           "raw_params": {
             "part": 1,
             "platid": 1,
-            "p": "46690764a42e2e964e587c8ce721a596c28fcc67243f81a832064ac4bb14fb847ff30f10c80e8e3e78a7b9a754dc4c0d6e765f16399980caaade305c4844b13b7d5e4f8305cc390f1e85b0561f8a5e96a42487bca1b356f590be1cac89ec3077ebc7921e0dbd46db1034f25690f6f4f9798d3cfaf9050d3da10a14b71425e93d"
+            "p": "5770b96b27ab0e7e1d59d7e5d3ed25c22fc7d4710e666d158a404e73548bc09b45130a9437c50e247ecbcb546253353b431b65c7e3a4ffc607d5d7e8ae06a844b5555423a0e6a8dfb5066e71ed73ab53a2487cd30c9c8e646cfd4a9d181baeb1cac593d8fe9f652a943626a5ae3ab6394d85d76248a94a4c75984acb7d8bb487"
           },
-          "raw_data": "9A70ehlSqNmaCE1zzw4ZP1L4ETeaHJcwsdxj90iEMi05PerBWNbIWGGdzFs/HGQRFlNKWIql3kU+XgY2IjuAbRgbspqKul3D+CDwoyKDx2nPo+p8/Dmeq5AThXnKtrH0FPPE2l1rnvSWLG46vWqCbLaKojW5NNM6PKMeHWUmFiijZZsEOfnUbcGzf6avFSAnfIiQgRA8Aiwnsqw92UBT0vabKea2cakUHri+gDqW6jdEZ0Y7pkje7BLJd8+rAyEluqMmzbp82NRi8rSD0GNvNFMbhrNhCTMk5Ghv4o9pcUplgbjFlaNEvFtHA6TZrV2m28EHT/x2DEwVx2UqgIDxUaxgeW/Ot4QWXO3zVexfvE2Hfhe5EgcxFsEbtpxm8fG/Xr8hPbR7U41ZD0qjC0L7cu0ER6b3yvIItAPHHWkT6WvIHSA/n8gkslVQz5EWTLvw/FvH2+MH1cNrPuT7mCcDEp2n1xTRoq/JVdix1vfaZs1F8Yw3fAQnnIRTyFrV7wz7ur4G4lR/2vXnpNzUrdnq/WoYif1/hQ9OcbcRZ1/XBwTHQHeAKbiOTBPnnaHptQq6p/pU0xMN+DBBO2MjlGD7OC4o3L4zTcNY+18UgPeqgHml6jveIC62rzyeGEoTey5tC/pSME8NIg1YgvdYs5oEPsgHtNjr92fkDWVlCinFPU1dMg2o4jy/Nk8dK5VPzMUTywLIU6yb98HXfYjCdxOQNDn8+OF/+ztyV1poBlKv6WB/0hG27ICEj0fCAm4yFSgAr272kAIUtQwbAZBP4Na4iv3AWfDIobbT6Xa9JdEsKBRisZKUfFW+KBtkaBPtCLEfWJiECn+I1wYW5igeH/9+L5Y5aayzzRqN+chEDRqaqpw6f+iPWxSwjLH9H5zjLb5RwmYPmipxofwFxZkhZ5odGXnHSznUjAkumelEmmP40PD2IuWUq6l6UUipY62vZiF2GHgdN+BT/HuWw+6tRVqeJz0dxQ6yhy9FNRh9mKVo3lFFA4Z176bbXbu1uoxINKJ0OtrLb6O9FQkIaZkA6uzzjKemNiZhxj6pXZ/Rgkhm2ac0DF7x+VRNHjzfCgOspxNmtLg5Mj552cQ5FU9ynMePq6LWsjZteBRnkHtZPnXhxcVKSCIZhH8mtHkeCKWIuianR3EKEeh+85muOlFAkga+HKgaC7qV5suqXairZ6aVW/uEMeDSp3i89XAmOGMPbPLWVaqpEgNJ56Eot5Ce59dc5Thc1sAWJ0SiasWLbOCL+C/OXq1CJ2jVwV90J64mVFvByB5iSlcUfJ2lPpome6FCtN7dGUTlfwYm1MnBYLd4NWDi5qadG8glOQiYyw4QFXA4McGc6sVC/hk3jMWIasKKXjH1KtF1SFLULdP7U8+mTv0kjBr8ErWYqr2gPJNbzXm16F1rVogKjRkcdDDHZtXuU6n7VcWuDKTwEANCpYDEZ6NNL73coX2yvnF/ckgHERX6jeHCyu71S049zKKKr62s6Q=="
+          "raw_data": "XxKmLA1fZ4SAxCNaN6WLaWVySfpt5P4Tsru54oEE8dDUgDmPyevph5EmRsD9oel86KCuYysOjOgJvTwJRiNRsbwsK3+fRKNMc1d0/o0rGRUOGoLFPZ7rz85hJbVbTa2KTfaN+JEwLEcyhxm0nP13jT9TBLN1rWKmi8jt2XyYM6PoCkzmoV06XjktcTRKSgczSjbdkfFueC2O2iAbFLzwFm85hYIMSe5kW2BqHMdhtan7wL7PLk1Pu5uTx0nSJzy3+sPIkyDWw01fwqNMnPBzPA0X9abSHl/Gc5heWJ+qFEDyOPbRxgxzIh5WoXfvH+Pvxk2uTZG15ILyWSD7PCCId2puTtCwUwJ1p1747kNjg31CXj/PSyPbsx2Kmrajv2PA6Cx37yz+b5sFRy/VUUX+6wzZ0982YNYIs8m1dySUtR0nN/GQqv7bpYN/IMtd04BpWHio1fOy+RhYDbrjdv5t5NuUdZOFu7EjOpoCWDM0TsTO73Jd848OAQ/at8f9Tq9+Pn882eGgsnY0hrpBFpN26rMbyvx2v7ojD7UqEIwppy9xwxUCmnuItWRnW98dCioK6r2AeGp9l4c0t3fimnJ+NbJBCjDGKQNS2hegfXYAq9eqO4ZLwMdd5lRo4QEUt55I2JO5Rf1F3xt0tAFu8N2k8iHBUwJ6rWLNp/bOB6O+YoxphxjcI+tFZBhUmQ8vw3N9OeIkEkNbOxVCRXoz1nlqt0eAzzhS473SnRi4HzQgdR0ySxuwqR0rKtQTU359kya1UHI078xaGfAibEg95caKbnTx2CEkXOtK4dMHp+Wa3q3zF21LG5TGoMeXelU/axDkTFy6oXb0OC/W8nLNKg7FntChUWwYhdUDo0jSoGgccNR9C34jR/WCX48pzg31XxpfTRl4iUf9olukHKyo2EHO8UW5WvBRkI/FNf0MFZRBYL7skEUeT8D1RWPZuyXMSV4VKWYxKPl0f5ALOhnJPfep4pp34weYPTYADr9KzBu5Sw56NDv/1Fzpt1c/kH0nNz4tS6pW/r8JEI/4aQGpAK3CMnnwZ/T/kV+mKjBA0vgngFNbksSQxDTdDnrXjj43e8cbaUt7AhPtaHLsvNoeqBcNKbHBb7IkxJM2zizX/dHo4LTAk6LRJoQMl4ChKor15pB6xPgfdbLN4ROliUU0KUghEBVTPaw+9ZmEWSsMkoEWCiDZ7rVn+XY55jw59ECkYXFZzNC11iUXhkjiv2u9ZreBs4Od6scPIE0bTHvo3FEvnyxxweO/Mdalk6pvZiZ/gS7MHCQWoePfMGzZrOE3H5mn9Zizgwhg67q8Mgt1YY8uGm8cHIFFYkQWjdjflKjliC0cI7oxhYeeIyoWqraIy5QSmQx0wdW1W2mEAhJgnoGqiU+9j7T7f88GlHEsQGeNs1DCL1DNSM1lb2VapSJbBFyUhZu8fHDbL5J8DRpdfolERyPT4RrWbvDqrEV+WJ85R3wQatAXnJ/ykRv3K6NJVa9G8A=="
         }
       ],
       "branch": "single"
@@ -4496,7 +5228,7 @@
             "platform": "IOSFilter",
             "recver": 2,
             "req_ai": 1,
-            "requestid": "48d9ddaf046655506385b108bb1502cd_0",
+            "requestid": "40736c22c29d15963901af7fba6572ad_0",
             "search_ability": 3,
             "sec_aggre": 1,
             "sec_aggre_bitmap": 0,
@@ -4768,11 +5500,11 @@
             "v_type": 23,
             "wasm": 1,
             "i": "",
-            "sid": "iL2xUC+FtkBFt5mytKRN1k7s+hRVy/7or0TCfMLrCCg5zMrVTk2cEpKl9bGWcbSEGRZIGNJ9DpkGhfqBGzAIOeGEacdRCt9Z2z0VUM+ZLxQ+yuvseE5TDGlbkTja3EoiSlmXKg9m8fEGBst1Ot8Zbv9yF9JKHOZ6n1ya6DHMJGMcpKlZLKOPOn1nercMuTV2NlAuZ1le+2OAhazzldZW+9xpki7gs1j/v0owStoCky76T3QUD+koIeSi4whG7dCfrgy0HDdljj1zl/qn6VzWkzcN0l7I/53zXNIa9T9nKk9lrXDZMgYHDmKkXbRquzCOz/37WR9VAbXWBklIqje1vg==",
-            "edt": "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",
+            "sid": "ebi/AjhWvv8yrzUJY+tBxGdNoMHUmdsLqv/9Oe6K+K6XOlfSro4pxotPEdNWBpcHFLiW+u3DfvYvgyJnGpn/1zvhXFjirK48AUA56SlSdDD+zcxg4jqCYiNF/k3XcvCa+dZ3nuImT4p0Cz1TUvKp1wEA6keX7aQqGizt1KrjD7WuzVH7H2I5W8NtjsisZ9CbOa+QLALpkzIuwQjc6tmayS6AnPStSbQDrlF2FIQ6U6U0+Oaz5e7DJ13k+xgvWDGKGxqUW0BTv+cbJ8VKgmYPEl4yJcnM+izHdggAmhD+mvnX0P085YNMcspJITWNYWK+0sIpSuCDRM9MGv/x5sK9PQ==",
+            "edt": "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",
             "verifycode": "",
-            "pk": "67a11e0ac10ee23b57c811956d81546e6543f1f631db0219acdade00e82d8244c56035199c9fc5eaa86cec7ad7887dc909c5cba8f4ab2121414b7ad530df6730aee66159e3cc1e0ca48c8daa375aeb48393d899ad111dbf59996712c43620db0fa618c122fd4e74d2bb33425d9e36ff21707ada656dde9bac7a42ea6a4d5f2d7",
-            "params": "fbad7133cca88a9550d2381c829661e8"
+            "pk": "729805f872cb23d879526de3e4f88604ddff7861ab06be2743849d5be69d272fc49df91bba5eb39166ed635bc0e23e8a50e4ebf5518847e689721f90f1c9635fd0751b65f5d8bda5253be5c22817f87c8f9e9b590fbf239ad32cddd6a0e694764313841565a448e2df4c32f9b82aef9afb865040b673a8ee39687699a175939c",
+            "params": "4486160c180410fab75f4a8ae0d8f533"
           }
         }
       ],
@@ -4870,8 +5602,8 @@
             "appid": 1005,
             "clientver": 20489,
             "mid": "MID",
-            "clienttime": 1797126113,
-            "key": "bd539555802621671a291b949fd3133a",
+            "clienttime": 1797126892,
+            "key": "fbb08868174c7c7f8c71052df46e9a4c",
             "uuid": "-",
             "dfid": "DFID"
           },
@@ -4915,8 +5647,8 @@
             "appid": 1005,
             "clientver": 20489,
             "mid": "MID",
-            "clienttime": 1797126113,
-            "key": "9dc37ecf4c7c5fbd9533f971bf829af4",
+            "clienttime": 1797126892,
+            "key": "55a0925302b8970da67236485b56a523",
             "uuid": "-",
             "dfid": "DFID"
           },
@@ -5208,7 +5940,7 @@
                 "__input": "album_audio_id"
               },
               "collect_list_id": "3",
-              "collect_time": 1797126113461,
+              "collect_time": 1797126892649,
               "hash": {
                 "__input": "hash"
               },
@@ -5266,7 +5998,7 @@
           "raw_params": {
             "srcappid": 2919,
             "clientver": 20489,
-            "clienttime": 1797126113480,
+            "clienttime": 1797126892665,
             "mid": "MID",
             "uuid": {
               "__input": "uuid"
@@ -5281,7 +6013,7 @@
             "page_size": {
               "__input": "page_size"
             },
-            "signature": "6485d862a59f2583e8fa8394ace28473"
+            "signature": "2da91ec1255f8710c13320011f065af3"
           },
           "raw_data": null
         }
@@ -5309,7 +6041,7 @@
           "raw_params": {
             "srcappid": 2919,
             "clientver": 20489,
-            "clienttime": 1797126113494,
+            "clienttime": 1797126892674,
             "mid": "MID",
             "uuid": {
               "__input": "uuid"
@@ -5320,7 +6052,7 @@
             "appid": 1005,
             "userid": null,
             "token": "h5087471A2DC115FC1FB2D71F0264C8ADE0AD28A9C6763F6EB3329ED9343AD39E62BCFC7E086F293B7A4AD50D35C44E625133DF48B0666C7C319F6353C5762E352A36FEA655C9AEB4B87A00360FCFBD3DE1E9C237F6DB6B2362808090E531C02BA78D5B0080E178B2830F62E471AD7BFE32B0D7EE1E73C4C92D813DC5D8D446A9E",
-            "signature": "286c02ea1bca3036b8b9b65e2f175539"
+            "signature": "9741c71561c4e440c1138af16232e264"
           },
           "raw_data": {
             "team_code": {
@@ -5352,7 +6084,7 @@
           "raw_params": {
             "srcappid": 2919,
             "clientver": 20489,
-            "clienttime": 1797126113511,
+            "clienttime": 1797126892686,
             "mid": "MID",
             "uuid": {
               "__input": "uuid"
@@ -5363,7 +6095,7 @@
             "appid": 1005,
             "userid": null,
             "token": "h5087471A2DC115FC1FB2D71F0264C8ADE0AD28A9C6763F6EB3329ED9343AD39E62BCFC7E086F293B7A4AD50D35C44E625133DF48B0666C7C319F6353C5762E352A36FEA655C9AEB4B87A00360FCFBD3DE1E9C237F6DB6B2362808090E531C02BA78D5B0080E178B2830F62E471AD7BFE32B0D7EE1E73C4C92D813DC5D8D446A9E",
-            "signature": "de9611147818323227fa372951d783cc"
+            "signature": "c271c5a809fad03c50f95de777e42239"
           },
           "raw_data": {
             "period_id": {
@@ -5395,7 +6127,7 @@
           "raw_params": {
             "srcappid": 2919,
             "clientver": 20489,
-            "clienttime": 1797126113527,
+            "clienttime": 1797126892699,
             "mid": "MID",
             "uuid": {
               "__input": "uuid"
@@ -5409,7 +6141,7 @@
             "period_id": {
               "__input": "period_id"
             },
-            "signature": "5c08b5a4918a1f5bc82a51082a376faf"
+            "signature": "19ccd8108e03037e74bf322caf396f42"
           },
           "raw_data": null
         }
@@ -5437,7 +6169,7 @@
           "raw_params": {
             "srcappid": 2919,
             "clientver": 20489,
-            "clienttime": 1797126113540,
+            "clienttime": 1797126892708,
             "mid": "MID",
             "uuid": {
               "__input": "uuid"
@@ -5451,7 +6183,7 @@
             "period_id": {
               "__input": "period_id"
             },
-            "signature": "fd1011c9eafe5d3e8ca5fab7c3e04778"
+            "signature": "99dc7f924deb8298fbba49248d906b6a"
           },
           "raw_data": null
         }
@@ -5478,7 +6210,7 @@
           "raw_params": {
             "srcappid": 2919,
             "clientver": 20489,
-            "clienttime": 1797126113554,
+            "clienttime": 1797126892718,
             "mid": "MID",
             "uuid": {
               "__input": "uuid"
@@ -5489,7 +6221,7 @@
             "appid": 1005,
             "userid": null,
             "token": "h5087471A2DC115FC1FB2D71F0264C8ADE0AD28A9C6763F6EB3329ED9343AD39E62BCFC7E086F293B7A4AD50D35C44E625133DF48B0666C7C319F6353C5762E352A36FEA655C9AEB4B87A00360FCFBD3DE1E9C237F6DB6B2362808090E531C02BA78D5B0080E178B2830F62E471AD7BFE32B0D7EE1E73C4C92D813DC5D8D446A9E",
-            "signature": "06e4fc9031241d1c4be45f19e3207571"
+            "signature": "081632ae1bc448024ce84ab1fea83d82"
           },
           "raw_data": null
         }
@@ -5513,7 +6245,7 @@
           "raw_params": null,
           "raw_data": {
             "platform": "android",
-            "clienttime": 1797126113,
+            "clienttime": 1797126892,
             "show_theme_category_ids": {
               "__input": "ids"
             },
@@ -5543,7 +6275,7 @@
           "raw_params": null,
           "raw_data": {
             "platform": "android",
-            "clienttime": 1797126113,
+            "clienttime": 1797126892,
             "theme_category_id": {
               "__input": "id"
             },
@@ -5574,7 +6306,7 @@
           "raw_data": {
             "platform": "android",
             "clientver": 20489,
-            "clienttime": 1797126113594,
+            "clienttime": 1797126892749,
             "area_code": 1,
             "module_id": 1,
             "userid": {
@@ -5603,7 +6335,7 @@
           "raw_data": {
             "platform": "android",
             "clientver": 20489,
-            "clienttime": 1797126113606,
+            "clienttime": 1797126892757,
             "area_code": 1,
             "module_id": 1,
             "userid": {
@@ -5671,11 +6403,11 @@
             "appid": 1005,
             "clientver": 20489,
             "platform": "android",
-            "clienttime": 1797126113634,
+            "clienttime": 1797126892773,
             "userid": {
               "__input": "userid"
             },
-            "key": "381d0456ecab8541295e671cf7d4d487",
+            "key": "1a3d6b518bcdf93d50b88d0452ad3b6c",
             "fakem": "60f7ebf1f812edbac3c63a7310001701760f",
             "area_code": 1,
             "mid": "MID",
@@ -5770,7 +6502,7 @@
             "mid": "MID",
             "clientver": 20489,
             "platform": "android",
-            "clienttime": "1797126114",
+            "clienttime": "1797126893",
             "userid": {
               "__input": "userid"
             },
@@ -5779,7 +6511,7 @@
             },
             "page": 1,
             "pagesize": 1,
-            "key": "60162986c7bd7709576e0f7c9fa3cdba",
+            "key": "b8cb65ed490719973d309b07cd5f3386",
             "special_recommend": {
               "withtag": {
                 "__input": "withtag"
@@ -5853,62 +6585,62 @@
           "encrypt": "android",
           "clear_default_params": true,
           "raw_params": {
-            "clienttime": 1797126113,
+            "clienttime": 1797126892,
             "mid": "MID",
-            "key": "bd539555802621671a291b949fd3133a",
+            "key": "fbb08868174c7c7f8c71052df46e9a4c",
             "clientver": 20489,
             "appid": 1005,
-            "p": "14ADBEAB1AB562C23090A9DFCD1148F6E7C8D89D4C5C6E2B9FA255EEB1BFC6E8BCEF5B4A3F7CB129AEC0340F79B2CDBACE9784DE01333AC00D768487349EA8B5082D2066F44519CFEAC1976C44B0A5E289C192E4D6D5F58ECBAC43D546867B4E3EC0461C0CFD4250F6E0B1E9D0AB84A38D7AB51F6D4CE4BF867F61F78A22423F"
+            "p": "BAF6D11FCFD8C93C5884BB34B402D4ADCFE7D4E7C046D00162B7E46AB6F84F004D4958F95D0124BCF506783D53118B604C1174DB8F44117DCACBF200958661A26C8DB45552DBB9D494B465DC5248DA2ED193BA4583CC98EE6B0241F741E8F47970210CE6B335CF8B96FC6C07E222BD06185AA39828BA0EEAA6F17780023CA32D"
           },
           "raw_data": {
-            "0": 50,
-            "1": 77,
-            "2": 68,
-            "3": 83,
-            "4": 240,
-            "5": 192,
-            "6": 82,
-            "7": 167,
-            "8": 29,
-            "9": 99,
+            "0": 96,
+            "1": 73,
+            "2": 171,
+            "3": 103,
+            "4": 189,
+            "5": 124,
+            "6": 69,
+            "7": 225,
+            "8": 44,
+            "9": 70,
             "10": 133,
-            "11": 17,
-            "12": 49,
-            "13": 229,
-            "14": 13,
-            "15": 0,
-            "16": 31,
-            "17": 135,
-            "18": 195,
-            "19": 245,
-            "20": 41,
-            "21": 192,
-            "22": 2,
-            "23": 15,
-            "24": 140,
-            "25": 120,
-            "26": 108,
-            "27": 119,
-            "28": 141,
-            "29": 185,
-            "30": 71,
-            "31": 108,
-            "32": 156,
-            "33": 150,
-            "34": 177,
-            "35": 0,
-            "36": 213,
-            "37": 24,
-            "38": 161,
-            "39": 160,
-            "40": 224,
-            "41": 238,
-            "42": 185,
-            "43": 165,
-            "44": 76,
-            "45": 202,
-            "46": 39,
-            "47": 198
+            "11": 5,
+            "12": 19,
+            "13": 103,
+            "14": 204,
+            "15": 211,
+            "16": 51,
+            "17": 181,
+            "18": 20,
+            "19": 93,
+            "20": 30,
+            "21": 19,
+            "22": 91,
+            "23": 136,
+            "24": 183,
+            "25": 252,
+            "26": 9,
+            "27": 98,
+            "28": 23,
+            "29": 81,
+            "30": 247,
+            "31": 74,
+            "32": 123,
+            "33": 109,
+            "34": 158,
+            "35": 157,
+            "36": 159,
+            "37": 16,
+            "38": 216,
+            "39": 24,
+            "40": 208,
+            "41": 79,
+            "42": 36,
+            "43": 178,
+            "44": 148,
+            "45": 235,
+            "46": 32,
+            "47": 98
           }
         }
       ],
@@ -5939,78 +6671,78 @@
           "encrypt": "android",
           "clear_default_params": true,
           "raw_params": {
-            "clienttime": 1797126113,
+            "clienttime": 1797126892,
             "mid": "MID",
-            "key": "4408c8bda0d7a042604c4945c7e7dad1",
+            "key": "96480a0b608e60d47c50820e3dd2d521",
             "clientver": 1,
             "appid": 1,
-            "p": "4AD25269B5BD5231DFD54CE4A5C915FE9947E633279230E427E10A830E7BD47CBAE008945A3E85D8AE111CE7C40A998B440B9B16B37592CF453BFEC5055AF59DFC12481D21D173B166F1504F2F8EE3EB33582359440D3043FF6ECB5B81FEE836D488C61DBC9F93257A5B46353E3C8EE94E1BF0CFF67CF9896B7CA80F7515FD74"
+            "p": "6616B9FE084840E958C7E780CBC2EBEB32182BAE5E34D442C4C687116F4553C2D456ABC1A5C075D2B3A3C33DE48F1AEA9D36167429DDB5CE33632941524CFC673B9F44AFC35BF450C7372B9FB0FC46675BE2F166F159D476B42A7F6EF29B6933CEECCD1DE4830AD1584926D44DCE4E1F58392876333AD70A418426FB28319F4B"
           },
           "raw_data": {
-            "0": 164,
-            "1": 54,
-            "2": 83,
-            "3": 181,
-            "4": 65,
-            "5": 81,
-            "6": 249,
-            "7": 101,
-            "8": 158,
-            "9": 196,
-            "10": 49,
-            "11": 27,
-            "12": 243,
-            "13": 20,
-            "14": 133,
-            "15": 76,
-            "16": 5,
-            "17": 105,
-            "18": 205,
-            "19": 82,
-            "20": 113,
-            "21": 137,
-            "22": 35,
-            "23": 173,
-            "24": 243,
-            "25": 12,
-            "26": 150,
+            "0": 101,
+            "1": 199,
+            "2": 251,
+            "3": 115,
+            "4": 105,
+            "5": 31,
+            "6": 91,
+            "7": 176,
+            "8": 60,
+            "9": 23,
+            "10": 125,
+            "11": 114,
+            "12": 158,
+            "13": 138,
+            "14": 220,
+            "15": 88,
+            "16": 201,
+            "17": 82,
+            "18": 39,
+            "19": 41,
+            "20": 59,
+            "21": 58,
+            "22": 14,
+            "23": 104,
+            "24": 175,
+            "25": 225,
+            "26": 45,
             "27": 221,
-            "28": 28,
-            "29": 185,
-            "30": 14,
-            "31": 246,
-            "32": 148,
-            "33": 210,
-            "34": 230,
-            "35": 46,
-            "36": 24,
-            "37": 255,
-            "38": 79,
-            "39": 209,
-            "40": 122,
-            "41": 80,
-            "42": 233,
-            "43": 51,
-            "44": 228,
-            "45": 103,
-            "46": 130,
-            "47": 1,
-            "48": 254,
-            "49": 40,
-            "50": 129,
-            "51": 196,
-            "52": 132,
-            "53": 123,
-            "54": 212,
-            "55": 115,
-            "56": 114,
-            "57": 80,
-            "58": 232,
-            "59": 238,
-            "60": 28,
-            "61": 143,
-            "62": 73,
-            "63": 25
+            "28": 179,
+            "29": 237,
+            "30": 63,
+            "31": 208,
+            "32": 252,
+            "33": 184,
+            "34": 80,
+            "35": 127,
+            "36": 43,
+            "37": 181,
+            "38": 56,
+            "39": 113,
+            "40": 231,
+            "41": 128,
+            "42": 252,
+            "43": 226,
+            "44": 224,
+            "45": 111,
+            "46": 150,
+            "47": 105,
+            "48": 98,
+            "49": 89,
+            "50": 60,
+            "51": 83,
+            "52": 75,
+            "53": 200,
+            "54": 140,
+            "55": 123,
+            "56": 156,
+            "57": 223,
+            "58": 76,
+            "59": 174,
+            "60": 211,
+            "61": 206,
+            "62": 63,
+            "63": 188
           }
         }
       ],
@@ -6042,7 +6774,7 @@
           "raw_params": null,
           "raw_data": {
             "appid": 1,
-            "clienttime": 1797126113,
+            "clienttime": 1797126892,
             "clientver": 1,
             "data": [
               {
@@ -6052,7 +6784,7 @@
               }
             ],
             "dfid": "DFID",
-            "key": "4408c8bda0d7a042604c4945c7e7dad1",
+            "key": "96480a0b608e60d47c50820e3dd2d521",
             "mid": "MID",
             "show_privilege": 0,
             "show_author_alias": 0,
@@ -6124,9 +6856,9 @@
             "plat": 1
           },
           "raw_data": {
-            "visit_time": 1797126113,
+            "visit_time": 1797126893,
             "usertype": 1,
-            "p": "16074690CE4E0D8F3108C00AEAC31AA94F7DB2FBC00EFE68DAB63D94439898716E42BA65450F596A05DEF1C421D5B20565A2F62E503219549ECF2D9320EF35B99F99C7929FAAAD143DF2CA91EF953C2E7C9609C0E24AAB36C43DE12C240D9D462FBB5988B35E9DA8EA99DEDC778274B74043042AF91D66E0B25325E81793B705",
+            "p": "B965C24BCBB0D51D9AB359A51C2E7F78F949A2FB3487D0A0C9B0FED9ED29E0D3B92FD5E719493F2797A7AE5C35E13DDB8BCBA13A6F6634FD9E51FBFC23DB7C2DFCB2EFF6E426AC236CB9BAC7CFE1648F23CBA06365AADB5230F8D753A5ADA7D8DAECEBC25F070802B6207250C266850217C2296B4CDB5225927F00095A393783",
             "userid": null
           }
         }
@@ -6166,9 +6898,9 @@
             "mid": {
               "__input": "mid"
             },
-            "clienttime": 1797126113,
-            "key": "bd539555802621671a291b949fd3133a",
-            "p": "90FFD13DCB5191E0F92DB338796C17DAB072DE17C45D2D612CD8EF62ECE049C13821F74372718BF0B499FFE0FE5487198F62BCE1ED5CD4E1556D4E5215CD6617889A49E48A0A941EC534DA887A9B82632C3E5B63926EA458EB169A2182729C65703FB20D5CBEEFAF605E469B34D907C838CAD95C1005BC761189B2B3D5808F73"
+            "clienttime": 1797126893,
+            "key": "b8cb65ed490719973d309b07cd5f3386",
+            "p": "5B75210B80D001D216D78E3586A9E7FB5323C063121871645813D8FE1A9AECD1399542E666422DC04A8EE8740C0257288172A614229BA655305C9824A60A3BEA06CAF7010AF5CA21E561A36E0A0A0FCB7DFFA48C5A3F302ABBC039097B5CF2F7F27C39D145324825B986C3AA206EE8F7C55E64FA1452BA31060103481D2D31B8"
           }
         }
       ],
@@ -6200,7 +6932,7 @@
             },
             "type": 0,
             "id_type": 0,
-            "p": "90FFD13DCB5191E0F92DB338796C17DAB072DE17C45D2D612CD8EF62ECE049C13821F74372718BF0B499FFE0FE5487198F62BCE1ED5CD4E1556D4E5215CD6617889A49E48A0A941EC534DA887A9B82632C3E5B63926EA458EB169A2182729C65703FB20D5CBEEFAF605E469B34D907C838CAD95C1005BC761189B2B3D5808F73"
+            "p": "5B75210B80D001D216D78E3586A9E7FB5323C063121871645813D8FE1A9AECD1399542E666422DC04A8EE8740C0257288172A614229BA655305C9824A60A3BEA06CAF7010AF5CA21E561A36E0A0A0FCB7DFFA48C5A3F302ABBC039097B5CF2F7F27C39D145324825B986C3AA206EE8F7C55E64FA1452BA31060103481D2D31B8"
           }
         }
       ],
@@ -6233,17 +6965,17 @@
           "raw_data": {
             "userid": null,
             "source": null,
-            "clienttime": 1797126113,
+            "clienttime": 1797126893,
             "mid": {
               "__input": "mid"
             },
-            "key": "bd539555802621671a291b949fd3133a",
+            "key": "b8cb65ed490719973d309b07cd5f3386",
             "dfid": {
               "__input": "dfid"
             },
             "clientver": 20489,
             "appid": 1005,
-            "p": "ACFB8E837534A0664125E69285ADB94250D7A6774A102E6C14DA5858D2D23377565592068CE8C19E4FF6C8914A62AA88762C24C00F3219B041532F538674FCC85E4AE38B3C5510496EC760A1F468995BA2EF248705A7D950871BFC2FB97ED7B72A55FC31F0682C3115F195783F790C6D55D2E09C1015D86F3B9159F6570800E2"
+            "p": "81F4FFD02C007D412E2DAD80D0ACC22DF3A4B4768A085ECCF5921A94F9CB7915891109F83FF7547D37D263818B3DE0C632B514A3FE5632209DB222DB18DB7C4CF92D39E0952F6DDE8288BC2C770ACB38C20FFC2073EC5FDDD5F14E11945E0D6217156E653ED830AA2C8BA71B07D68013135D54BF8765B0A8928726826793F807"
           }
         }
       ],
@@ -6329,17 +7061,17 @@
           "raw_data": {
             "userid": null,
             "source": null,
-            "clienttime": 1797126114,
+            "clienttime": 1797126893,
             "mid": {
               "__input": "mid"
             },
-            "key": "60162986c7bd7709576e0f7c9fa3cdba",
+            "key": "b8cb65ed490719973d309b07cd5f3386",
             "dfid": {
               "__input": "dfid"
             },
             "clientver": 20489,
             "appid": 1005,
-            "p": "82C7229363611CB5FFBCFC3BCC1BF7517032E7FAB05E7FB7DA98D1656801CC4FDAB7CFBCE16EDFC4B8E164B4DDC43F9289BB955AB4F102B6DADE79709382C70B0CFB698FF24FC1ED684F977F46B068A7181D13A4988D9184EE5A81EAF171E76D4E0CEF952BB0EC31708D77B5415422F11497DD47FE0119644D22BD509D5CF783"
+            "p": "81F4FFD02C007D412E2DAD80D0ACC22DF3A4B4768A085ECCF5921A94F9CB7915891109F83FF7547D37D263818B3DE0C632B514A3FE5632209DB222DB18DB7C4CF92D39E0952F6DDE8288BC2C770ACB38C20FFC2073EC5FDDD5F14E11945E0D6217156E653ED830AA2C8BA71B07D68013135D54BF8765B0A8928726826793F807"
           }
         }
       ],
@@ -6410,9 +7142,9 @@
             "mid": {
               "__input": "mid"
             },
-            "clienttime": 1797126114,
-            "key": "60162986c7bd7709576e0f7c9fa3cdba",
-            "p": "03F7EFCE0EF0206FF1E56F5CC088BBB27846937F0CFCCC66A402B08498D15215367DD1C155421DE82EC6B6630A7B41F46A39AF030A3B3F44A9A785B8AB11283023745CCDB23C8FA8F48A47135574DC460425FA2D76A73E5E60038316A57930853A0754D59D827C777C06DA32CAA92FE1AF6DCA985DE85F3A4FE6709B2CA6D78D"
+            "clienttime": 1797126893,
+            "key": "b8cb65ed490719973d309b07cd5f3386",
+            "p": "5B75210B80D001D216D78E3586A9E7FB5323C063121871645813D8FE1A9AECD1399542E666422DC04A8EE8740C0257288172A614229BA655305C9824A60A3BEA06CAF7010AF5CA21E561A36E0A0A0FCB7DFFA48C5A3F302ABBC039097B5CF2F7F27C39D145324825B986C3AA206EE8F7C55E64FA1452BA31060103481D2D31B8"
           }
         }
       ],
@@ -6465,8 +7197,8 @@
             "p": "7F3EC89612C9302F892D6FC1F69FCDBE81C695F43985AB3DEF78764A6FDA144DC2F27F7604BE6F3A3DECE1897214EDBDD5AEB3F2B37FDACB74839A36BB10A01929CDB6CB3EAA3B70774F05B929696AC8C7E04834CBC4C384A30F52DEDEBB95DA0F455DA35DFFF7180AE93F2C9A00F55CDF96533E346BCA46B832051B8F3CFF94",
             "appid": "3116",
             "clientver": "10597",
-            "clienttime": 1797126114,
-            "key": "f3ae974dd6117b53d2c30e2490782e7d"
+            "clienttime": 1797126893,
+            "key": "47c395240e970ff80778099b222a3538"
           }
         }
       ],
@@ -6522,17 +7254,17 @@
           "clear_default_params": false,
           "raw_params": null,
           "raw_data": {
-            "p": "8F5104E088FDE95EE678E9346910899E72BC4AEE1D0745BD099115A4AE08C53E444474622C6EE8C472BD255A715EC6737F78CBAACA0DBE1B75B1C4993D36DF29D669989759B99343FA75EDD62058366B0282FCF62D9193B53C3012A52C24DEB8C27824C59B4CC039EB1DC9DACF254B7E06A2607E62796F023AAB68D8800E6809",
+            "p": "73CBE848914F9606E5F44139D3DA4FD077F94F4AF234102D9DE0FF0C0B717F10FAF8E706FB6E4C0853908A124B1D39FD70262753D81B28FADCA7A4E905E3F5D493F065432BE90CBDECEAFEE44AEBA1ECD3E97A75B1C9FC31A9F436F6D9E52A67E80F3E00BDD9D1D75A67FF9C822B5EF0CE63F1CFC3288A9977A298BF71031910",
             "appid": 1005,
             "mid": {
               "__input": "mid"
             },
             "clientver": 20489,
             "source": 0,
-            "clienttime": 1797126114074,
+            "clienttime": 1797126893223,
             "uuid": "-",
             "userid": null,
-            "key": "2cd40b3bf3ff171d4f073af056c1703c"
+            "key": "e8ad86f71de5b93e511e7aaa1343d01c"
           }
         }
       ],
@@ -6554,7 +7286,7 @@
           "encrypt": "android",
           "clear_default_params": false,
           "raw_params": {
-            "clienttime": 1797126114,
+            "clienttime": 1797126893,
             "plat": 0
           },
           "raw_data": {
@@ -6567,7 +7299,7 @@
             "list_type": "song",
             "area_code": 1,
             "cover": 2,
-            "p": "03F7EFCE0EF0206FF1E56F5CC088BBB27846937F0CFCCC66A402B08498D15215367DD1C155421DE82EC6B6630A7B41F46A39AF030A3B3F44A9A785B8AB11283023745CCDB23C8FA8F48A47135574DC460425FA2D76A73E5E60038316A57930853A0754D59D827C777C06DA32CAA92FE1AF6DCA985DE85F3A4FE6709B2CA6D78D"
+            "p": "5B75210B80D001D216D78E3586A9E7FB5323C063121871645813D8FE1A9AECD1399542E666422DC04A8EE8740C0257288172A614229BA655305C9824A60A3BEA06CAF7010AF5CA21E561A36E0A0A0FCB7DFFA48C5A3F302ABBC039097B5CF2F7F27C39D145324825B986C3AA206EE8F7C55E64FA1452BA31060103481D2D31B8"
           }
         }
       ],
@@ -6626,7 +7358,7 @@
           "raw_params": {
             "appid": 1005,
             "clientver": 20489,
-            "clienttime": 1797126114,
+            "clienttime": 1797126893,
             "mid": {
               "__input": "mid"
             },
@@ -6640,8 +7372,8 @@
           "raw_data": {
             "plat": 1,
             "userid": null,
-            "p": "8fb31012a6d41cdcc1f978f4dbe740dbbcbe34bcf232e4525e08448fcdf6e00a1c9dbd24903472c4dd1c9531df9b1b0f660e14325753098b186dfec2d81bd593cdfdb9be952352c04754458661120026c2c00f5fc9f14f7c1e6da139d2eb079db32ead2c28d1d35e700fbde5ff12ec1e541b8d23e638dc01a7455e41e14e6b42",
-            "params": "87af5428e0d5d697c1c6db544a849d660d3c1e86eadfb6cbf77cb69c8ea848e6"
+            "p": "8c78f6ce354f827dc58ca0f4e0b94b907610fcf1ca94aeb2462a2adc28b83132ddd6e961691ec9636eaef1ac93538e9be108a45866a972e987dc1191ae57707492db20afddcce1ffc174a39f2964a50a0c4120d131e4481aaf80097c0bb77d381a1b99a0f202dc2e29fdb03fe420cba9d6f2b8bd5fa5192ae9707827362ad739",
+            "params": "75447df87ef10ca6fc6950509570e5d1c8248132e31a5ec17c5f680e7b8ba681"
           }
         }
       ],
@@ -6880,8 +7612,8 @@
             "appid": 1005,
             "clientver": 20489,
             "mid": "MID",
-            "clienttime": 1797126114,
-            "key": "60162986c7bd7709576e0f7c9fa3cdba",
+            "clienttime": 1797126893,
+            "key": "b8cb65ed490719973d309b07cd5f3386",
             "uuid": "-",
             "dfid": "DFID"
           },
@@ -6954,14 +7686,14 @@
           "raw_data": {
             "appid": 1005,
             "clientver": 20489,
-            "clienttime": 1797126114,
+            "clienttime": 1797126893,
             "mid": "MID",
             "uuid": "92cad2d2f981c37b970ee6a026a8cca0",
             "dfid": "DFID",
             "token": {
               "__input": "token"
             },
-            "key": "60162986c7bd7709576e0f7c9fa3cdba",
+            "key": "b8cb65ed490719973d309b07cd5f3386",
             "show_resolution": 1,
             "data": [
               {
@@ -7375,9 +8107,9 @@
               "__input": "token"
             },
             "clientver": "11621",
-            "clienttime": "1797126114804",
+            "clienttime": "1797126893591",
             "srcappid": 2919,
-            "signature": "5b1aac2bfbb055dcfaa8905014550dc3"
+            "signature": "64e770d93b59bdcc30170c2914a5bea7"
           },
           "raw_data": {
             "userid": {
@@ -7421,14 +8153,14 @@
             },
             "clientver": "11621",
             "plat": 1070,
-            "clienttime": 1797126114,
+            "clienttime": 1797126893,
             "uuid": "-",
-            "signature": "be6e975da961e95e137d08f94de26ac3"
+            "signature": "0ba18db6e5c3c2805fbd2571b8f193b3"
           },
           "raw_data": {
             "userid": null,
             "t_userid": null,
-            "p": "3DAC84E812528F8C9FC6DB485ADBFC69E6B1E0CE00607076C117481BB0E36B8EFBA10EF683A01C5A4F28A3BAEC99B80079B5C8F00490E944E4D59C6AA73F0CFBD0DFFF6E6CD81CD6F13DD278EB24949A12F071DC786C1C15855EF38295A219C53AC2158C5BD3DBC1C8157F6EA0CCE54C045B0F1CF51090BFAE8BE5299E83AE60",
+            "p": "A7F62DFCD0838342238982452BCCCB94BE0D7183EF2FC4E7FB95F36886BC6F30A2628C21D26521809C927E6BDCFD2344D37D99CE8A5F3987D670581DCF88A18D41CF231D83D0EDCDDFB488888C2AE65763BF9E0A3E4C59D7DC8CC8794A41035414158C5FD9F805F5BAFE0D08043775B52AB90FA8D08A51BBAE53C57BD511B549",
             "area_code": "1",
             "list_type": null,
             "cover": 2,
@@ -7464,14 +8196,14 @@
             },
             "clientver": "11621",
             "plat": 1070,
-            "clienttime": 1797126114,
+            "clienttime": 1797126893,
             "uuid": "-",
-            "signature": "ab78a3eaa919d7158c0874d381200feb"
+            "signature": "a517eb587b9930b5afd7550cebedf42e"
           },
           "raw_data": {
             "userid": null,
             "t_userid": null,
-            "p": "3DAC84E812528F8C9FC6DB485ADBFC69E6B1E0CE00607076C117481BB0E36B8EFBA10EF683A01C5A4F28A3BAEC99B80079B5C8F00490E944E4D59C6AA73F0CFBD0DFFF6E6CD81CD6F13DD278EB24949A12F071DC786C1C15855EF38295A219C53AC2158C5BD3DBC1C8157F6EA0CCE54C045B0F1CF51090BFAE8BE5299E83AE60",
+            "p": "A7F62DFCD0838342238982452BCCCB94BE0D7183EF2FC4E7FB95F36886BC6F30A2628C21D26521809C927E6BDCFD2344D37D99CE8A5F3987D670581DCF88A18D41CF231D83D0EDCDDFB488888C2AE65763BF9E0A3E4C59D7DC8CC8794A41035414158C5FD9F805F5BAFE0D08043775B52AB90FA8D08A51BBAE53C57BD511B549",
             "area_code": "1",
             "list_type": 1,
             "cover": 2,
@@ -7589,8 +8321,8 @@
           "raw_params": null,
           "raw_data": {
             "ad_id": 12307537187,
-            "play_end": 1797126114938,
-            "play_start": 1797126084938
+            "play_end": 1797126893683,
+            "play_start": 1797126863683
           }
         }
       ],
@@ -7679,26 +8411,6 @@
   "failures": [
     [
       "import_playlist",
-      "no useAxios call captured"
-    ],
-    [
-      "listen_together_chat",
-      "no useAxios call captured"
-    ],
-    [
-      "listen_together_discovery",
-      "no useAxios call captured"
-    ],
-    [
-      "listen_together_music",
-      "no useAxios call captured"
-    ],
-    [
-      "listen_together_room",
-      "no useAxios call captured"
-    ],
-    [
-      "listen_together_study",
       "no useAxios call captured"
     ],
     [

@@ -1,8 +1,6 @@
 # 端点参数速查
 
-由 oracle 录制自动生成（spec/requests.json）。参数名为输入侧名称。
-
-模板可调用 219 个；另有 4 个云歌单方法（playlist_*）；未覆盖 23 个（见文末）。
+模板可调用 224 个 + 云歌单 4 个 = 228/246；未覆盖 18 个。
 
 ## `ai_recommend`
 `POST /recommend` · x-router: `songlistairec.kugou.com`
@@ -368,6 +366,69 @@
 `POST /playque/devque/v1/get_latest_songs`
 
 参数: `token`, `userid`, `pagesize`
+
+## `listen_together_chat`（多操作）
+
+- **history** — `POST /rmservice/v1/group/msg_history`
+- **send** — `POST /rmservice/v1/group/chat`
+
+参数: `operation`（必填，取上面操作名）
+
+## `listen_together_discovery`（多操作）
+
+- **channel_search** — `GET /v1/search/channel`
+- **genting_recommend** — `POST /v1/genting/recommend`
+- **genting_square** — `GET /v1/genting/square`
+- **genting_streamers** — `GET /v1/genting/get_streamer_list`
+- **kugroup_square** — `GET /v1/kugroup/square`
+- **kugroup_streamers** — `GET /v1/kugroup/get_streamer_list`
+- **privilege** — `GET /v1/privilege/operate`
+- **recent_rooms** — `GET /v3/user/recent_room_dynamic`
+
+参数: `operation`（必填，取上面操作名）
+
+## `listen_together_music`（多操作）
+
+- **detail** — `GET /youth/v1/genting/get_musicroom_info`
+- **history** — `GET /youth/v1/genting/history`
+- **initialize** — `POST /youth/v1/genting/init_musicroom`
+- **list** — `POST /youth/v2/genting/recommend`
+- **members** — `GET /youth/v1/genting/get_musicroom_member`
+- **music_add** — `POST /youth/v1/genting/music_add`
+- **order_song** — `POST /youth/v1/genting/order_song`
+- **playback_url** — `POST /youth/v1/genting/music_reqcmd`
+- **player_operation** — `POST /youth/v1/genting/music_player_opr`
+- **playlist** — `POST /youth/v1/genting/music_fetch_list`
+- **recent_playlist** — `POST /youth/v1/genting/music_recent_list`
+- **remove_song** — `POST /youth/v1/genting/remove_song`
+- **song_order_list** — `GET /youth/v1/genting/song_order_list`
+- **switch_song** — `POST /youth/v1/genting/music_sw`
+- **sync_player** — `POST /youth/v1/genting/music_sync_player`
+
+参数: `operation`（必填，取上面操作名）
+
+## `listen_together_room`（多操作）
+
+- **check_minor** — `GET /v1/risk/check_minor`
+- **create** — `POST /rmservice/v1/group/create`
+- **join** — `POST /rmservice/v1/group/join`
+- **state** — `POST /rmservice/v1/group/info`
+- **update_chat** — `POST /rmservice/v1/group/update_info`
+
+参数: `operation`（必填，取上面操作名）
+
+## `listen_together_study`（多操作）
+
+- **configure** — `POST /v1/user/make_room`
+- **created_rooms** — `GET /v1/study/user_create_room_list`
+- **delete_created_room** — `DELETE /youth/v1/room/delete_room`
+- **detail** — `GET /v1/room/get_room_detail`
+- **list** — `GET /v1/room/get_room_list_by_tag`
+- **members** — `GET /v1/room/get_member_list`
+- **playlist** — `POST /v1/music/fetch_list`
+- **sync_player** — `POST /v1/music/sync_player`
+
+参数: `operation`（必填，取上面操作名）
 
 ## `login`
 `POST /v9/login_by_pwd` · x-router: `login.user.kugou.com`
@@ -1102,11 +1163,6 @@
 ## 未覆盖（需专门适配器）
 
 - `import_playlist`：no useAxios call captured
-- `listen_together_chat`：no useAxios call captured
-- `listen_together_discovery`：no useAxios call captured
-- `listen_together_music`：no useAxios call captured
-- `listen_together_room`：no useAxios call captured
-- `listen_together_study`：no useAxios call captured
 - `login_openplat`：no useAxios call captured
 - `login_qq_qr_check`：no useAxios call captured
 - `login_qq_qr_create`：no useAxios call captured
