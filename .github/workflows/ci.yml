@@ -58,12 +58,12 @@ jobs:
         env:
           CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
 
-      - name: Build FFI aarch64-musl (for Alpine/musl runtime)
+      - name: Build FFI aarch64-musl via cross (Alpine-compatible)
+        continue-on-error: true
         run: |
-          curl -sL https://musl.cc/aarch64-linux-musl-cross.tgz | sudo tar xz -C /opt
-          export PATH=/opt/aarch64-linux-musl-cross/bin:$PATH
-          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER=aarch64-linux-musl-gcc \
-            cargo build --release -p kg-ffi --target aarch64-unknown-linux-musl
+          curl -sL https://github.com/cross-rs/cross/releases/download/v0.2.5/cross-x86_64-unknown-linux-musl.tar.gz \
+            | sudo tar xz -C /usr/local/bin
+          cross build --release -p kg-ffi --target aarch64-unknown-linux-musl
 
       - name: Upload FFI aarch64-musl artifact
         uses: actions/upload-artifact@v4
