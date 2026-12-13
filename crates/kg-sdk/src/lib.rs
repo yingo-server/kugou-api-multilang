@@ -1808,6 +1808,84 @@ impl<'a> KgClient<'a> {
         let payload = json!({ "total_ver": total_ver, "data": resource });
         self.inner.cloud_call("/v1/modify_list_pic", &payload)
     }
+
+    // ---------- 用户资料（user 服务独立鉴权） ----------
+
+    /// 修改个人资料（昵称/性别/生日/头像/地区/签名/标签）
+    ///
+    /// 对照 module/user_update.js：不走签名，body 带 key(signParamsKey) 与
+    /// p(RSA-NOPADDING({clienttime, token}).toUpperCase())
+    pub fn user_update(
+        &self,
+        fields: &std::collections::HashMap<String, String>,
+    ) -> Result<KgResponse<Value>, KgError> {
+        const NULLABLE: &[&str] = &["signature", "tags", "birthday"];
+        const ALLOWED: &[&str] = &[
+            "nickname",
+            "sex",
+            "birthday",
+            "photo",
+            "province",
+            "city",
+            "memo",
+            "signature",
+            "tags",
+        ];
+        let mut data = serde_json::Map::new();
+        for key in ALLOWED {
+            if let Some(v) = fields.get(*key) {
+                if v.is_empty() && !NULLABLE.contains(key) {
+                    continue;
+                }
+                data.insert((*key).to_string(), json!(v));
+            }
+        }
+        if data.is_empty() {
+            return Err(KgError::missing_param("至少一个待修改字段"));
+        }
+
+        let jar = &self.inner.jar;
+        let token = jar.credential.token.clone();
+        if token.is_empty() {
+            return Err(KgError::missing_param("token（需登录）"));
+        }
+        let userid: i64 = jar.credential.userid.parse().unwrap_or(0);
+        let mid = jar.credential.mid.clone();
+        let clienttime = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs())
+            .unwrap_or(0);
+        let key = kg_core::sign::sign_params_key(clienttime, false);
+        let p = kg_core::rsa::rsa_raw_encrypt_hex(
+            format!("{{\"clienttime\":{clienttime},\"token\":\"{token}\"}}").as_bytes(),
+            false,
+        )
+        .map_err(KgError::crypto)?
+        .to_uppercase();
+
+        let body = json!({
+            "clienttime": clienttime,
+            "appid": 1005u32,
+            "clientver": 20489u32,
+            "mid": mid,
+            "uuid": "-",
+            "userid": userid,
+            "key": key,
+            "p": p,
+            "data": data,
+        });
+
+        let cfg = RequestConfig {
+            base_url: "http://update.user.kugou.com".into(),
+            url: "/v1/update_userinfo".into(),
+            method: "POST".into(),
+            data: Some(body),
+            clear_default_params: true,
+            not_signature: true,
+            ..Default::default()
+        };
+        self.inner.call(cfg)
+    }
 }
 
 /// 便捷构造：从规格表读取接口元信息（供动态调用场景）

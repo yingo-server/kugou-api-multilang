@@ -98,17 +98,19 @@ spec/endpoints.json 中每个端点带 `verified` 标记（逐族 oracle 实测�
 
 
 
+
 ## API 可用性（真实状态）
 
-> 是否全部可用：**228/246（92%）**，不是全部。
+> 是否全部可用：**229/246（93%）**，不是全部。
 
 | 类别 | 数量 |
 |---|---|
 | 模板驱动 `call_endpoint(name, inputs)` | 224 |
 | 云歌单适配器 `playlist_*` | 4 |
-| 未覆盖 | 18 |
+| 手写适配器（`user_update`） | 1 |
+| 未覆盖 | 17 |
 
-未覆盖：`import_playlist`, `login_openplat`, `login_qq_qr_check`, `login_qq_qr_create`, `login_qr_create`, `login_wx_check`, `login_wx_create`, `playlist_pic_upload`, `user_batch_union_vipinfo`, `user_batch_union_vipinfo_v1`, `user_cloud_upload`, `user_listen_report`, `user_preference_update`, `user_update`, `user_update_avatar`, `user_visitors`, `youth_playhistory_get`, `youth_playhistory_upload`
+未覆盖：`import_playlist`, `login_openplat`, `login_qq_qr_check`, `login_qq_qr_create`, `login_qr_create`, `login_wx_check`, `login_wx_create`, `playlist_pic_upload`, `user_batch_union_vipinfo`, `user_batch_union_vipinfo_v1`, `user_cloud_upload`, `user_listen_report`, `user_preference_update`, `user_update_avatar`, `user_visitors`, `youth_playhistory_get`, `youth_playhistory_upload`
 
-模板只映射**参数名与调用路径**，响应原样透传。工厂型端点用 `operation` 参数选择动作。
+模板只映射参数名与调用路径，响应原样透传；工厂型端点用 `operation` 参数选动作。
 参数速查：[`docs/ENDPOINTS.md`](docs/ENDPOINTS.md)。
