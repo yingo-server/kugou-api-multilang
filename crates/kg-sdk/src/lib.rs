@@ -3294,8 +3294,7 @@ impl<'a> KgClient<'a> {
             .nth(1)
             .and_then(|s| s.split(')').next())
             .unwrap_or("")
-            .replace('\'', "")
-            .replace('"', "");
+            .replace(['\'', '"'], "");
         let parts: Vec<&str> = body.split(',').collect();
         let code = parts
             .first()
