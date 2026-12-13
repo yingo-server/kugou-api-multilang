@@ -25,7 +25,7 @@ jobs:
       - name: Install Rust toolchain (stable — supports edition2024 manifests)
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: wasm32-unknown-unknown,aarch64-unknown-linux-gnu,x86_64-pc-windows-gnu,aarch64-apple-darwin
+          targets: wasm32-unknown-unknown,aarch64-unknown-linux-gnu,x86_64-pc-windows-gnu,aarch64-apple-darwin,aarch64-unknown-linux-musl
 
       - name: Install sccache
         uses: mozilla-actions/sccache-action@v0.0.9
@@ -57,6 +57,20 @@ jobs:
           cargo build --release -p kg-core -p kg-sdk -p kg-ffi --target aarch64-unknown-linux-gnu
         env:
           CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
+
+      - name: Build FFI aarch64-musl (for Alpine/musl runtime)
+        run: |
+          curl -sL https://musl.cc/aarch64-linux-musl-cross.tgz | sudo tar xz -C /opt
+          export PATH=/opt/aarch64-linux-musl-cross/bin:$PATH
+          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER=aarch64-linux-musl-gcc \
+            cargo build --release -p kg-ffi --target aarch64-unknown-linux-musl
+
+      - name: Upload FFI aarch64-musl artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kg-ffi-aarch64-musl
+          path: target/aarch64-unknown-linux-musl/release/libkg_ffi.so
+          retention-days: 14
 
       - name: Upload FFI aarch64 artifact
         uses: actions/upload-artifact@v4
