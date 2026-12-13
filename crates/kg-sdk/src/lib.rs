@@ -2380,6 +2380,90 @@ impl<'a> KgClient<'a> {
         };
         self.inner.call(cfg)
     }
+
+    /// 修改头像：先上传图床（multipart），再把返回文件名写入 photo 字段
+    /// 对照 module/user_update_avatar.js
+    pub fn user_update_avatar(
+        &self,
+        image: &[u8],
+        filename: Option<&str>,
+        extra_fields: &std::collections::HashMap<String, String>,
+    ) -> Result<KgResponse<Value>, KgError> {
+        if !is_image(image) {
+            return Err(KgError::missing_param(
+                "imgFile（需 PNG/JPEG/GIF/BMP/WEBP 图片字节）",
+            ));
+        }
+        let (y, m, d) = civil_from_days((now_secs() / 86400) as i64);
+        let md5 = kg_core::aes::md5_hex(format!("{y:04}{m:02}{d:02}hewry678WEK23D").as_bytes());
+        let fname = filename.unwrap_or("avatar.jpg");
+
+        // 手工构造 multipart/form-data
+        let boundary = format!("----kgsdk{}", now_secs());
+        let mut body: Vec<u8> = Vec::new();
+        let mut field = |name: &str, val: &str| {
+            body.extend_from_slice(format!("--{boundary}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n{val}\r\n").as_bytes());
+        };
+        field("type", "kugouicon");
+        field("md5", &md5);
+        body.extend_from_slice(
+            format!(
+                "--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{fname}\"\r\nContent-Type: application/octet-stream\r\n\r\n"
+            )
+            .as_bytes(),
+        );
+        body.extend_from_slice(image);
+        body.extend_from_slice(format!("\r\n--{boundary}--\r\n").as_bytes());
+
+        let mut headers = std::collections::BTreeMap::new();
+        headers.insert(
+            "Content-Type".into(),
+            format!("multipart/form-data; boundary={boundary}"),
+        );
+        let cfg = RequestConfig {
+            base_url: "http://imgphp.kugou.com/imageupload".into(),
+            url: "/post.php".into(),
+            method: "POST".into(),
+            raw_body_bytes: Some(body),
+            clear_default_params: true,
+            not_signature: true,
+            extra_headers: headers,
+            ..Default::default()
+        };
+        let upload = self.inner.call(cfg)?;
+        let up = upload.raw.clone().unwrap_or(Value::Null);
+        let ok = up
+            .get("IsSuccess")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(false);
+        let file_name = up
+            .get("FileName")
+            .and_then(|v| v.as_array())
+            .and_then(|a| a.first())
+            .and_then(|v| v.as_str())
+            .unwrap_or("")
+            .to_string();
+        if !ok || file_name.is_empty() {
+            return Err(KgError::bad_response(
+                "图床上传失败（IsSuccess/FileName 缺失）",
+            ));
+        }
+
+        // 第二步：把 photo 写入资料
+        let mut fields = extra_fields.clone();
+        fields.insert("photo".to_string(), file_name.clone());
+        let mut resp = self.user_update(&fields)?;
+        if let Some(d) = resp.data.as_mut() {
+            if let Some(obj) = d.as_object_mut() {
+                obj.insert("photo".into(), json!(file_name));
+                obj.insert(
+                    "pic".into(),
+                    json!(format!("http://c1.kgimg.com/v2/kugouicon/{file_name}")),
+                );
+            }
+        }
+        Ok(resp)
+    }
 }
 
 /// 便捷构造：从规格表读取接口元信息（供动态调用场景）
