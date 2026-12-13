@@ -105,6 +105,8 @@ pub struct RequestConfig {
     pub encrypt_key: bool,
     /// 追加头
     pub extra_headers: BTreeMap<String, String>,
+    /// 原样请求体（用于签名依赖键序的场景，优先于 data）
+    pub raw_body: Option<String>,
 }
 
 pub const DEFAULT_BASE_URL: &str = "https://gateway.kugou.com";
@@ -277,7 +279,10 @@ impl<'a> Client<'a> {
         };
         let url = format!("{}{}", base, cfg.url);
 
-        let body = cfg.data.as_ref().map(|d| d.to_string().into_bytes());
+        let body = match &cfg.raw_body {
+            Some(raw) => Some(raw.clone().into_bytes()),
+            None => cfg.data.as_ref().map(|d| d.to_string().into_bytes()),
+        };
         Ok((url, headers, query, body))
     }
 

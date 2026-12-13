@@ -44,6 +44,42 @@ pub struct PlaylistUpdateOptions {
     pub kind: i64,
 }
 
+/// 访客接口签名（对照 module/user_visitors.js）
+/// s = 排序后 "k=v" 拼接；signature = md5(SALT + s + JSON(data) + SALT)
+#[allow(clippy::too_many_arguments)]
+pub fn user_visitors_signature(
+    clienttime: u64,
+    mid: &str,
+    dfid: &str,
+    userid: i64,
+    p: &str,
+    page: i64,
+    busi_type: Option<&str>,
+    clientver: u32,
+    appid: u32,
+) -> String {
+    const SALT: &str = "OIlwieks28dk2k092lksi2UIkp";
+    let mut data_json =
+        format!("{{\"userid\":{userid},\"t_userid\":{userid},\"p\":\"{p}\",\"page\":{page}");
+    if let Some(bt) = busi_type {
+        data_json.push_str(&format!(",\"busi_type\":\"{bt}\""));
+    }
+    data_json.push('}');
+
+    let mut kv = vec![
+        ("appid".to_string(), appid.to_string()),
+        ("clienttime".to_string(), clienttime.to_string()),
+        ("clientver".to_string(), clientver.to_string()),
+        ("dfid".to_string(), dfid.to_string()),
+        ("mid".to_string(), mid.to_string()),
+        ("plat".to_string(), "1".to_string()),
+        ("uuid".to_string(), "-".to_string()),
+    ];
+    kv.sort_by(|a, b| a.0.cmp(&b.0));
+    let s: String = kv.iter().map(|(k, v)| format!("{k}={v}")).collect();
+    kg_core::aes::md5_hex(format!("{SALT}{s}{data_json}{SALT}").as_bytes())
+}
+
 /// 高层客户端：注入 Transport，暴露统一字段 API
 pub struct KgClient<'a> {
     inner: Client<'a>,
@@ -1886,6 +1922,85 @@ impl<'a> KgClient<'a> {
         };
         self.inner.call(cfg)
     }
+
+    /// 访客列表（usercenter 服务独立鉴权）
+    /// 对照 module/user_visitors.js：p=RSA-NOPADDING 右零填充，signature=MD5(盐+排序query+data+盐)
+    pub fn user_visitors(
+        &self,
+        page: i64,
+        busi_type: Option<&str>,
+    ) -> Result<KgResponse<Value>, KgError> {
+        let jar = &self.inner.jar;
+        let token = jar.credential.token.clone();
+        if token.is_empty() {
+            return Err(KgError::missing_param("token（需登录）"));
+        }
+        let userid: i64 = jar.credential.userid.parse().unwrap_or(0);
+        let mid = jar.credential.mid.clone();
+        let dfid = jar.extra.get("dfid").cloned().unwrap_or_else(|| "-".into());
+        let clienttime = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs())
+            .unwrap_or(0);
+        let clientver: u32 = 20809;
+        let appid: u32 = 1005;
+
+        // p = RSA-NOPADDING(右零填充 128B) 的 JSON
+        let p_plain =
+            format!("{{\"clienttime\":{clienttime},\"token\":\"{token}\",\"t_userid\":{userid}}}");
+        let p = kg_core::rsa::rsa_raw_encrypt_hex_right_pad(p_plain.as_bytes(), false)
+            .map_err(KgError::crypto)?
+            .to_uppercase();
+
+        // data 按 JS 插入顺序手工构造（serde_json::Map 默认按键排序，签名会不一致）
+        let mut data_json =
+            format!("{{\"userid\":{userid},\"t_userid\":{userid},\"p\":\"{p}\",\"page\":{page}");
+        if let Some(bt) = busi_type {
+            data_json.push_str(&format!(",\"busi_type\":\"{bt}\""));
+        }
+        data_json.push('}');
+
+        let signature = user_visitors_signature(
+            clienttime, &mid, &dfid, userid, &p, page, busi_type, clientver, appid,
+        );
+
+        let mut params = serde_json::Map::new();
+        params.insert("dfid".into(), json!(dfid));
+        params.insert("plat".into(), json!("1"));
+        params.insert("clienttime".into(), json!(clienttime.to_string()));
+        params.insert("mid".into(), json!(mid));
+        params.insert("uuid".into(), json!("-"));
+        params.insert("clientver".into(), json!(clientver.to_string()));
+        params.insert("appid".into(), json!(appid.to_string()));
+        params.insert("signature".into(), json!(signature));
+
+        let mut headers = std::collections::BTreeMap::new();
+        headers.insert(
+            "Content-Type".into(),
+            "text/plain; charset=ISO-8859-1".to_string(),
+        );
+        headers.insert(
+            "User-Agent".into(),
+            format!("Android15-1070-{clientver}-201-0-User-wifi"),
+        );
+        headers.insert("KG-RC".into(), "1".into());
+        headers.insert("KG-Rec".into(), "1".into());
+        headers.insert("KG-THash".into(), "3980f3c".into());
+
+        let cfg = RequestConfig {
+            base_url: "http://usercenter.kugou.com".into(),
+            url: "/v2/get_visitors".into(),
+            method: "POST".into(),
+            params,
+            // 原样字节：签名依赖键序，不能让 serde 重排
+            raw_body: Some(data_json),
+            clear_default_params: true,
+            not_signature: true,
+            extra_headers: headers,
+            ..Default::default()
+        };
+        self.inner.call(cfg)
+    }
 }
 
 /// 便捷构造：从规格表读取接口元信息（供动态调用场景）
@@ -1909,6 +2024,15 @@ pub fn error_table() -> BTreeMap<String, Value> {
 
 #[cfg(test)]
 mod tests {
+
+    #[test]
+    fn user_visitors_signature_matches_oracle() {
+        // 期望值由 NodeJS 原项目同一公式算出（SALT + 排序query + JSON(data) + SALT 的 md5）
+        let sig = crate::user_visitors_signature(
+            1700000000, "MID123", "-", 1666835066, "ABC", 1, None, 20809, 1005,
+        );
+        assert_eq!(sig, "005b36a493bb5f5c17e592bf2ead8455");
+    }
     use super::*;
     use kg_core::models::QualityTier;
     use kg_core::request::HttpResponse;

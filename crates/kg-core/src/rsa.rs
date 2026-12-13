@@ -265,6 +265,31 @@ pub fn rsa_pkcs1v15_encrypt_hex(message: &[u8], lite: bool) -> Result<String, St
     Ok(crate::aes::hex_encode(&out))
 }
 
+/// RSA NOPADDING，消息左对齐、右侧零填充到模长（对齐 user_visitors.js 的 Buffer.alloc(128) 写法）
+pub fn rsa_raw_encrypt_hex_right_pad(message: &[u8], lite: bool) -> Result<String, String> {
+    let modulus = BigUint::from_bytes_be(
+        &crate::aes::hex_decode(if lite {
+            RSA_MODULUS_LITE_HEX
+        } else {
+            RSA_MODULUS_STD_HEX
+        })
+        .ok_or("bad modulus")?,
+    );
+    let key_len = modulus.bits().div_ceil(8) as usize;
+    if message.len() > key_len {
+        return Err("Data length exceeds key size".into());
+    }
+    let mut padded = vec![0u8; key_len];
+    padded[..message.len()].copy_from_slice(message);
+    let m = BigUint::from_bytes_be(&padded);
+    let c = m.modpow(&BigUint::from(RSA_E), &modulus);
+    let bytes = c.to_bytes_be();
+    let mut out = vec![0u8; key_len];
+    let start = key_len - bytes.len();
+    out[start..].copy_from_slice(&bytes);
+    Ok(crate::aes::hex_encode(&out))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
