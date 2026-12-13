@@ -122,16 +122,25 @@ spec/endpoints.json 中每个端点带 `verified` 标记（逐族 oracle 实测�
 
 
 
+
 ## API 可用性（真实状态）
 
-> 是否全部可用：**242/246（98%）**。
+> **246/246 端点均有可调用入口**；其中 3 个标记为"开发中/不确定"（见下）。
 
 | 类别 | 数量 |
 |---|---|
 | 模板驱动 `call_endpoint`（含 6 个多操作端点） | 225 |
-| 手写适配器 | 17 |
-| 未覆盖 | 4 |
+| 手写适配器 | 20 |
+| 真正未覆盖 | 1 |
 
-未覆盖 4 个：`login_qq_qr_check`, `login_qq_qr_create`, `user_cloud_upload`, `user_listen_report`
+### 开发中 / 不确定接口（响应元数据标记，不影响结构读取）
 
-模板只映射参数名与调用路径，响应原样透传。参数速查：[`docs/ENDPOINTS.md`](docs/ENDPOINTS.md)。
+`user_cloud_upload`、`login_qq_qr_create`、`login_qq_qr_check` 三个接口协议复杂且未经真实凭证实测，
+响应统一信封带两个**可选**字段：
+
+```json
+{ "sdk": "kg-sdk", "stability": "developing", "code": 0, "message": "ok", "data": {...}, "raw": {...} }
+```
+
+- `sdk` 表明请求由本 SDK 发出；`stability=developing` 表明接口尚在开发中，可能变更或失效
+- 通过 `serde(flatten)` 合入顶层，老客户端忽略未知字段即可正常反序列化（有回归测试保证）

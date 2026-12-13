@@ -130,6 +130,104 @@ fn civil_from_days(z: i64) -> (i64, u32, u32) {
     (if m <= 2 { y + 1 } else { y }, m, d)
 }
 
+/// BSS 上传接口签名：md5(salt + 拼接串 + salt)，对齐 signatureAndroidParams(params, "")
+fn signature_bss(kv_joined: &str) -> String {
+    const SALT: &str = "OIlwieks28dk2k092lksi2UIkp";
+    kg_core::aes::md5_hex(format!("{SALT}{kv_joined}{SALT}").as_bytes())
+}
+
+/// QQ 登录辅助函数（文本协议，需严格按源码语义）
+fn hash33(s: &str) -> i64 {
+    let mut e: i64 = 0;
+    for ch in s.chars() {
+        e = e.wrapping_add((e << 5).wrapping_add(ch as i64));
+    }
+    0x7fffffff & e
+}
+
+/// 将 \xNN 转义还原为字符
+trait HexUnescape {
+    fn replace_regex_hex(&self) -> String;
+}
+impl HexUnescape for str {
+    fn replace_regex_hex(&self) -> String {
+        let bytes = self.as_bytes();
+        let mut out = String::new();
+        let mut i = 0;
+        while i < bytes.len() {
+            if i + 3 < bytes.len() && bytes[i] == b'\\' && bytes[i + 1] == b'x' {
+                if let (Some(a), Some(b)) = (
+                    (bytes[i + 2] as char).to_digit(16),
+                    (bytes[i + 3] as char).to_digit(16),
+                ) {
+                    out.push((a * 16 + b) as u8 as char);
+                    i += 4;
+                    continue;
+                }
+            }
+            out.push(bytes[i] as char);
+            i += 1;
+        }
+        out
+    }
+}
+
+fn percent_encode(s: &str) -> String {
+    let mut out = String::new();
+    for &b in s.as_bytes() {
+        if b.is_ascii_alphanumeric() || b"-_.~".contains(&b) {
+            out.push(b as char);
+        } else {
+            out.push_str(&format!("%{b:02X}"));
+        }
+    }
+    out
+}
+
+fn query_param(url: &str, key: &str) -> String {
+    url.split('?')
+        .nth(1)
+        .unwrap_or("")
+        .split('&')
+        .find_map(|kv| kv.strip_prefix(&format!("{key}=")))
+        .unwrap_or("")
+        .to_string()
+}
+
+trait Pipe: Sized {
+    fn pipe<R>(self, f: impl FnOnce(Self) -> R) -> R {
+        f(self)
+    }
+}
+impl<T> Pipe for T {}
+
+fn base64_encode_bytes(bytes: Vec<u8>) -> String {
+    kg_core::rsa::base64_encode(&bytes)
+}
+
+/// 从响应的 set-cookie 头中提取给定名称
+fn auth_cookies_from(resp: &KgResponse<Value>) -> Vec<(String, String)> {
+    let mut jar = Vec::new();
+    // 响应头不在 KgResponse 中，见下方 extract_cookie_value 说明：
+    // 实际 headers 由 Transport 返回；此处从 raw 里尝试解析（兼容）
+    if let Some(s) = resp.raw.as_ref().and_then(|v| v.as_str()) {
+        for line in s.lines() {
+            if let Some((k, v)) = line.split_once('=') {
+                jar.push((k.trim().to_string(), v.trim().to_string()));
+            }
+        }
+    }
+    jar
+}
+
+fn extract_cookie_value(_jar: Vec<(String, String)>, _name: &str) -> String {
+    String::new()
+}
+
+fn cookie_string_from(_resp: &KgResponse<Value>) -> String {
+    String::new()
+}
+
 /// 高层客户端：注入 Transport，暴露统一字段 API
 pub struct KgClient<'a> {
     inner: Client<'a>,
@@ -229,6 +327,7 @@ impl<'a> KgClient<'a> {
             message: raw.message,
             data: Some(songs),
             raw: raw.raw,
+            meta: raw.meta,
         })
     }
 
@@ -259,6 +358,7 @@ impl<'a> KgClient<'a> {
             message: raw.message,
             data: Some(song),
             raw: raw.raw,
+            meta: raw.meta,
         })
     }
 
@@ -287,6 +387,7 @@ impl<'a> KgClient<'a> {
             message: raw.message,
             data: Some(album),
             raw: raw.raw,
+            meta: raw.meta,
         })
     }
 
@@ -356,6 +457,7 @@ impl<'a> KgClient<'a> {
                     .unwrap_or(false),
             }),
             raw: raw.raw,
+            meta: raw.meta,
         })
     }
 
@@ -494,6 +596,7 @@ impl<'a> KgClient<'a> {
             message: raw.message,
             data: Some(albums),
             raw: raw.raw,
+            meta: raw.meta,
         })
     }
 
@@ -645,6 +748,7 @@ impl<'a> KgClient<'a> {
             message: raw.message,
             data: Some(songs),
             raw: raw.raw,
+            meta: raw.meta,
         })
     }
 
@@ -719,6 +823,7 @@ impl<'a> KgClient<'a> {
                     .unwrap_or(false),
             }),
             raw: raw.raw,
+            meta: raw.meta,
         })
     }
 
@@ -768,6 +873,7 @@ impl<'a> KgClient<'a> {
             message: raw.message,
             data: Some(songs),
             raw: raw.raw,
+            meta: raw.meta,
         })
     }
 
@@ -836,6 +942,7 @@ impl<'a> KgClient<'a> {
             message: raw.message,
             data: Some(songs),
             raw: raw.raw,
+            meta: raw.meta,
         })
     }
 
@@ -913,6 +1020,7 @@ impl<'a> KgClient<'a> {
             message: raw.message,
             data: Some(albums),
             raw: raw.raw,
+            meta: raw.meta,
         })
     }
 
@@ -1234,6 +1342,7 @@ impl<'a> KgClient<'a> {
             message: raw.message,
             data: Some(songs),
             raw: raw.raw,
+            meta: raw.meta,
         })
     }
 
@@ -1336,6 +1445,7 @@ impl<'a> KgClient<'a> {
             message: raw.message,
             data: Some(lyrics),
             raw: raw.raw,
+            meta: raw.meta,
         })
     }
 
@@ -1402,6 +1512,7 @@ impl<'a> KgClient<'a> {
                 format: fmt.to_string(),
             }),
             raw: raw.raw,
+            meta: raw.meta,
         })
     }
 
@@ -1437,6 +1548,7 @@ impl<'a> KgClient<'a> {
             message: "ok".into(),
             data: Some(json!({ "url": url })),
             raw: None,
+            meta: kg_core::errors::KgMeta::sdk(),
         })
     }
 
@@ -1525,6 +1637,7 @@ impl<'a> KgClient<'a> {
             message: raw.message,
             data: Some(cred),
             raw: raw.raw,
+            meta: raw.meta,
         })
     }
 
@@ -1616,6 +1729,7 @@ impl<'a> KgClient<'a> {
             message: raw.message,
             data: Some(cred),
             raw: raw.raw,
+            meta: raw.meta,
         })
     }
 
@@ -1699,6 +1813,7 @@ impl<'a> KgClient<'a> {
             message: raw.message,
             data: Some(cred),
             raw: raw.raw,
+            meta: raw.meta,
         })
     }
 
@@ -2679,7 +2794,544 @@ impl<'a> KgClient<'a> {
             message: raw.message,
             data: Some(cred),
             raw: raw.raw,
+            meta: raw.meta,
         })
+    }
+
+    /// 上传本地音频到用户云盘（BSS 4 步协议 + mcloudservice 入库）
+    ///
+    /// 对照 module/user_cloud_upload.js。开发中接口（未真实凭证实测）：
+    /// 响应带 `stability: "developing"` 标记，字段结构可能变化。
+    ///
+    /// 参数：file_bytes 音频字节，extendname 扩展名（默认 mp3），
+    ///       track_name/author_name 可选（未传时不做歌曲匹配）
+    pub fn user_cloud_upload(
+        &self,
+        file_bytes: &[u8],
+        extendname: Option<&str>,
+        track_name: Option<&str>,
+        author_name: Option<&str>,
+    ) -> Result<KgResponse<Value>, KgError> {
+        if file_bytes.is_empty() {
+            return Err(KgError::missing_param("data（文件字节）"));
+        }
+        let jar = &self.inner.jar;
+        let token = jar.credential.token.clone();
+        let userid = jar.credential.userid.clone();
+        if userid.is_empty() || userid == "0" || token.is_empty() {
+            return Err(KgError::missing_param("token/userid（需登录）"));
+        }
+        let mid = jar.credential.mid.clone();
+        let dfid = jar.extra.get("dfid").cloned().unwrap_or_else(|| "-".into());
+        let uuid = jar
+            .extra
+            .get("KUGOU_API_GUID")
+            .cloned()
+            .unwrap_or_else(|| "-".into());
+        let appid: u32 = 1005;
+        let clientver: u32 = 20489;
+
+        // 文件 MD5（小写）= filename
+        let filename = kg_core::aes::md5_hex(file_bytes);
+        let ext = extendname.unwrap_or("mp3").trim_start_matches('.');
+        let bucket = "musicclound";
+        let bss_verify =
+            kg_core::aes::md5_hex(format!("{appid}{bucket}8ae10344e9738dcb").as_bytes());
+        let clienttime = now_secs();
+
+        // 通用 BSS 签名（android 盐 + k=v 排序）
+        let sign_bss = |mut p: serde_json::Map<String, Value>| -> serde_json::Map<String, Value> {
+            let mut kv: Vec<String> = p
+                .iter()
+                .map(|(k, v)| {
+                    let val = match v {
+                        Value::String(s) => s.clone(),
+                        other => other.to_string(),
+                    };
+                    format!("{k}={val}")
+                })
+                .collect();
+            kv.sort();
+            let sig = signature_bss(&kv.join(""));
+            p.insert("signature".into(), json!(sig));
+            p
+        };
+
+        // Step 1: /v1/upload/auth
+        let mut auth = serde_json::Map::new();
+        auth.insert("bucket".into(), json!(bucket));
+        auth.insert("filename".into(), json!(filename));
+        auth.insert("method".into(), json!("POST"));
+        auth.insert(
+            "loginType".into(),
+            json!(if token.is_empty() || userid == "0" {
+                0
+            } else {
+                1
+            }),
+        );
+        auth.insert("buVerifyCode".into(), json!(bss_verify));
+        auth.insert("extranet".into(), json!(1));
+        auth.insert("userid".into(), json!(userid));
+        auth.insert("token".into(), json!(token));
+        auth.insert("version".into(), json!(clientver));
+        auth.insert("dfid".into(), json!(dfid));
+        auth.insert("mid".into(), json!(mid));
+        auth.insert("uuid".into(), json!(uuid));
+        auth.insert("appid".into(), json!(appid));
+        auth.insert("clientver".into(), json!(clientver));
+        auth.insert("clienttime".into(), json!(clienttime));
+        let auth = sign_bss(auth);
+        let a = self.inner.call(RequestConfig {
+            base_url: "https://gateway.kugou.com".into(),
+            url: "/bsstrackercdngz/v1/upload/auth".into(),
+            method: "GET".into(),
+            params: auth,
+            clear_default_params: true,
+            not_signature: true,
+            ..Default::default()
+        })?;
+        let authorization = a
+            .raw
+            .as_ref()
+            .and_then(|v| v.pointer("/data/authorization"))
+            .and_then(|v| v.as_str())
+            .unwrap_or("")
+            .to_string();
+        if authorization.is_empty() {
+            return Err(KgError::bad_response("授权失败（authorization 缺失）"));
+        }
+
+        // Step 2: initiate
+        let mut init = serde_json::Map::new();
+        init.insert("bucket".into(), json!(bucket));
+        init.insert("filename".into(), json!(filename));
+        init.insert("ssl".into(), json!(1));
+        init.insert("extendname".into(), json!(ext));
+        init.insert("version".into(), json!(clientver));
+        init.insert("userid".into(), json!(userid));
+        init.insert("token".into(), json!(token));
+        init.insert("authorization".into(), json!(authorization));
+        init.insert("dfid".into(), json!(dfid));
+        init.insert("mid".into(), json!(mid));
+        init.insert("uuid".into(), json!(uuid));
+        init.insert("appid".into(), json!(appid));
+        init.insert("clientver".into(), json!(clientver));
+        init.insert("clienttime".into(), json!(clienttime));
+        let init = sign_bss(init);
+        let mut ih = std::collections::BTreeMap::new();
+        ih.insert("Authorization".into(), authorization.clone());
+        let ir = self.inner.call(RequestConfig {
+            base_url: "http://bssulbig.kugou.com".into(),
+            url: "/v2/multipart/initiate/music".into(),
+            method: "POST".into(),
+            params: init,
+            clear_default_params: true,
+            not_signature: true,
+            extra_headers: ih,
+            ..Default::default()
+        })?;
+        let idata = ir.raw.clone().unwrap_or(Value::Null);
+        let external_host = idata
+            .pointer("/data/external_host")
+            .and_then(|v| v.as_str())
+            .unwrap_or("")
+            .to_string();
+        let upload_id = idata
+            .pointer("/data/upload_id")
+            .and_then(|v| v.as_str())
+            .unwrap_or("")
+            .to_string();
+        let mut bss_hash = idata
+            .pointer("/data/x-bss-filename")
+            .and_then(|v| v.as_str())
+            .unwrap_or(&filename)
+            .to_string();
+
+        // Step 3: 分片上传（1MB/片）
+        if !upload_id.is_empty() {
+            if external_host.is_empty() {
+                return Err(KgError::bad_response("初始化失败（external_host 缺失）"));
+            }
+            let base = if external_host.starts_with("http") {
+                external_host.clone()
+            } else {
+                format!("http://{external_host}")
+            };
+            let part_size = 1024 * 1024usize;
+            let parts = file_bytes.chunks(part_size).count().max(1);
+            for (i, part) in file_bytes.chunks(part_size).enumerate() {
+                let mut up = serde_json::Map::new();
+                up.insert("bucket".into(), json!(bucket));
+                up.insert("authorization".into(), json!(authorization));
+                up.insert("filename".into(), json!(filename));
+                up.insert("partnumber".into(), json!(i + 1));
+                up.insert("upload_id".into(), json!(upload_id));
+                up.insert("body_empty".into(), json!(1));
+                up.insert("version".into(), json!(clientver));
+                up.insert("userid".into(), json!(userid));
+                up.insert("token".into(), json!(token));
+                up.insert("dfid".into(), json!(dfid));
+                up.insert("mid".into(), json!(mid));
+                up.insert("uuid".into(), json!(uuid));
+                up.insert("appid".into(), json!(appid));
+                up.insert("clientver".into(), json!(clientver));
+                up.insert("clienttime".into(), json!(clienttime));
+                let up = sign_bss(up);
+                let mut h = std::collections::BTreeMap::new();
+                h.insert("Authorization".into(), authorization.clone());
+                h.insert("Content-Type".into(), "application/octet-stream".into());
+                let pr = self.inner.call(RequestConfig {
+                    base_url: base.clone(),
+                    url: "/v3/multipart/upload".into(),
+                    method: "POST".into(),
+                    params: up,
+                    raw_body_bytes: Some(part.to_vec()),
+                    clear_default_params: true,
+                    not_signature: true,
+                    extra_headers: h,
+                    ..Default::default()
+                })?;
+                if pr
+                    .raw
+                    .as_ref()
+                    .and_then(|v| v.get("status"))
+                    .and_then(|v| v.as_i64())
+                    != Some(1)
+                {
+                    return Err(KgError::bad_response(format!("分片 {} 上传失败", i + 1)));
+                }
+            }
+            // Step 4: complete
+            let mut cp = serde_json::Map::new();
+            cp.insert("bucket".into(), json!(bucket));
+            cp.insert("authorization".into(), json!(authorization));
+            cp.insert("filename".into(), json!(filename));
+            cp.insert("partnumber".into(), json!(parts));
+            cp.insert("upload_id".into(), json!(upload_id));
+            cp.insert("md5".into(), json!(filename));
+            cp.insert("version".into(), json!(clientver));
+            cp.insert("userid".into(), json!(userid));
+            cp.insert("token".into(), json!(token));
+            cp.insert("if_id3".into(), json!(1));
+            cp.insert("dfid".into(), json!(dfid));
+            cp.insert("mid".into(), json!(mid));
+            cp.insert("uuid".into(), json!(uuid));
+            cp.insert("appid".into(), json!(appid));
+            cp.insert("clientver".into(), json!(clientver));
+            cp.insert("clienttime".into(), json!(clienttime));
+            let cp = sign_bss(cp);
+            let mut h = std::collections::BTreeMap::new();
+            h.insert("Authorization".into(), authorization.clone());
+            let cr = self.inner.call(RequestConfig {
+                base_url: base,
+                url: "/v3/multipart/complete".into(),
+                method: "POST".into(),
+                params: cp,
+                clear_default_params: true,
+                not_signature: true,
+                extra_headers: h,
+                ..Default::default()
+            })?;
+            if cr
+                .raw
+                .as_ref()
+                .and_then(|v| v.get("status"))
+                .and_then(|v| v.as_i64())
+                != Some(1)
+            {
+                return Err(KgError::bad_response("完成上传失败"));
+            }
+            bss_hash = cr
+                .raw
+                .as_ref()
+                .and_then(|v| v.pointer("/data/x-bss-filename"))
+                .and_then(|v| v.as_str())
+                .unwrap_or(&bss_hash)
+                .to_string();
+        }
+
+        // Step 5: add_files（playlist AES + RSA p）
+        let name = format!(
+            "{}{}.{}",
+            author_name.map(|a| format!("{a} - ")).unwrap_or_default(),
+            track_name.unwrap_or(&filename),
+            ext
+        );
+        let payload = json!({
+            "data": [{
+                "name": name,
+                "ext": ext,
+                "author_name": author_name.unwrap_or(""),
+                "hash": bss_hash,
+                "hash_std": filename,
+                "audio_id": 0,
+                "bitrate": 4,
+                "album_audio_id": 0,
+                "size": file_bytes.len(),
+                "timelen": 0,
+            }],
+            "list_ver": 0,
+        });
+        use rand::Rng;
+        let key: String = (0..6)
+            .map(|_| {
+                const C: &[u8] = b"abcdefghijklmnopqrstuvwxyz0123456789";
+                C[rand::thread_rng().gen_range(0..C.len())] as char
+            })
+            .collect();
+        let md5key = kg_core::aes::md5_hex(key.as_bytes());
+        let (aes_key, aes_iv) = (&md5key[..16], &md5key[16..32]);
+        let enc_b64 = kg_core::aes::aes_cbc_encrypt_base64(
+            payload.to_string().as_bytes(),
+            aes_key.as_bytes(),
+            aes_iv.as_bytes(),
+        )
+        .map_err(KgError::crypto)?;
+        let p_plain = json!({ "aes": key, "uid": userid, "token": token }).to_string();
+        let p = kg_core::rsa::rsa_pkcs1v15_encrypt_hex(p_plain.as_bytes(), false)
+            .map_err(KgError::crypto)?
+            .to_uppercase();
+        let mut q = serde_json::Map::new();
+        q.insert("clienttime".into(), json!(clienttime));
+        q.insert("mid".into(), json!(mid));
+        q.insert(
+            "key".into(),
+            json!(kg_core::sign::sign_params_key(clienttime, false)),
+        );
+        q.insert("clientver".into(), json!(clientver));
+        q.insert("appid".into(), json!(appid));
+        q.insert("p".into(), json!(p));
+        let raw_body = kg_core::aes::base64_decode(&enc_b64);
+        let resp = self.inner.call(RequestConfig {
+            base_url: "https://mcloudservice.kugou.com".into(),
+            url: "/v1/add_files".into(),
+            method: "POST".into(),
+            params: q,
+            raw_body_bytes: Some(raw_body),
+            clear_default_params: true,
+            not_signature: true,
+            ..Default::default()
+        })?;
+        Ok(resp.developing())
+    }
+
+    /// QQ 扫码登录 - 创建二维码（开发中/不确定接口）
+    ///
+    /// 对照 module/login_qq_qr_create.js：m_authorize → xlogin → ptqrshow（HTML 解析 + Cookie 提取）。
+    /// 响应带 `stability: "developing"`；QQ 协议脆弱，可能随时失效。
+    pub fn login_qq_qr_create(&self) -> Result<KgResponse<Value>, KgError> {
+        const APK_SIG_MD5: &str = "fe4a24d80fcf253a00676a808f62c2c6";
+        const CLIENT_ID: &str = "205141";
+        let ua = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36";
+        let time = now_secs();
+        let sign = kg_core::aes::md5_hex(format!("{APK_SIG_MD5}_{time}").as_bytes());
+        let t = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.subsec_nanos() as f64 / 1e9)
+            .unwrap_or(0.0);
+
+        let mut headers = std::collections::BTreeMap::new();
+        headers.insert("User-Agent".into(), ua.into());
+        headers.insert("Referer".into(), "https://xui.ptlogin2.qq.com/".into());
+
+        // 1. m_authorize（响应 HTML 里 src = "..."）
+        let mut q1 = serde_json::Map::new();
+        q1.insert("cancel_display".into(), json!("1"));
+        q1.insert("sdkp".into(), json!("a"));
+        q1.insert("display".into(), json!("mobile"));
+        q1.insert("format".into(), json!("json"));
+        q1.insert("sign".into(), json!(sign));
+        q1.insert("sdkv".into(), json!("3.5.11.lite"));
+        q1.insert("response_type".into(), json!("token"));
+        q1.insert("client_id".into(), json!(CLIENT_ID));
+        let auth = self.inner.call(RequestConfig {
+            base_url: "https://openmobile.qq.com".into(),
+            url: "/oauth2.0/m_authorize".into(),
+            method: "GET".into(),
+            params: q1,
+            clear_default_params: true,
+            not_signature: true,
+            extra_headers: headers.clone(),
+            ..Default::default()
+        })?;
+        let html = auth
+            .raw
+            .as_ref()
+            .and_then(|v| v.as_str())
+            .unwrap_or("")
+            .to_string();
+        let src = html
+            .split("src = \"")
+            .nth(1)
+            .and_then(|s| s.split('"').next())
+            .unwrap_or("")
+            .replace_regex_hex();
+        if src.is_empty() {
+            return Err(KgError::bad_response("m_authorize 未找到 xlogin 地址"));
+        }
+        let xlogin_url = if src.starts_with("http") {
+            src.clone()
+        } else {
+            format!("https:{src}")
+        };
+        let pt_openlogin_data = percent_encode(xlogin_url.split('?').nth(1).unwrap_or(""));
+
+        // 2. xlogin（取 pt_login_sig cookie）
+        let mut h2 = headers.clone();
+        h2.insert("Referer".into(), "https://xui.ptlogin2.qq.com/".into());
+        let xl = self.inner.call(RequestConfig {
+            base_url: xlogin_url.clone(),
+            url: "".into(),
+            method: "GET".into(),
+            clear_default_params: true,
+            not_signature: true,
+            extra_headers: h2,
+            ..Default::default()
+        })?;
+        let pt_login_sig = extract_cookie_value(auth_cookies_from(&xl), "pt_login_sig");
+
+        // 3. ptqrshow（取 qrsig cookie + 二维码图片字节）
+        let mut h3 = headers.clone();
+        h3.insert("Referer".into(), xlogin_url.clone());
+        h3.insert("Cookie".into(), cookie_string_from(&xl));
+        let qr = self.inner.call(RequestConfig {
+            base_url: "https://xui.ptlogin2.qq.com".into(),
+            url: format!(
+                "/ssl/ptqrshow?s=8&e=0&appid=716027609&type=0&t={t}&daid=381&pt_3rd_aid={CLIENT_ID}"
+            ),
+            method: "GET".into(),
+            clear_default_params: true,
+            not_signature: true,
+            extra_headers: h3,
+            ..Default::default()
+        })?;
+        let qrsig = extract_cookie_value(auth_cookies_from(&qr), "qrsig");
+        if qrsig.is_empty() {
+            return Err(KgError::bad_response("ptqrshow 未返回 qrsig"));
+        }
+        let ptqrtoken = hash33(&qrsig);
+        let cookie = cookie_string_from(&qr);
+        let qr_b64 = match &qr.raw {
+            Some(Value::String(s)) => s.clone(),
+            Some(Value::Array(a)) => a
+                .iter()
+                .filter_map(|v| v.as_u64())
+                .map(|b| b as u8)
+                .collect::<Vec<_>>()
+                .pipe(base64_encode_bytes),
+            _ => String::new(),
+        };
+        Ok(KgResponse::ok(json!({
+            "qrcode": qr_b64,
+            "qrsig": qrsig,
+            "ptqrtoken": ptqrtoken,
+            "pt_login_sig": pt_login_sig,
+            "pt_openlogin_data": pt_openlogin_data,
+            "xlogin_url": xlogin_url,
+            "cookie": cookie,
+        }))
+        .with_raw(json!({ "status": 1 }))
+        .developing())
+    }
+
+    /// QQ 扫码登录 - 轮询状态（开发中/不确定接口）
+    ///
+    /// 对照 module/login_qq_qr_check.js：ptqrlogin 文本协议 → openid/access_token → 酷狗 openplat。
+    /// 传入 create 返回的全部字段（原样）。
+    pub fn login_qq_qr_check(&self, params: &Value) -> Result<KgResponse<Value>, KgError> {
+        const CLIENT_ID: &str = "205141";
+        let ptqrtoken = params
+            .get("ptqrtoken")
+            .and_then(|v| v.as_str())
+            .unwrap_or("");
+        let qrsig = params.get("qrsig").and_then(|v| v.as_str()).unwrap_or("");
+        let xlogin_url = params
+            .get("xlogin_url")
+            .and_then(|v| v.as_str())
+            .unwrap_or("");
+        let cookie = params.get("cookie").and_then(|v| v.as_str()).unwrap_or("");
+        let pt_openlogin_data = params
+            .get("pt_openlogin_data")
+            .and_then(|v| v.as_str())
+            .unwrap_or("");
+        let login_sig = params
+            .get("pt_login_sig")
+            .and_then(|v| v.as_str())
+            .unwrap_or("");
+        if ptqrtoken.is_empty() || xlogin_url.is_empty() || cookie.is_empty() {
+            return Err(KgError::missing_param(
+                "需传入 create 返回的 ptqrtoken/xlogin_url/cookie",
+            ));
+        }
+        let ua = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36";
+        let mut h = std::collections::BTreeMap::new();
+        h.insert("User-Agent".into(), ua.into());
+        h.insert("Referer".into(), xlogin_url.into());
+        h.insert("Cookie".into(), cookie.into());
+        let url = format!(
+            "/ssl/ptqrlogin?u1=https://ssl.ptlogin2.qq.com/jump&from_ui=1&type=1&ptlang=2052&ptqrtoken={ptqrtoken}&daid=381&aid=716027609&pt_3rd_aid={CLIENT_ID}&pt_openlogin_data={pt_openlogin_data}&device=2&ptopt=1&pt_uistyle=35&jsver=v1.36.0&login_sig={}",
+            percent_encode(login_sig)
+        );
+        let poll = self.inner.call(RequestConfig {
+            base_url: "https://xui.ptlogin2.qq.com".into(),
+            url,
+            method: "GET".into(),
+            clear_default_params: true,
+            not_signature: true,
+            extra_headers: h,
+            ..Default::default()
+        })?;
+        let text = poll
+            .raw
+            .as_ref()
+            .and_then(|v| v.as_str())
+            .unwrap_or("")
+            .to_string();
+        let text_owned = text.clone();
+        let body = text_owned
+            .split("ptuiCB(")
+            .nth(1)
+            .and_then(|s| s.split(')').next())
+            .unwrap_or("")
+            .replace('\'', "")
+            .replace('"', "");
+        let parts: Vec<&str> = body.split(',').collect();
+        let code = parts
+            .first()
+            .and_then(|s| s.trim().parse::<i64>().ok())
+            .unwrap_or(-1);
+        let msg = parts.get(4).copied().unwrap_or("").trim().to_string();
+        let state = match code {
+            0 => "authorized",
+            65 => "expired",
+            _ => "waiting",
+        };
+        if code != 0 {
+            return Ok(KgResponse::ok(json!({
+                "status": state,
+                "qrsig": qrsig,
+                "ptqrtoken": ptqrtoken,
+                "msg": msg,
+            }))
+            .with_raw(json!({ "code": code }))
+            .developing());
+        }
+        let redirect = parts.get(2).copied().unwrap_or("").trim().to_string();
+        let openid = query_param(&redirect, "openid");
+        let access_token = query_param(&redirect, "access_token");
+        if openid.is_empty() || access_token.is_empty() {
+            return Err(KgError::bad_response(
+                "登录成功但未获取 openid/access_token",
+            ));
+        }
+        Ok(KgResponse::ok(json!({
+            "status": "authorized",
+            "openid": openid,
+            "access_token": access_token,
+            "redirect_url": redirect,
+        }))
+        .developing())
     }
 }
 

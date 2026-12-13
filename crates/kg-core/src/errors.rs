@@ -23,6 +23,37 @@ pub struct KgError {
     pub ssa: Option<SsaChallenge>,
 }
 
+/// 响应元数据：不影响结构读取的可选标记
+///
+/// 通过 serde `flatten` 合入顶层，老客户端忽略未知字段即可正常反序列化。
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+pub struct KgMeta {
+    /// SDK 标识：值固定 `"kg-sdk"`，表明该请求由此 SDK 发出
+    #[serde(rename = "sdk", skip_serializing_if = "Option::is_none")]
+    pub sdk: Option<String>,
+    /// 接口稳定性：`"developing"` 表示开发中、未经真实验证，可能变更或失效
+    #[serde(rename = "stability", skip_serializing_if = "Option::is_none")]
+    pub stability: Option<String>,
+}
+
+impl KgMeta {
+    pub fn is_empty(&self) -> bool {
+        self.sdk.is_none() && self.stability.is_none()
+    }
+    /// SDK 发出的请求（默认标记）
+    pub fn sdk() -> Self {
+        Self {
+            sdk: Some("kg-sdk".into()),
+            stability: None,
+        }
+    }
+    /// 开发中/不确定接口的标记（与 SDK 标记叠加）
+    pub fn developing(mut self) -> Self {
+        self.stability = Some("developing".into());
+        self
+    }
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct SsaChallenge {
     pub ssa_code: String,
@@ -137,6 +168,9 @@ pub struct KgResponse<T> {
     pub data: Option<T>,
     /// 原始响应透传（字段统一层的兜底）
     pub raw: Option<serde_json::Value>,
+    /// 可选元数据（serde flatten，不影响现有字段读取）
+    #[serde(flatten, skip_serializing_if = "KgMeta::is_empty")]
+    pub meta: KgMeta,
 }
 
 impl<T> KgResponse<T> {
@@ -146,6 +180,7 @@ impl<T> KgResponse<T> {
             message: "ok".into(),
             data: Some(data),
             raw: None,
+            meta: KgMeta::sdk(),
         }
     }
     pub fn with_raw(mut self, raw: serde_json::Value) -> Self {
@@ -158,7 +193,13 @@ impl<T> KgResponse<T> {
             message: e.message,
             data: None,
             raw: None,
+            meta: KgMeta::sdk(),
         }
+    }
+    /// 标记接口为开发中/未经真实验证（响应元数据，不影响字段读取）
+    pub fn developing(mut self) -> Self {
+        self.meta = self.meta.developing();
+        self
     }
 }
 
@@ -187,4 +228,32 @@ pub fn judge_upstream(body: &serde_json::Value) -> Result<(), KgError> {
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod meta_tests {
+    use super::*;
+
+    #[test]
+    fn meta_flatten_does_not_break_existing_fields() {
+        let r = KgResponse::ok(42);
+        let json = serde_json::to_value(&r).expect("serialize");
+        assert_eq!(json["code"], 0);
+        assert_eq!(json["data"], 42);
+        assert_eq!(json["sdk"], "kg-sdk");
+
+        let back: KgResponse<i32> = serde_json::from_value(json).expect("deserialize");
+        assert_eq!(back.code, 0);
+        assert_eq!(back.data, Some(42));
+
+        // 老响应（无 meta）仍可正常读取
+        let legacy = serde_json::json!({"code":0,"message":"ok","data":7,"raw":null});
+        let parsed: KgResponse<i32> = serde_json::from_value(legacy).expect("legacy shape");
+        assert_eq!(parsed.data, Some(7));
+
+        // developing 标记
+        let dev = KgResponse::ok(1).developing();
+        let j = serde_json::to_value(dev).unwrap();
+        assert_eq!(j["stability"], "developing");
+    }
 }
