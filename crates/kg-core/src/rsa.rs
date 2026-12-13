@@ -244,8 +244,7 @@ pub fn rsa_pkcs1v15_encrypt_hex(message: &[u8], lite: bool) -> Result<String, St
         })
         .ok_or("bad modulus")?,
     );
-    let k = (modulus.bits() + 7) / 8;
-    let k = k as usize;
+    let k = modulus.bits().div_ceil(8) as usize;
     if message.len() + 11 > k {
         return Err("message too long for RSAES-PKCS1-V1_5".into());
     }

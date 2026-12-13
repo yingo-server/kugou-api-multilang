@@ -23,6 +23,27 @@ pub fn endpoints() -> &'static Value {
     ENDPOINTS.get_or_init(|| serde_json::from_str(ENDPOINTS_JSON).expect("endpoints.json valid"))
 }
 
+/// 修改歌单选项（对照 module/playlist_update.js 的 params）
+#[derive(Debug, Clone, Default)]
+pub struct PlaylistUpdateOptions {
+    /// 歌单 id（必填）
+    pub listid: i64,
+    /// 歌单总版本号（歌单详情接口返回）
+    pub total_ver: i64,
+    /// 新名称（可选，缺省不改）
+    pub name: Option<String>,
+    /// 标签
+    pub tags: Option<String>,
+    /// 简介
+    pub intro: Option<String>,
+    /// 自定义封面 custom/<FileName>
+    pub pic: Option<String>,
+    /// 排序号
+    pub sort: i64,
+    /// 歌单类别：0=自建/我喜欢，1=收藏
+    pub kind: i64,
+}
+
 /// 高层客户端：注入 Transport，暴露统一字段 API
 pub struct KgClient<'a> {
     inner: Client<'a>,
@@ -1685,30 +1706,23 @@ impl<'a> KgClient<'a> {
     /// 对照 module/playlist_update.js
     pub fn playlist_update(
         &self,
-        listid: i64,
-        total_ver: i64,
-        name: Option<&str>,
-        tags: Option<&str>,
-        intro: Option<&str>,
-        pic: Option<&str>,
-        sort: i64,
-        kind: i64,
+        opts: &PlaylistUpdateOptions,
     ) -> Result<KgResponse<Value>, KgError> {
-        if listid == 0 {
+        if opts.listid == 0 {
             return Err(KgError::missing_param("listid"));
         }
         let mut data = json!({
-            "total_ver": total_ver,
-            "listid": listid,
-            "type": kind,
-            "sort": sort,
-            "tags": tags.unwrap_or(""),
-            "intro": intro.unwrap_or(""),
+            "total_ver": opts.total_ver,
+            "listid": opts.listid,
+            "type": opts.kind,
+            "sort": opts.sort,
+            "tags": opts.tags.clone().unwrap_or_default(),
+            "intro": opts.intro.clone().unwrap_or_default(),
         });
-        if let Some(n) = name {
+        if let Some(n) = &opts.name {
             data["name"] = json!(n);
         }
-        if let Some(p) = pic {
+        if let Some(p) = &opts.pic {
             data["pic"] = json!(p);
         }
         self.inner.cloud_call("/v1/modify_list", &data)
