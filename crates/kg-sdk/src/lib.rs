@@ -103,6 +103,33 @@ fn normalize_user_ids(userids: &[i64]) -> Vec<i64> {
     out
 }
 
+/// 判断是否为受支持图片格式（PNG/JPEG/GIF/BMP/WEBP）
+fn is_image(buf: &[u8]) -> bool {
+    if buf.len() < 12 {
+        return false;
+    }
+    let head = &buf[..12];
+    head.starts_with(&[0x89, 0x50, 0x4e, 0x47])
+        || head.starts_with(&[0xff, 0xd8, 0xff])
+        || head.starts_with(b"GIF8")
+        || head.starts_with(b"BM")
+        || (head.starts_with(b"RIFF") && &buf[8..12] == b"WEBP")
+}
+
+/// 由 Unix 天数换算公历 (年,月,日) — Howard Hinnant 算法
+fn civil_from_days(z: i64) -> (i64, u32, u32) {
+    let z = z + 719468;
+    let era = if z >= 0 { z } else { z - 146096 } / 146097;
+    let doe = (z - era * 146097) as u64;
+    let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+    let y = yoe as i64 + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = (doy - (153 * mp + 2) / 5 + 1) as u32;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 } as u32;
+    (if m <= 2 { y + 1 } else { y }, m, d)
+}
+
 /// 高层客户端：注入 Transport，暴露统一字段 API
 pub struct KgClient<'a> {
     inner: Client<'a>,
@@ -2305,6 +2332,54 @@ impl<'a> KgClient<'a> {
         };
         self.inner.call(cfg)
     }
+
+    /// 上传歌单封面图（POST imgphp.kugou.com/imageupload/stream.php，二进制 body）
+    /// 对照 module/playlist_pic_upload.js；返回 {filename, ...}
+    pub fn playlist_pic_upload(
+        &self,
+        image: &[u8],
+        extend_name: &str,
+    ) -> Result<KgResponse<Value>, KgError> {
+        if !is_image(image) {
+            return Err(KgError::missing_param(
+                "data（需为 PNG/JPEG/GIF/BMP/WEBP 图片字节）",
+            ));
+        }
+        let now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs())
+            .unwrap_or(0);
+        // dateStr = YYYYMMDD（本地时间近似：用天数换算）
+        let days = now / 86400;
+        let (y, m, d) = civil_from_days(days as i64);
+        let date_str = format!("{y:04}{m:02}{d:02}");
+        let md5 = kg_core::aes::md5_hex(format!("{date_str}hewry678WEK23D").as_bytes());
+
+        let mut q = serde_json::Map::new();
+        q.insert("type".into(), json!("custom"));
+        q.insert("extendName".into(), json!(extend_name));
+        q.insert("md5".into(), json!(md5));
+        q.insert("jsonResponse".into(), json!(1));
+
+        let mut headers = std::collections::BTreeMap::new();
+        headers.insert(
+            "Content-Type".into(),
+            "application/octet-stream".to_string(),
+        );
+
+        let cfg = RequestConfig {
+            base_url: "http://imgphp.kugou.com/imageupload".into(),
+            url: "/stream.php".into(),
+            method: "POST".into(),
+            params: q,
+            raw_body_bytes: Some(image.to_vec()),
+            clear_default_params: true,
+            not_signature: true,
+            extra_headers: headers,
+            ..Default::default()
+        };
+        self.inner.call(cfg)
+    }
 }
 
 /// 便捷构造：从规格表读取接口元信息（供动态调用场景）
@@ -2328,6 +2403,16 @@ pub fn error_table() -> BTreeMap<String, Value> {
 
 #[cfg(test)]
 mod tests {
+
+    #[test]
+    fn civil_date_and_image_check() {
+        assert_eq!(crate::civil_from_days(0), (1970, 1, 1));
+        assert_eq!(crate::civil_from_days(19723), (2024, 1, 1));
+        assert!(crate::is_image(&[
+            0x89, 0x50, 0x4e, 0x47, 0, 0, 0, 0, 0, 0, 0, 0
+        ]));
+        assert!(!crate::is_image(b"not an image"));
+    }
 
     #[test]
     fn user_visitors_signature_matches_oracle() {

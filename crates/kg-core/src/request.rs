@@ -107,6 +107,8 @@ pub struct RequestConfig {
     pub extra_headers: BTreeMap<String, String>,
     /// 原样请求体（用于签名依赖键序的场景，优先于 data）
     pub raw_body: Option<String>,
+    /// 原样二进制请求体（图片/文件上传，优先级最高）
+    pub raw_body_bytes: Option<Vec<u8>>,
 }
 
 pub const DEFAULT_BASE_URL: &str = "https://gateway.kugou.com";
@@ -279,9 +281,12 @@ impl<'a> Client<'a> {
         };
         let url = format!("{}{}", base, cfg.url);
 
-        let body = match &cfg.raw_body {
-            Some(raw) => Some(raw.clone().into_bytes()),
-            None => cfg.data.as_ref().map(|d| d.to_string().into_bytes()),
+        let body = match &cfg.raw_body_bytes {
+            Some(bytes) => Some(bytes.clone()),
+            None => match &cfg.raw_body {
+                Some(raw) => Some(raw.clone().into_bytes()),
+                None => cfg.data.as_ref().map(|d| d.to_string().into_bytes()),
+            },
         };
         Ok((url, headers, query, body))
     }

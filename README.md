@@ -103,16 +103,17 @@ spec/endpoints.json 中每个端点带 `verified` 标记（逐族 oracle 实测�
 
 
 
+
 ## API 可用性（真实状态）
 
-> 是否全部可用：**236/246（95%）**。
+> 是否全部可用：**237/246（96%）**。
 
 | 类别 | 数量 |
 |---|---|
 | 模板驱动 `call_endpoint` | 224 |
-| 手写适配器 | 12 |
-| 未覆盖 | 10 |
+| 手写适配器 | 13 |
+| 未覆盖 | 9 |
 
-未覆盖：`import_playlist`, `login_openplat`, `login_qq_qr_check`, `login_qq_qr_create`, `login_wx_check`, `login_wx_create`, `playlist_pic_upload`, `user_cloud_upload`, `user_listen_report`, `user_update_avatar`
+未覆盖：`import_playlist`, `login_openplat`, `login_qq_qr_check`, `login_qq_qr_create`, `login_wx_check`, `login_wx_create`, `user_cloud_upload`, `user_listen_report`, `user_update_avatar`
 
 模板只映射参数名与调用路径，响应原样透传。参数速查：[`docs/ENDPOINTS.md`](docs/ENDPOINTS.md)。
