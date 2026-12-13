@@ -1,6 +1,6 @@
 # 端点参数速查
 
-模板可调用 224 个 + 云歌单 4 个 = 228/246；未覆盖 18 个。
+模板可调用 225 个端点（含多操作）。参数名为输入侧名称。
 
 ## `ai_recommend`
 `POST /recommend` · x-router: `songlistairec.kugou.com`
@@ -30,7 +30,7 @@
 ## `album_shop`
 `GET /zhuanjidata/v3/album_shop_v2/get_classify_data`
 
-参数: 无（直接调用）
+参数: 无
 
 ## `album_songs`
 `POST /v1/album_audio/lite` · x-router: `openapi.kugou.com`
@@ -200,7 +200,7 @@
 ## `discovery_card_lab`
 `GET /youth/v1/song/lab_feature_list`
 
-参数: 无（直接调用）
+参数: 无
 
 ## `discovery_card_longaudio`
 `POST /youth/v1/song/longaudio_recommend`
@@ -240,7 +240,7 @@
 ## `effects_car_brand`
 `GET /api/v5/car_sound/get_brand`
 
-参数: 无（直接调用）
+参数: 无
 
 ## `effects_car_brand_lists`
 `GET /api/v3/sound/list`
@@ -250,12 +250,12 @@
 ## `effects_match`
 `GET /api/v5/earphone/match`
 
-参数: 无（直接调用）
+参数: 无
 
 ## `everyday_friend`
 `POST /sing7/relation/json/v3/friend_rec_by_using_song_list`
 
-参数: 无（直接调用）
+参数: 无
 
 ## `everyday_history`
 `POST /everyday/api/v1/get_history` · x-router: `everydayrec.service.kugou.com`
@@ -327,6 +327,15 @@
 
 参数: `hash`, `audio_id`, `album_audio_id`, `filename`, `count`
 
+## `import_playlist`（多操作，用 `operation` 选）
+- **add_task** — `POST /assetservice/import/v1/add_task`
+- **query_task** — `POST /pubsongs/v1/query_task`
+- **query_task_status** — `POST /assetservice/import/v1/query_task_status`
+- **submit_img** — `POST /assetservice/import/v1/submit_img`
+- **task_count** — `POST /assetservice/import/v1/task_count`
+
+参数: `operation`（必填）, `body`
+
 ## `ip`
 `POST /openapi/v1/ip/audios`
 
@@ -345,7 +354,7 @@
 ## `ip_zone`
 `GET /v1/zone/index` · x-router: `yuekucategory.kugou.com`
 
-参数: 无（直接调用）
+参数: 无
 
 ## `ip_zone_home`
 `GET /v1/zone/home` · x-router: `yuekucategory.kugou.com`
@@ -367,15 +376,13 @@
 
 参数: `token`, `userid`, `pagesize`
 
-## `listen_together_chat`（多操作）
-
+## `listen_together_chat`（多操作，用 `operation` 选）
 - **history** — `POST /rmservice/v1/group/msg_history`
 - **send** — `POST /rmservice/v1/group/chat`
 
-参数: `operation`（必填，取上面操作名）
+参数: `operation`（必填）
 
-## `listen_together_discovery`（多操作）
-
+## `listen_together_discovery`（多操作，用 `operation` 选）
 - **channel_search** — `GET /v1/search/channel`
 - **genting_recommend** — `POST /v1/genting/recommend`
 - **genting_square** — `GET /v1/genting/square`
@@ -385,10 +392,9 @@
 - **privilege** — `GET /v1/privilege/operate`
 - **recent_rooms** — `GET /v3/user/recent_room_dynamic`
 
-参数: `operation`（必填，取上面操作名）
+参数: `operation`（必填）
 
-## `listen_together_music`（多操作）
-
+## `listen_together_music`（多操作，用 `operation` 选）
 - **detail** — `GET /youth/v1/genting/get_musicroom_info`
 - **history** — `GET /youth/v1/genting/history`
 - **initialize** — `POST /youth/v1/genting/init_musicroom`
@@ -405,20 +411,18 @@
 - **switch_song** — `POST /youth/v1/genting/music_sw`
 - **sync_player** — `POST /youth/v1/genting/music_sync_player`
 
-参数: `operation`（必填，取上面操作名）
+参数: `operation`（必填）
 
-## `listen_together_room`（多操作）
-
+## `listen_together_room`（多操作，用 `operation` 选）
 - **check_minor** — `GET /v1/risk/check_minor`
 - **create** — `POST /rmservice/v1/group/create`
 - **join** — `POST /rmservice/v1/group/join`
 - **state** — `POST /rmservice/v1/group/info`
 - **update_chat** — `POST /rmservice/v1/group/update_info`
 
-参数: `operation`（必填，取上面操作名）
+参数: `operation`（必填）
 
-## `listen_together_study`（多操作）
-
+## `listen_together_study`（多操作，用 `operation` 选）
 - **configure** — `POST /v1/user/make_room`
 - **created_rooms** — `GET /v1/study/user_create_room_list`
 - **delete_created_room** — `DELETE /youth/v1/room/delete_room`
@@ -428,7 +432,7 @@
 - **playlist** — `POST /v1/music/fetch_list`
 - **sync_player** — `POST /v1/music/sync_player`
 
-参数: `operation`（必填，取上面操作名）
+参数: `operation`（必填）
 
 ## `login`
 `POST /v9/login_by_pwd` · x-router: `login.user.kugou.com`
@@ -498,7 +502,7 @@
 ## `longaudio_rank_recommend`
 `GET /longaudio/v1/home_new/rank_card_recommend`
 
-参数: 无（直接调用）
+参数: 无
 
 ## `longaudio_search`
 `GET /complexsearch/v4/search/song`
@@ -508,17 +512,17 @@
 ## `longaudio_tag_list`
 `GET /v3/list_audiobook_tags` · x-router: `longaudio.kugou.com`
 
-参数: 无（直接调用）
+参数: 无
 
 ## `longaudio_vip_recommend`
 `POST /longaudio/v1/home_new/vip_select_recommend`
 
-参数: 无（直接调用）
+参数: 无
 
 ## `longaudio_week_recommend`
 `POST /longaudio/v1/home_new/week_new_albums_recommend`
 
-参数: 无（直接调用）
+参数: 无
 
 ## `lyric`
 `GET /download`
@@ -583,7 +587,7 @@
 ## `playlist_tags`
 `POST /pubsongs/v1/get_tags_by_type`
 
-参数: 无（直接调用）
+参数: 无
 
 ## `playlist_track_all`
 `GET /pubsongs/v2/get_other_list_file_nofilt`
@@ -628,7 +632,7 @@
 ## `rank_top`
 `GET /mobileservice/api/v5/rank/rec_rank_list`
 
-参数: 无（直接调用）
+参数: 无
 
 ## `rank_vol`
 `GET /ocean/v6/rank/vol`
@@ -658,7 +662,7 @@
 ## `scene_lists`
 `GET /scene/v1/scene/list`
 
-参数: 无（直接调用）
+参数: 无
 
 ## `scene_lists_v2`
 `POST /scene/v1/scene/list_v2`
@@ -703,7 +707,7 @@
 ## `search_hot`
 `GET /api/v3/search/hot_tab` · x-router: `msearch.kugou.com`
 
-参数: 无（直接调用）
+参数: 无
 
 ## `search_lyric`
 `GET /v1/search`
@@ -753,7 +757,7 @@
 ## `sheet_tags`
 `GET /opern/v1/home/get_tags`
 
-参数: 无（直接调用）
+参数: 无
 
 ## `sidedt`
 `POST /v4/verify_user_info`
@@ -883,7 +887,7 @@
 ## `top_ip`
 `POST /v1/daily_recommend`
 
-参数: 无（直接调用）
+参数: 无
 
 ## `top_playlist`
 `POST /v2/special_recommend` · x-router: `specialrec.service.kugou.com`
@@ -998,7 +1002,7 @@
 ## `user_verify`
 `GET /v1/user_verify` · x-router: `trackercdngz.kugou.com`
 
-参数: 无（直接调用）
+参数: 无
 
 ## `user_video_collect`
 `POST /collectservice/v2/collect_list_mixvideo`
@@ -1013,7 +1017,7 @@
 ## `user_vip_detail`
 `GET /v1/get_union_vip`
 
-参数: 无（直接调用）
+参数: 无
 
 ## `verify_user_info`
 `POST /v4/verify_user_info`
@@ -1098,12 +1102,12 @@
 ## `youth_dynamic`
 `GET /youth/v3/user/get_dynamic`
 
-参数: 无（直接调用）
+参数: 无
 
 ## `youth_dynamic_recent`
 `GET /youth/v3/user/recent_dynamic`
 
-参数: 无（直接调用）
+参数: 无
 
 ## `youth_listen_level_rank`
 `POST /v1/youth/get_rank_list` · x-router: `userinfoservice.kugou.com`
@@ -1128,12 +1132,12 @@
 ## `youth_month_vip_record`
 `GET /youth/v1/activity/get_month_vip_record`
 
-参数: 无（直接调用）
+参数: 无
 
 ## `youth_union_vip`
 `GET /v1/get_union_vip`
 
-参数: 无（直接调用）
+参数: 无
 
 ## `youth_user_song`
 `GET /youth/v1/get_user_song_public`
@@ -1143,12 +1147,12 @@
 ## `youth_vip`
 `POST /youth/v1/ad/play_report`
 
-参数: 无（直接调用）
+参数: 无
 
 ## `yueku`
 `GET /v1/yueku/recommend_v2` · x-router: `service.mobile.kugou.com`
 
-参数: 无（直接调用）
+参数: 无
 
 ## `yueku_banner`
 `POST /ads.gateway/v3/listen_banner`
@@ -1158,25 +1162,4 @@
 ## `yueku_fm`
 `GET /v1/time_fm_info` · x-router: `fm.service.kugou.com`
 
-参数: 无（直接调用）
-
-## 未覆盖（需专门适配器）
-
-- `import_playlist`：no useAxios call captured
-- `login_openplat`：no useAxios call captured
-- `login_qq_qr_check`：no useAxios call captured
-- `login_qq_qr_create`：no useAxios call captured
-- `login_qr_create`：no useAxios call captured
-- `login_wx_check`：no useAxios call captured
-- `login_wx_create`：no useAxios call captured
-- `playlist_pic_upload`：no useAxios call captured
-- `user_batch_union_vipinfo`：no useAxios call captured
-- `user_batch_union_vipinfo_v1`：no useAxios call captured
-- `user_cloud_upload`：no useAxios call captured
-- `user_listen_report`：no useAxios call captured
-- `user_preference_update`：no useAxios call captured
-- `user_update`：no useAxios call captured
-- `user_update_avatar`：no useAxios call captured
-- `user_visitors`：invoke: error:1E08010C:DECODER routines::unsupported
-- `youth_playhistory_get`：no useAxios call captured
-- `youth_playhistory_upload`：no useAxios call captured
+参数: 无
