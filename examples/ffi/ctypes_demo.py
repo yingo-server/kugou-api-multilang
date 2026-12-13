@@ -16,11 +16,11 @@ lib = ctypes.CDLL(LIB)
 
 
 class KgError(ctypes.Structure):
-    _fields_ = [("code", ctypes.c_int32), ("message", ctypes.c_char_p)]
+    _fields_ = [("code", ctypes.c_int32), ("message", ctypes.c_void_p)]
 
 
 class KgResult(ctypes.Structure):
-    _fields_ = [("value", ctypes.c_char_p), ("error", KgError)]
+    _fields_ = [("value", ctypes.c_void_p), ("error", KgError)]
 
 
 lib.kg_string_free.argtypes = [ctypes.c_void_p]
@@ -39,12 +39,17 @@ lib.kg_generate_simulate.argtypes = [ctypes.c_char_p] * 4
 
 
 def take(ptr):
-    """取出 C 字符串并释放"""
+    """取出 C 字符串并释放（ptr 为 c_void_p 整数）"""
     if not ptr:
         return None
-    s = ctypes.cast(ptr, ctypes.c_char_p).value.decode()
+    s = ctypes.string_at(ptr).decode()
     lib.kg_string_free(ptr)
     return s
+
+
+def take_result(res):
+    """取出 kg_result.value（c_void_p）并释放"""
+    return take(res.value)
 
 
 failures = []
@@ -98,25 +103,22 @@ check(
 )
 
 # 5. AES 会话
-plain = json.dumps({"mobile": "13800000000", "code": "123456"}).encode()
+plain = json.dumps({"mobile": "13800000000", "code": "123456"}, separators=(",", ":")).encode()
 r = lib.kg_aes_encrypt(plain, b"abc123")
 check(
     "aes_encrypt",
-    r.value.decode() if r.value else None,
+    take_result(r),
     "9f12504f26fb76bf944092b797d2605e5d7c0b64281add20d62984cdc95964551de465cc89be5c8880a99623318116bb",
 )
-if r.value:
-    lib.kg_string_free(r.value)
 
 # 6. 风控指纹生成（结构校验）
 r2 = lib.kg_generate_simulate(b"mid", b"1", b"dfid", b"webgl")
 if r2.error.code == 0 and r2.value:
-    obj = json.loads(r2.value.decode())
+    obj = json.loads(take_result(r2))
     ok = bool(obj.get("edt")) and len(obj.get("sid", "")) == 344
     print(("OK   " if ok else "FAIL ") + f"generate_simulate: edt={len(obj.get('edt',''))}B sid={len(obj.get('sid',''))}B")
     if not ok:
         failures.append(("generate_simulate", obj.keys(), None))
-    lib.kg_string_free(r2.value)
 else:
     print("FAIL generate_simulate: code=", r2.error.code)
     failures.append(("generate_simulate", "error", None))
