@@ -107,79 +107,6 @@ fn json_scalar_to_string(v: &Value) -> String {
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use serde_json::json;
-
-    #[test]
-    fn web_signature_matches_oracle() {
-        let p = json!({"appid":1001,"clientver":11430,"mid":"x","dfid":"-","uuid":"-","clienttime":1700000000});
-        assert_eq!(
-            signature_web_params(&p, None),
-            "49fe867a331ad724d93122546d1c00ae"
-        );
-    }
-
-    #[test]
-    fn web_signature_with_body_matches_oracle() {
-        let p = json!({"a":1,"b":"hello","c":"中文"});
-        assert_eq!(
-            signature_web_params(&p, Some(r#"{"body":true}"#)),
-            "ee29b2b74baedcd5f8f072a03083e56b"
-        );
-    }
-
-    #[test]
-    fn android_signature_matches_oracle() {
-        let p = json!({"appid":1001,"clientver":11430,"mid":"abc","dfid":"-","clienttime":1700000000,"hash":"2B9F770516C05517A2EDD07AE0E39743"});
-        assert_eq!(
-            signature_android_params(&p, None, false),
-            "052a67e1a16f703a4eff97570472cc80"
-        );
-    }
-
-    #[test]
-    fn android_nested_matches_oracle() {
-        let p = json!({"x":1,"y":{"k":"v"},"z":2});
-        assert_eq!(
-            signature_android_params(&p, Some("POSTBODY"), false),
-            "195a5210eaa137badaa3eae6bb89aa69"
-        );
-    }
-
-    #[test]
-    fn register_signature_matches_oracle() {
-        let p = json!({"b":"2","a":"1","c":"3"});
-        assert_eq!(
-            signature_register_params(&p),
-            "a7836eb68ad8a7b16376d2f1b49bee53"
-        );
-    }
-
-    #[test]
-    fn sign_key_matches_oracle() {
-        assert_eq!(
-            sign_key(
-                "2B9F770516C05517A2EDD07AE0E39743",
-                "mid_value",
-                "12345",
-                1001,
-                false
-            ),
-            "011451f5caf195699c3e07aef7f8d5b8"
-        );
-    }
-
-    #[test]
-    fn sign_params_key_matches_oracle() {
-        assert_eq!(
-            sign_params_key(1700000000, false),
-            "a1f65b6a8fe7e191521406ce8661ae02"
-        );
-    }
-}
-
 /// signParams：通用 sign 签名（盐 + key+value 无等号拼接 + data + 尾盐）
 /// 对照 helper.js: `cryptoMd5(paramsString + data + str)`，paramsString = sort(key+value).join('')
 pub fn sign_params(params: &Value, data: Option<&str>) -> String {
@@ -290,6 +217,79 @@ mod golden_tests {
             get("aes_enc_hex"),
             crate::aes::aes_cbc_encrypt_hex(get("aes_plain").as_bytes(), get("aes_key").as_str())
                 .expect("aes")
+        );
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn web_signature_matches_oracle() {
+        let p = json!({"appid":1001,"clientver":11430,"mid":"x","dfid":"-","uuid":"-","clienttime":1700000000});
+        assert_eq!(
+            signature_web_params(&p, None),
+            "49fe867a331ad724d93122546d1c00ae"
+        );
+    }
+
+    #[test]
+    fn web_signature_with_body_matches_oracle() {
+        let p = json!({"a":1,"b":"hello","c":"中文"});
+        assert_eq!(
+            signature_web_params(&p, Some(r#"{"body":true}"#)),
+            "ee29b2b74baedcd5f8f072a03083e56b"
+        );
+    }
+
+    #[test]
+    fn android_signature_matches_oracle() {
+        let p = json!({"appid":1001,"clientver":11430,"mid":"abc","dfid":"-","clienttime":1700000000,"hash":"2B9F770516C05517A2EDD07AE0E39743"});
+        assert_eq!(
+            signature_android_params(&p, None, false),
+            "052a67e1a16f703a4eff97570472cc80"
+        );
+    }
+
+    #[test]
+    fn android_nested_matches_oracle() {
+        let p = json!({"x":1,"y":{"k":"v"},"z":2});
+        assert_eq!(
+            signature_android_params(&p, Some("POSTBODY"), false),
+            "195a5210eaa137badaa3eae6bb89aa69"
+        );
+    }
+
+    #[test]
+    fn register_signature_matches_oracle() {
+        let p = json!({"b":"2","a":"1","c":"3"});
+        assert_eq!(
+            signature_register_params(&p),
+            "a7836eb68ad8a7b16376d2f1b49bee53"
+        );
+    }
+
+    #[test]
+    fn sign_key_matches_oracle() {
+        assert_eq!(
+            sign_key(
+                "2B9F770516C05517A2EDD07AE0E39743",
+                "mid_value",
+                "12345",
+                1001,
+                false
+            ),
+            "011451f5caf195699c3e07aef7f8d5b8"
+        );
+    }
+
+    #[test]
+    fn sign_params_key_matches_oracle() {
+        assert_eq!(
+            sign_params_key(1700000000, false),
+            "a1f65b6a8fe7e191521406ce8661ae02"
         );
     }
 }

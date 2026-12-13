@@ -220,19 +220,6 @@ fn parse_spki_rsa_pem(pem: &str) -> Result<(BigUint, u64), String> {
     Ok((n, e_u64))
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    /// 与 node-forge 输出对齐的黄金向量（离线由原项目生成）
-    #[test]
-    fn rsa_output_length_and_prefix() {
-        let out =
-            rsa_raw_encrypt_hex(br#"{"clienttime_ms":1700000000,"key":"abc"}"#, false).unwrap();
-        assert_eq!(out.len(), 256); // 1024-bit modulus → 128 字节 → 256 hex
-    }
-}
-
 /// RSAES-PKCS1-V1_5 加密（对齐 util/crypto.js rsaEncrypt2）
 /// EM = 0x00 || 0x02 || PS(随机非零) || 0x00 || M，输出小写 hex
 pub fn rsa_pkcs1v15_encrypt_hex(message: &[u8], lite: bool) -> Result<String, String> {
@@ -276,4 +263,17 @@ pub fn rsa_pkcs1v15_encrypt_hex(message: &[u8], lite: bool) -> Result<String, St
     let start = k - bytes.len();
     out[start..].copy_from_slice(&bytes);
     Ok(crate::aes::hex_encode(&out))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// 与 node-forge 输出对齐的黄金向量（离线由原项目生成）
+    #[test]
+    fn rsa_output_length_and_prefix() {
+        let out =
+            rsa_raw_encrypt_hex(br#"{"clienttime_ms":1700000000,"key":"abc"}"#, false).unwrap();
+        assert_eq!(out.len(), 256); // 1024-bit modulus → 128 字节 → 256 hex
+    }
 }

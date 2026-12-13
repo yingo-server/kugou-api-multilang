@@ -375,67 +375,6 @@ fn value_to_query_string(v: &Value) -> String {
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::models::Credential;
-
-    struct FakeTransport;
-    impl Transport for FakeTransport {
-        fn send(
-            &self,
-            _m: &str,
-            _u: &str,
-            _h: &BTreeMap<String, String>,
-            _q: &BTreeMap<String, String>,
-            _b: Option<&[u8]>,
-        ) -> Result<HttpResponse, KgError> {
-            Ok(HttpResponse {
-                status: 200,
-                headers: BTreeMap::new(),
-                body: br#"{"status":1,"error_code":0,"data":{"info":"ok"}}"#.to_vec(),
-            })
-        }
-    }
-
-    #[test]
-    fn pipeline_ok_and_judgement() {
-        let jar = CookieJar::from_guid("test-guid");
-        let client = Client::new(jar, &FakeTransport);
-        let cfg = RequestConfig {
-            url: "/v2/search/song".into(),
-            x_router: Some("complexsearch.kugou.com".into()),
-            ..Default::default()
-        };
-        let out = client.call(cfg).unwrap();
-        assert_eq!(out.code, 0);
-        assert!(out.raw.is_some());
-    }
-
-    #[test]
-    fn judgement_business_error() {
-        let v: Value =
-            serde_json::from_str(r#"{"status":0,"error_code":20018,"errmsg":"x"}"#).unwrap();
-        let e = judge_upstream(&v).unwrap_err();
-        assert_eq!(e.code, 20018);
-        assert_eq!(e.message, "登录信息失效，请重新登录");
-    }
-
-    #[test]
-    fn credential_merge_dual_form() {
-        let mut c = Credential::default();
-        c.merge_from_decrypted(
-            &json!({"token":"T","userid":123,"vip_type":2,"vip_token":"VT","t1":"X"}),
-        );
-        assert_eq!(c.token, "T");
-        assert_eq!(c.userid, "123");
-        assert_eq!(c.vip_type, 2);
-        let mut c2 = Credential::default();
-        c2.merge_from_decrypted(&json!("plain-token"));
-        assert_eq!(c2.token, "plain-token");
-    }
-}
-
 /// 云歌单协议配置（对齐 util/request.js CLOUDLIST_CONF）
 pub struct CloudListConf {
     pub appid: u32,
@@ -562,5 +501,66 @@ impl Client<'_> {
             .map_err(|_| KgError::bad_response("云歌单响应解密后非 JSON"))?;
         judge_upstream(&parsed)?;
         Ok(KgResponse::ok(parsed.clone()).with_raw(parsed))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::models::Credential;
+
+    struct FakeTransport;
+    impl Transport for FakeTransport {
+        fn send(
+            &self,
+            _m: &str,
+            _u: &str,
+            _h: &BTreeMap<String, String>,
+            _q: &BTreeMap<String, String>,
+            _b: Option<&[u8]>,
+        ) -> Result<HttpResponse, KgError> {
+            Ok(HttpResponse {
+                status: 200,
+                headers: BTreeMap::new(),
+                body: br#"{"status":1,"error_code":0,"data":{"info":"ok"}}"#.to_vec(),
+            })
+        }
+    }
+
+    #[test]
+    fn pipeline_ok_and_judgement() {
+        let jar = CookieJar::from_guid("test-guid");
+        let client = Client::new(jar, &FakeTransport);
+        let cfg = RequestConfig {
+            url: "/v2/search/song".into(),
+            x_router: Some("complexsearch.kugou.com".into()),
+            ..Default::default()
+        };
+        let out = client.call(cfg).unwrap();
+        assert_eq!(out.code, 0);
+        assert!(out.raw.is_some());
+    }
+
+    #[test]
+    fn judgement_business_error() {
+        let v: Value =
+            serde_json::from_str(r#"{"status":0,"error_code":20018,"errmsg":"x"}"#).unwrap();
+        let e = judge_upstream(&v).unwrap_err();
+        assert_eq!(e.code, 20018);
+        assert_eq!(e.message, "登录信息失效，请重新登录");
+    }
+
+    #[test]
+    fn credential_merge_dual_form() {
+        let mut c = Credential::default();
+        c.merge_from_decrypted(
+            &json!({"token":"T","userid":123,"vip_type":2,"vip_token":"VT","t1":"X"}),
+        );
+        assert_eq!(c.token, "T");
+        assert_eq!(c.userid, "123");
+        assert_eq!(c.vip_type, 2);
+        let mut c2 = Credential::default();
+        c2.merge_from_decrypted(&json!("plain-token"));
+        assert_eq!(c2.token, "plain-token");
     }
 }
