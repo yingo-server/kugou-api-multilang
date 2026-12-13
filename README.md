@@ -1,5 +1,19 @@
 # kugou-api-multilang
 
+**酷狗 API 的 Rust 重写（NodeJS 版 KuGouMusicApi 的栈替换）— 全平台 + 统一字段/错误**
+
+## 项目状态（2026-12）
+
+| 维度 | 状态 |
+|---|---|
+| 协议核心（签名/加密/指纹） | ✅ 黄金向量逐字节验证 |
+| 端点覆盖 | ✅ 242/246（98.4%）可调用 |
+| 多语言 | ✅ WASM + C ABI，本机 6/6 实测 |
+| CI | ✅ test / 5 平台构建 / clippy / fmt / wasm 冒烟 全绿 |
+| 真实网关验证 | ✅ 搜索/歌词/登录链路（凭证实测） |
+
+> 覆盖统计以 README 末尾「API 可用性」为准（自动生成）。
+
 酷狗音乐 API 的 **Rust 重写**（NodeJS 版 [KuGouMusicApi](https://github.com/MakcRe/KuGouMusicApi) 的栈替换），
 目标是**全平台 / 全 CPU 架构**可用，并提供**统一字段模型**与**统一错误信封**。
 
