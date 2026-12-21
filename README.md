@@ -7,7 +7,7 @@
 | 维度 | 状态 |
 |---|---|
 | 协议核心（签名/加密/指纹） | ✅ 黄金向量逐字节验证 |
-| 端点覆盖 | ✅ 242/246（98.4%）可调用 |
+| 端点覆盖 | ✅ 246/246 可调用（3 个标 developing） |
 | 多语言 | ✅ WASM + C ABI，本机 6/6 实测 |
 | CI | ✅ test / 5 平台构建 / clippy / fmt / wasm 冒烟 全绿 |
 | 真实网关验证 | ✅ 搜索/歌词/登录链路（凭证实测） |
@@ -18,6 +18,16 @@
 目标是**全平台 / 全 CPU 架构**可用，并提供**统一字段模型**与**统一错误信封**。
 
 > 仅供学习研究，请尊重版权，勿用于商业用途。
+
+## 文档
+
+| 文档 | 内容 |
+|---|---|
+| [docs/ABI.md](docs/ABI.md) | **ABI 调用与独立复现指南**：产物获取/本地构建、C ABI 契约、黄金向量、C/Python/Go/Node-WASM 可复制代码与期望输出 |
+| [docs/API.md](docs/API.md) | 全量 246 端点参考（方式/HTTP/输入/备注，自动生成） |
+| [docs/ENDPOINTS.md](docs/ENDPOINTS.md) | 模板端点参数速查（225 个，输入侧参数名） |
+| [spec/ERRORCODES.md](spec/ERRORCODES.md) | 官方错误码表（含风控/登录失效判定） |
+| [spec/credential.md](spec/credential.md) | 登录凭证五元组获取路径 |
 
 ## 架构
 

@@ -10,6 +10,7 @@ package main
 /*
 #cgo LDFLAGS: -L${SRCDIR} -lkg_ffi -lm
 #include <stdlib.h>
+#include <stdint.h>
 
 typedef struct kg_error {
     int32_t code;
@@ -33,7 +34,6 @@ import "C"
 import (
 	"fmt"
 	"os"
-	"unsafe"
 )
 
 func take(p *C.char) string {
