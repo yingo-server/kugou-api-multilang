@@ -1,8 +1,9 @@
 // Go cgo 调用 kg-ffi 示例（证明「Rust 一份实现，Go 零重写接入」）
 //
-// 构建：
-//   CGO_ENABLED=1 go build -o kgdemo .
-//   KG_FFI_DIR=<含 libkg_ffi.a/.so 的目录> 可通过 CGO_LDFLAGS 指定
+// 构建（示例目录无 go.mod，需按文件名构建；在仓库根先 cargo build --release -p kg-ffi）：
+//   cd examples/ffi/go
+//   CGO_ENABLED=1 CGO_LDFLAGS="-L$PWD/../../../target/release" go build -o /tmp/kgdemo cgo_demo.go
+//   LD_LIBRARY_PATH=$PWD/../../../target/release /tmp/kgdemo
 //
 // 期望：输出与 NodeJS 原项目一致的签名值。
 package main

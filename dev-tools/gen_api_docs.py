@@ -112,7 +112,7 @@ def main():
     ap("| 调用方式 | 数量 | 说明 |")
     ap("|---|---:|---|")
     ap("| 模板驱动 `call_endpoint(name, inputs)` | %d | 参数名 = 下表「输入」列 |" % sum(1 for e in eps if e["name"] in reqs))
-    ap("| 手写适配器（SDK 方法） | %d | 见「手写适配器」章节 |" % sum(1 for e in eps if e["name"] not in reqs))
+    ap("| 手写适配器（SDK 方法，含 1 个未实现） | %d | 见「手写适配器」章节 |" % sum(1 for e in eps if e["name"] not in reqs))
     ap("| **合计** | **%d** | 其中 3 个 `stability: developing` |" % len(eps))
     ap("")
     ap("说明列标记：")
@@ -127,7 +127,7 @@ def main():
     ap("| 分类 | 端点数 |")
     ap("|---|---:|")
     for g in sorted(groups):
-        ap("| [`%s`](#%s) | %d |" % (g, g.replace("_", "-"), len(groups[g])))
+        ap("| [`%s`](#%s) | %d |" % (g, g.lower().replace(" ", "-"), len(groups[g])))
     ap("")
     ap("---")
     ap("")

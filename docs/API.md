@@ -23,7 +23,7 @@ let ops = KgClient::endpoint_operations("listen_together_chat");
 | 调用方式 | 数量 | 说明 |
 |---|---:|---|
 | 模板驱动 `call_endpoint(name, inputs)` | 225 | 参数名 = 下表「输入」列 |
-| 手写适配器（SDK 方法） | 21 | 见「手写适配器」章节 |
+| 手写适配器（SDK 方法，含 1 个未实现） | 21 | 见「手写适配器」章节 |
 | **合计** | **246** | 其中 3 个 `stability: developing` |
 
 说明列标记：

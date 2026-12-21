@@ -26,6 +26,7 @@
 ```bash
 git clone https://github.com/yingo-server/kugou-api-multilang.git
 cd kugou-api-multilang
+# 若网络不通/无法 clone：下载仓库 zip 或本地已有检出副本亦可，后面步骤相同
 
 # 冷编译约 5 分钟，产物在 target/release/
 cargo build --release -p kg-ffi
@@ -80,7 +81,18 @@ curl -sL -H "Authorization: token $GITHUB_TOKEN" \
 unzip -o artifacts/ffi.zip -d artifacts/
 ```
 
-### 方案 C：WASM 产物本地构建
+### 方案 C：WASM 产物本地构建（环境要求较苛刻）
+
+前置条件（缺一不可，否则 `wasm-pack build` 会失败或被系统杀掉）：
+
+- 有 `wasm32-unknown-unknown` 目标：`rustup target add wasm32-unknown-unknown`；
+  **没有 rustup 的发行版**（如 Alpine 的 apk rust 包）改用 `apk add rust-wasm wasm-pack`；
+- 能访问 crates.io 下载 `Cargo.lock` 锁定的 `wasm-bindgen 0.2.130` / `js-sys 0.3.107` / `serde-wasm-bindgen 0.6.5` 等（离线缓存里没有时无法编译）；
+- `wasm-pack ≥ 0.13`，且它自动下载/使用的 `wasm-bindgen-cli` **必须与 lock 中的 wasm-bindgen 版本一致（0.2.130）**；
+  Alpine 自带 `wasm-bindgen-cli` 是 0.2.95，会版本不匹配；
+- 内存 ≥ 2GB（本沙箱构建时会被 OOM SIGKILL）。
+
+满足后用：
 
 ```bash
 rustup target add wasm32-unknown-unknown
@@ -89,6 +101,8 @@ curl -sSf https://rustwasm.github.io/wasm-pack/installer/init.sh | sh
 wasm-pack build crates/kg-wasm --target nodejs --out-dir pkg --release
 # 浏览器/打包器：把 --target nodejs 换成 web 或 bundler
 ```
+
+> 环境不满足时不要死磕：直接走「方案 B」下载 CI 的 `kg-wasm-pkg` artifact 解压到 `pkg/` 即可继续 §4.5 的调用验证。
 
 产物目录 `pkg/`：`kg_wasm.js`、`kg_wasm_bg.wasm`、`kg_wasm.d.ts`、`package.json`。
 
@@ -129,7 +143,7 @@ typedef struct kg_result {
 | `KG_ERR_CRYPTO` | -3 | 加解密/风控指纹内部失败 |
 | `KG_ERR_PANIC` | -4 | Rust panic 被捕获（不应发生） |
 
-### 2.3 完整函数清单（15 个导出）
+### 2.3 完整函数清单（14 个导出）
 
 ```c
 void  kg_string_free(char* s);
@@ -210,7 +224,7 @@ kg_result kg_aes_decrypt(const char* cipher_hex, const char* key_str);
 apk add --no-cache python3 gcc musl-dev nodejs go cargo rust   # 视环境删减
 
 cd kugou-api-multilang
-cargo build --release -p kg-ffi        # 约 5 分钟（冷编译）
+cargo build --release -p kg-ffi        # 冷编译约 3-5 分钟（有 registry 缓存时 ~3 分钟）
 LIB=target/release/libkg_ffi.so
 ```
 
@@ -218,7 +232,7 @@ Linux 上产物是 `.so`；macOS 用 `libkg_ffi.dylib`；Windows 用 `kg_ffi.dll
 
 ### 4.2 最小 C 程序（零依赖，直接验 ABI 布局）
 
-`repro.c`：
+可直接粘贴保存为 `repro.c`（仓库同样提供 `examples/ffi/c_demo.c`，内容一致）：
 
 ```c
 #include <stdio.h>
@@ -241,6 +255,10 @@ int main(void) {
     check("md5_hex", m, "7a8941058aaf4df5147042ce104568da");
     kg_string_free(m);
 
+    char* s1 = kg_sha1_hex("周杰伦");
+    check("sha1_hex", s1, "d0c5f1f7fbea879c86b50784d52cf3641af10586");
+    kg_string_free(s1);
+
     char* mid = kg_calculate_mid("0f607264fc6318a92b9e13c65db7cd3c");
     check("calculate_mid", mid, "78636283283860934464203133498772801020");
     kg_string_free(mid);
@@ -257,10 +275,26 @@ int main(void) {
     check("signature_android", a, "052a67e1a16f703a4eff97570472cc80");
     kg_string_free(a);
 
+    char* reg = kg_signature_register("{\"b\":\"2\",\"a\":\"1\",\"c\":\"3\"}");
+    check("signature_register", reg, "a7836eb68ad8a7b16376d2f1b49bee53");
+    kg_string_free(reg);
+
+    char* sk = kg_sign_key("2B9F770516C05517A2EDD07AE0E39743", "mid_value", "12345", 1001, 0);
+    check("sign_key", sk, "011451f5caf195699c3e07aef7f8d5b8");
+    kg_string_free(sk);
+
+    char* spk = kg_sign_params_key(1700000000.0, 0);
+    check("sign_params_key", spk, "a1f65b6a8fe7e191521406ce8661ae02");
+    kg_string_free(spk);
+
     kg_result r = kg_aes_encrypt("{\"mobile\":\"13800000000\",\"code\":\"123456\"}", "abc123");
     if (r.error.code == 0) {
         check("aes_encrypt", r.value,
               "9f12504f26fb76bf944092b797d2605e5d7c0b64281add20d62984cdc95964551de465cc89be5c8880a99623318116bb");
+        kg_result d = kg_aes_decrypt(r.value, "abc123");
+        check("aes_decrypt", d.error.code == 0 ? d.value : NULL,
+              "{\"mobile\":\"13800000000\",\"code\":\"123456\"}");
+        if (d.error.code == 0) kg_string_free(d.value); else kg_string_free(d.error.message);
         kg_string_free(r.value);
     } else {
         printf("FAIL aes_encrypt code=%d msg=%s\n", r.error.code, r.error.message);
@@ -268,14 +302,43 @@ int main(void) {
         fails++;
     }
 
-    // 错误路径
+    // RSA：确定性 256 hex 输出
+    kg_result enc = kg_rsa_encrypt("{\"a\":1}", 0);
+    if (enc.error.code == 0 && enc.value && strlen(enc.value) == 256
+        && strncmp(enc.value, "9a75cb8e50b371ac", 16) == 0) {
+        printf("OK   rsa_encrypt = %.16s... (len=%zu)\n", enc.value, strlen(enc.value));
+        kg_string_free(enc.value);
+    } else {
+        printf("FAIL rsa_encrypt code=%d\n", enc.error.code);
+        fails++;
+    }
+
+    // 风控指纹：edt 非空、sid 长度 344
+    kg_result sim = kg_generate_simulate("m", "1", "d", "w");
+    if (sim.error.code == 0 && sim.value
+        && strstr(sim.value, "\"edt\":\"") && strstr(sim.value, "\"sid\":\"")) {
+        char* p = strstr(sim.value, "\"sid\":\"");
+        char* q = strchr(p + 7, '"');
+        size_t sidlen = q ? (size_t)(q - (p + 7)) : 0;
+        printf("%s generate_simulate: sid=%zuB\n", sidlen == 344 ? "OK  " : "FAIL", sidlen);
+        if (sidlen != 344) fails++;
+        kg_string_free(sim.value);
+    } else {
+        printf("FAIL generate_simulate code=%d\n", sim.error.code);
+        fails++;
+    }
+
+    // 错误路径：NULL → KG_ERR_NULL_ARG(-1)
     kg_result bad = kg_rsa_encrypt(NULL, 0);
     printf("%s null-arg error.code=%d\n", bad.error.code == -1 ? "OK  " : "FAIL", bad.error.code);
     if (bad.error.code != -1) fails++;
-    kg_string_free(bad.error.message);
 
-    printf(fails ? "\n=== FAIL %d ===\n" : "\n=== C ABI 全部通过 ===\n", fails);
-    return fails ? 1 : 0;
+    if (fails) {
+        printf("\n=== FAIL %d ===\n", fails);
+        return 1;
+    }
+    printf("\n=== C ABI 全部通过 ===\n");
+    return 0;
 }
 ```
 
@@ -291,7 +354,7 @@ gcc -I. repro.c target/release/libkg_ffi.a -lm -lpthread -ldl -o repro
 ./repro
 ```
 
-期望输出以 `OK` 开头 6 行 + `=== C ABI 全部通过 ===`，退出码 0。
+期望输出：`kg_version = 0.1.0` 一行 + 13 行 `OK` 结果 + `=== C ABI 全部通过 ===`，退出码 0（`generate_simulate` 的 `sid` 固定 344 字节，`rsa_encrypt` 固定 256 hex）。
 
 ### 4.3 Python ctypes（仓库自带，6/6）
 
@@ -302,15 +365,25 @@ python3 examples/ffi/ctypes_demo.py target/release/libkg_ffi.so
 期望输出：
 
 ```
+OK   version = 0.1.0
 OK   md5_hex = 7a8941058aaf4df5147042ce104568da
+OK   sha1_hex = d0c5f1f7fbea879c86b50784d52cf3641af10586
 OK   calculate_mid = 78636283283860934464203133498772801020
 OK   signature_web = 49fe867a331ad724d93122546d1c00ae
 OK   signature_android = 052a67e1a16f703a4eff97570472cc80
+OK   signature_register = a7836eb68ad8a7b16376d2f1b49bee53
+OK   sign_key = 011451f5caf195699c3e07aef7f8d5b8
+OK   sign_params_key = a1f65b6a8fe7e191521406ce8661ae02
 OK   aes_encrypt = 9f12504f26fb76bf944092b797d2605e5d7c0b64281add20d62984cdc95964551de465cc89be5c8880a99623318116bb
+OK   aes_decrypt = {"mobile":"13800000000","code":"123456"}
+OK   rsa_encrypt: len=256 prefix=9a75cb8e50b371ac
 OK   generate_simulate: edt=<N>B sid=344B
+OK   null_arg_error: code=-1
 
-=== C ABI (ctypes) 全部通过 6/6 ===
+=== C ABI (ctypes) 全部通过 12/12 ===
 ```
+
+该示例声明并调用了全部 14 个导出函数（`kg_version`、`kg_string_free` 通过其他调用覆盖）。
 
 关键 ctypes 声明（照抄即可）：
 
@@ -357,9 +430,18 @@ CGO_LDFLAGS="-L$PWD" CGO_ENABLED=1 go build -o /tmp/kgdemo cgo_demo.go
 ```
 
 期望结尾：`=== C ABI (cgo) 全部通过 ===`；失败退出码 1。
+
+注意：
+- `examples/ffi/go/` 下**没有 `go.mod`**，所以必须按文件名构建（`go build ... cgo_demo.go`），不要用 `go build .`；若先 `cd` 到其他含 `go.mod` 的上级目录会被影响，可在该目录执行 `GO111MODULE=off` 或自建 `go.mod`（`go mod init kgdemo`）。
+- 方式 B 会把 `libkg_ffi.a` 复制进仓库工作树，测完记得 `rm -f libkg_ffi.a` 避免误提交。
+- 动态链接方式运行时必须能找到 `.so`（`LD_LIBRARY_PATH`），否则报 `No such file or directory` / `symbol not found`。
 （cgo 中 `kg_aes_encrypt` 返回结构体，Go 侧直接用 `r.value` / `r.error.code`；记得 `defer C.free` 处理 `C.CString`。）
 
 ### 4.5 WASM（Node.js）
+
+前置：已有 `pkg/` 产物。获取方式二选一：
+1. 解压 CI artifact `kg-wasm-pkg` 到 `pkg/`（推荐，不依赖本地 wasm 工具链）；
+2. 按 §1 方案 C 本地 `wasm-pack build`（需满足该节全部环境要求）。
 
 产物：`pkg/kg_wasm.js`（依赖同目录 `kg_wasm_bg.wasm`）。
 
@@ -417,13 +499,22 @@ export function build_request(cfg_json: string, cookie_json: string, lite: boole
 set -e
 cd kugou-api-multilang
 cargo build --release -p kg-ffi
+
+# C（动态链接）
+gcc -I. examples/ffi/c_demo.c -Ltarget/release -lkg_ffi -Wl,-rpath,'$ORIGIN/target/release' -o repro
+./repro
+
+# Python ctypes
 python3 examples/ffi/ctypes_demo.py target/release/libkg_ffi.so
+
+# Go cgo
+( cd examples/ffi/go && CGO_ENABLED=1 CGO_LDFLAGS="-L$PWD/../../../target/release" go build -o /tmp/kgdemo cgo_demo.go && LD_LIBRARY_PATH=$PWD/../../../target/release /tmp/kgdemo )
 
 # WASM（若 pkg/ 已由 wasm-pack 生成或 artifact 解压）
 node wasm-smoke/test.mjs pkg/kg_wasm.js
 ```
 
-两条命令均退出码 0 且打印 `6/6` / `全部通过` 即验收通过。
+两条命令均退出码 0 且打印 `12/12` / `6/6` / `全部通过` 即验收通过。C 程序（§4.2）与 Go（§4.4）同理。
 
 ---
 
