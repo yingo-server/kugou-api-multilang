@@ -33,10 +33,11 @@ pub struct Quality {
 pub enum QualityTier {
     #[default]
     Standard, // 128k
-    High,     // 320k
-    Super,    // 高码率
-    Lossless, // 无损 flac
-    Hires,    // Hi-Res / APE
+    High,       // 320k
+    Super,      // 高码率
+    Lossless,   // 无损 flac
+    Hires,      // Hi-Res / APE
+    Multitrack, // 多音轨（trans_param.hash_multitrack / quality=multitrack）
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -79,6 +80,15 @@ pub struct Song {
     pub has_mv: bool,
     #[serde(default)]
     pub is_vip: bool,
+}
+
+/// 多音轨 hash：search/rank 在 trans_param.hash_multitrack，部分响应在顶层 hash_multitrack
+fn multitrack_hash(v: &Value) -> Option<String> {
+    v.pointer("/trans_param/hash_multitrack")
+        .and_then(|x| x.as_str())
+        .or_else(|| v.get("hash_multitrack").and_then(|x| x.as_str()))
+        .filter(|x| !x.is_empty())
+        .map(String::from)
 }
 
 impl Song {
@@ -165,6 +175,16 @@ impl Song {
                 });
             }
         }
+        if let Some(h) = multitrack_hash(v) {
+            qualities.push(Quality {
+                tier: QualityTier::Multitrack,
+                hash: Some(h),
+                size_bytes: None,
+                bitrate_kbps: None,
+                need_vip: false,
+                ext: None,
+            });
+        }
         Song {
             id: s("MixSongID")
                 .or_else(|| s("SongID"))
@@ -225,6 +245,16 @@ impl Song {
                     ext: None,
                 });
             }
+        }
+        if let Some(h) = multitrack_hash(v) {
+            qualities.push(Quality {
+                tier: QualityTier::Multitrack,
+                hash: Some(h),
+                size_bytes: None,
+                bitrate_kbps: None,
+                need_vip: false,
+                ext: None,
+            });
         }
         Song {
             id: s("audio_id")

@@ -45,6 +45,23 @@ fn search_real_responsemaps_correctly() {
         song.duration_ms,
         song.qualities.len()
     );
+
+    // 多音轨：trans_param.hash_multitrack → QualityTier::Multitrack
+    use kg_core::models::QualityTier;
+    let mt_hash = first
+        .pointer("/trans_param/hash_multitrack")
+        .and_then(|x| x.as_str())
+        .expect("search fixture 应含 trans_param.hash_multitrack");
+    let mt = song
+        .qualities
+        .iter()
+        .find(|q| q.tier == QualityTier::Multitrack)
+        .expect("应解析出 Multitrack 音质条目");
+    assert_eq!(
+        mt.hash.as_deref(),
+        Some(mt_hash),
+        "多音轨 hash 应与 trans_param 一致"
+    );
 }
 
 #[test]
@@ -82,5 +99,32 @@ fn album_detail_real_response_maps_all_fields() {
         album.id,
         album.name,
         album.cover.unwrap_or_default()
+    );
+}
+
+#[test]
+fn multitrack_hash_from_trans_param_or_top_level() {
+    use kg_core::models::QualityTier;
+    let nested = serde_json::json!({
+        "SongName": "x", "FileHash": "H128", "MixSongID": 1,
+        "trans_param": {"hash_multitrack": "MT_NESTED"}
+    });
+    let s = Song::from_search_item(&nested);
+    assert_eq!(
+        s.qualities
+            .iter()
+            .find(|q| q.tier == QualityTier::Multitrack)
+            .and_then(|q| q.hash.as_deref()),
+        Some("MT_NESTED")
+    );
+
+    let flat = serde_json::json!({"audio_name": "x", "hash": "H128", "hash_multitrack": "MT_FLAT"});
+    let s2 = Song::from_audio_detail(&flat);
+    assert_eq!(
+        s2.qualities
+            .iter()
+            .find(|q| q.tier == QualityTier::Multitrack)
+            .and_then(|q| q.hash.as_deref()),
+        Some("MT_FLAT")
     );
 }

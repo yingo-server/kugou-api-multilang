@@ -769,6 +769,7 @@ impl<'a> KgClient<'a> {
                 "flac".into(),
                 "high".into(),
                 "super".into(),
+                "multitrack".into(),
             ]
         });
         let mut params = serde_json::Map::new();
